@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spinewert-Rechner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="spinewert.css">
+</head>
+<body>
+  <main class="seite">
+
+    <!-- Kopf: zurück zu den Werkzeugen (Ziel wird beim Einbau in die App gesetzt) -->
+    <a class="zurueck" href="#">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M160 208 80 128l80-80" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Werkzeuge
+    </a>
+    <h1>Spinewert-Rechner</h1>
+    <p>Finde heraus, welche Pfeile zu deinem Bogen passen. Du brauchst nur drei Angaben.</p>
+
+    <details class="aufklapp">
+      <summary>Was ist der Spinewert?</summary>
+      <div class="aufklapp-inhalt">
+        <!-- Platzhalter für Grafik: Pfeil biegt sich beim Abschuss -->
+        <svg class="pfeil-grafik" viewBox="0 0 320 70" role="img" aria-label="Ein Pfeil biegt sich beim Abschuss leicht durch.">
+          <path d="M20 35 Q160 70 290 35" fill="none" stroke="#1F5FA8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M290 35 l-14 -8 v16 z" fill="#1C1C1C"/>
+          <path d="M20 35 l14 -10 M20 35 l14 10" stroke="#C62828" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <p>Ein Pfeil biegt sich beim Schuss. Wie steif er ist, nennt man <strong>Spinewert</strong>.</p>
+        <p>Passt der Spinewert nicht zu deinem Bogen, fliegt der Pfeil unsauber.</p>
+        <p>Bei Karbonpfeilen gilt: Je größer die Zahl, desto weicher der Pfeil.</p>
+      </div>
+    </details>
+
+    <!-- Frage 1 -->
+    <section class="frage">
+      <h2>Welchen Bogen schießt du?</h2>
+      <div class="auswahl" role="radiogroup" aria-label="Bogenart">
+        <label><input type="radio" name="bogenart" value="recurve" checked><span>Recurve</span></label>
+        <label><input type="radio" name="bogenart" value="compound"><span>Compound</span></label>
+      </div>
+    </section>
+
+    <!-- Frage 2 -->
+    <section class="frage">
+      <h2>Wie stark ist dein Bogen?</h2>
+      <p class="hilfe">Die Zahl steht unten auf dem Wurfarm, zum Beispiel „30#“. Gib sie hier ein.</p>
+      <label class="feld">
+        <span class="sr-only">Zuggewicht</span>
+        <input id="aufschrift" type="number" inputmode="numeric" min="10" max="80" step="1" value="30">
+        <span class="einheit">lb</span>
+      </label>
+      <p class="fehler" id="fehler-aufschrift" hidden></p>
+    </section>
+
+    <!-- Frage 3 -->
+    <section class="frage">
+      <h2>Was ist deine Auszugslänge?</h2>
+      <p class="hilfe">So weit ziehst du die Sehne zurück. Du kannst sie in Zoll oder cm eingeben. Miss sie vorher, damit das Ergebnis stimmt.</p>
+      <div class="feld-zeile">
+        <label class="feld">
+          <span class="sr-only">Auszugslänge</span>
+          <input id="auszug" type="number" inputmode="decimal" min="18" max="33" step="0.5" value="28">
+        </label>
+        <div class="auswahl einheiten" role="radiogroup" aria-label="Einheit">
+          <label><input type="radio" name="einheit" value="zoll" checked><span>Zoll</span></label>
+          <label><input type="radio" name="einheit" value="cm"><span>cm</span></label>
+        </div>
+      </div>
+      <p class="hilfe" id="auszug-umgerechnet">entspricht 71,1 cm</p>
+      <p class="fehler" id="fehler-auszug" hidden></p>
+      <details class="aufklapp">
+        <summary>So misst du deine Auszugslänge</summary>
+        <div class="aufklapp-inhalt">
+          <p>Streck beide Arme nach vorn und leg die Handflächen aneinander.</p>
+          <p>Miss mit einem Zollstock vom Brustbein bis zu den Fingerspitzen. Das ist ungefähr deine Auszugslänge.</p>
+          <p>Genauer geht es im Fachgeschäft mit einem Messpfeil und deinem eigenen Bogen.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Ergebnis -->
+    <section class="ergebnis" id="ergebnis" aria-live="polite">
+      <h2>Dein Ergebnis</h2>
+
+      <div class="ergebnis-zeile">
+        <span>Pfeillänge</span>
+        <strong><span id="erg-laenge">29 Zoll</span> <small id="erg-laenge-cm">(73,7 cm)</small></strong>
+      </div>
+      <p class="hilfe">Dein Auszug plus 1 Zoll. Ein zu kurzer Pfeil kann brechen und dich verletzen.</p>
+
+      <p id="erg-fehler" class="fehler" hidden></p>
+
+      <div id="erg-spine">
+        <div class="ergebnis-zeile">
+          <span>Spinewert Karbon</span>
+          <strong id="erg-karbon">900</strong>
+        </div>
+        <p class="hilfe" id="erg-karbon-bereich">Bereich 900 bis 750</p>
+        <div class="ergebnis-zeile">
+          <span>Aluminium</span>
+          <strong id="erg-alu">ca. 1716</strong>
+        </div>
+        <div class="ergebnis-zeile">
+          <span>Holz</span>
+          <strong id="erg-holz">30–35 lb</strong>
+        </div>
+      </div>
+
+      <p class="hinweis">Jeder schießt etwas anders. Das Ergebnis ist deshalb ein Richtwert. Lass es im Fachgeschäft oder von deiner Trainerin oder deinem Trainer prüfen.</p>
+    </section>
+
+    <p class="quelle">Grundlage: Easton „Target Arrow Size Selection“ (PN 301055-A), Forsch &amp; Alles 2025 („Bogenschießen. Einfach anfangen!“), Umrechnung nach Vorderegger.</p>
+  </main>
+
+  <script src="spinewert-daten.js"></script>
+  <script src="spinewert.js"></script>
+</body>
+</html>
