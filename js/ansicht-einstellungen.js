@@ -1,0 +1,103 @@
+/*
+  Ansicht: Einstellungen (Zahnrad oben rechts)
+  --------------------------------------------
+  Ton, Vibration, dunkler Modus, Informationen und "Fortschritt zurücksetzen"
+  (mit Sicherheitsabfrage). Alles wird sofort im Browser gespeichert.
+*/
+var AnsichtEinstellungen = (function () {
+
+  var QUELLEN = [
+    "Forsch, H. & Alles, F.: Bogenschießen einfach anfangen",
+    "World Archery (2015): Coaching Manual, Entry Level",
+    "Deutscher Schützenbund: Sportordnung, Stand 01.01.2027"
+  ];
+
+  function zeige() {
+    var ton = Speicher.einstellung("ton");
+    var vib = Speicher.einstellung("vibration");
+    var dunkel = Speicher.einstellung("modus") === "dunkel";
+
+    App.setzeKopf(true);
+    App.setzeFuss("");
+    App.inhalt.innerHTML = App.titel("Einstellungen") +
+      "<h2>Rückmeldung bei Übungen</h2>" +
+      '<div class="gruppe">' +
+        schalter("ton", ton ? ICON.tonAn : ICON.tonAus, "Ton", "Ton bei richtigen und falschen Antworten", ton) +
+        schalter("vibration", vib ? ICON.vibration : ICON.vibrationAus, "Vibration", "Nur auf Android-Geräten", vib) +
+      "</div>" +
+      "<h2>Darstellung</h2>" +
+      '<div class="gruppe">' + schalter("modus", dunkel ? ICON.mond : ICON.sonne, "Dunkler Modus", "Dunkle Farben, angenehm bei wenig Licht", dunkel) + "</div>" +
+      "<h2>Informationen</h2>" +
+      '<div class="gruppe">' +
+        klappe("ueber", "Über diese App", "<p>Diese App entsteht im Rahmen einer Bachelorarbeit an der Technischen Hochschule Ulm. Sie hilft dir beim Einstieg in den Bogensport. Dein Lernstand bleibt nur auf deinem Gerät gespeichert.</p>") +
+        klappe("quellen", "Quellen", '<ul class="aufzaehlung">' + QUELLEN.map(function (q) { return "<li>" + q + "</li>"; }).join("") + "</ul>") +
+        klappe("impressum", "Impressum und Datenschutz", "<p>Die App speichert keine persönlichen Daten auf einem Server. Name und Kontakt der verantwortlichen Person folgen.</p>") +
+      "</div>" +
+      "<h2>Lernstand</h2>" +
+      '<div class="gruppe"><button class="eintrag rot" id="zuruecksetzen">' + ICON.zuruecksetzen +
+        '<span class="txt"><b>Fortschritt zurücksetzen</b><span class="unter">Alle Zielscheiben werden geleert.</span></span></button></div>';
+
+    App.inhalt.querySelectorAll("[data-schalter]").forEach(function (k) {
+      k.addEventListener("click", function () {
+        var name = k.dataset.schalter;
+        if (name === "modus") {
+          var neu = Speicher.einstellung("modus") === "dunkel" ? "hell" : "dunkel";
+          Speicher.setzeEinstellung("modus", neu);
+          document.documentElement.dataset.modus = neu;
+        } else {
+          Speicher.setzeEinstellung(name, !Speicher.einstellung(name));
+        }
+        neuZeichnen();
+        App.inhalt.querySelector('[data-schalter="' + name + '"]').focus();
+      });
+    });
+    App.inhalt.querySelectorAll("[data-klappe]").forEach(function (k) {
+      k.addEventListener("click", function () {
+        App.offeneKlappen["e-" + k.dataset.klappe] = !App.offeneKlappen["e-" + k.dataset.klappe];
+        neuZeichnen();
+      });
+    });
+    document.getElementById("zuruecksetzen").addEventListener("click", dialog);
+  }
+
+  function neuZeichnen() { var s = App.inhalt.scrollTop; zeige(); App.inhalt.scrollTop = s; }
+
+  function schalter(name, icon, titel, unter, an) {
+    return '<div class="eintrag">' + icon + '<span class="txt">' + titel + '<span class="unter">' + unter + "</span></span>" +
+      '<button class="schalter" role="switch" aria-checked="' + an + '" aria-label="' + titel + '" data-schalter="' + name + '">' +
+      '<span class="zustand" aria-hidden="true">' + (an ? "an" : "aus") + '</span><span class="bahn"></span></button></div>';
+  }
+
+  function klappe(id, titel, inhalt) {
+    var offen = !!App.offeneKlappen["e-" + id];
+    return '<button class="eintrag" data-klappe="' + id + '" aria-expanded="' + offen + '"><span class="txt">' + titel + "</span>" +
+      '<span style="transition:transform .2s;' + (offen ? "transform:rotate(180deg)" : "") + '">' + ICON.runter + "</span></button>" +
+      (offen ? '<div class="aufgeklappt">' + inhalt + "</div>" : "");
+  }
+
+  /* Sicherheitsabfrage vor dem Zurücksetzen */
+  function dialog() {
+    var d = document.createElement("div");
+    d.className = "dialog";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-modal", "true");
+    d.setAttribute("aria-labelledby", "dialog-titel");
+    d.innerHTML = '<div class="box"><h2 id="dialog-titel">Fortschritt zurücksetzen?</h2>' +
+      "<p>Alle Zielscheiben werden geleert. Das kannst du nicht rückgängig machen.</p>" +
+      '<div class="knoepfe"><button class="knopf warnung" id="ja">Zurücksetzen</button>' +
+      '<button class="knopf sekundaer" id="nein">Abbrechen</button></div></div>';
+    App.rahmen.appendChild(d);
+    var schliessen = function () { d.remove(); document.removeEventListener("keydown", esc); document.getElementById("zuruecksetzen").focus(); };
+    var esc = function (e) { if (e.key === "Escape") schliessen(); };
+    document.addEventListener("keydown", esc);
+    d.querySelector("#nein").addEventListener("click", schliessen);
+    d.querySelector("#ja").addEventListener("click", function () {
+      Speicher.fortschrittLoeschen();
+      App.auswahl = LEKTIONEN[0].id;
+      schliessen();
+    });
+    d.querySelector("#nein").focus();
+  }
+
+  return { zeige: zeige };
+})();

@@ -1,0 +1,315 @@
+/*
+  Bogensport-Lern-App – Gestaltung
+  Grundlage: Wireframes V2 hell (16.12.2026) + Stil-Mix (20.12.2026)
+  - Abstände in Vielfachen von 8 px (4 px nur als Halbschritt)
+  - Außenrand links/rechts 24 px
+  - Typo: 5 Stufen, nur 400 und 700
+*/
+
+/* ---------- Schrift (lokal eingebunden, damit die App auch offline läuft) ---------- */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-700-italic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
+/* ---------- Farben und Maße ---------- */
+:root {
+  color-scheme: light;
+  /* Palette B "Zielscheibe" */
+  --blau: #1F5FA8;
+  --gold: #F5C518;      /* nur als Fläche, nie als Schrift */
+  --rot: #C62828;
+  --gruen: #2E7D32;
+  --text: #1C1C1C;
+  --grau: #5F6573;      /* Nebentext, Kontrast 5,1:1 auf dem Hintergrund */
+  --hintergrund: #F5F0E6; /* natürlicher Ton, angelehnt an Stil A, etwas heller */
+  --flaeche: #FFFFFF;
+  --linie: #D9D4C7;
+  --aus: #E6E1D6;       /* leere Ringe der Zielscheibe */
+  --aus-linie: #B4AEA2;
+  --platzhalter: #ECE7DC;
+  --pfad: #B0A99B;
+  --pfeil: #1C1C1C;
+  --auf-farbe: #FFFFFF; /* Schrift auf farbigen Flächen */
+  --schleier: rgba(28, 28, 28, .45);
+  --radius: 12px;
+  /* Typo-System */
+  --fs-1: 2rem;        /* Seitentitel 32 px, fett kursiv */
+  --fs-2: 1.25rem;     /* Abschnitt 20 px, fett kursiv */
+  --fs-3: 1.0625rem;   /* Elementtitel 17 px, fett */
+  --fs-text: 1rem;     /* Fließtext 16 px */
+  --fs-meta: .875rem;  /* Nebentext 14 px, nie kleiner */
+}
+
+/* Dunkler Modus (Schalter in den Einstellungen) */
+html[data-modus="dunkel"] {
+  color-scheme: dark;
+  --blau: #8DB8EE;
+  --rot: #F2897F;
+  --gruen: #81C784;
+  --text: #ECE8E1;
+  --grau: #ABA59B;
+  --hintergrund: #161513;
+  --flaeche: #1E1D1A;
+  --linie: #3A3732;
+  --aus: #2C2A26;
+  --aus-linie: #6A655D;
+  --platzhalter: #24221F;
+  --pfad: #5E5A53;
+  --pfeil: #ECE8E1;
+  --auf-farbe: #10213A;
+  --schleier: rgba(0, 0, 0, .6);
+}
+
+/* Farbe des aktiven Tabs: Lernpfad Grün, Fortschritt Rot, Tools Blau */
+.app { --tabfarbe: var(--text); }
+.app[data-tab="lernpfad"] { --tabfarbe: var(--gruen); }
+.app[data-tab="fortschritt"] { --tabfarbe: var(--rot); }
+.app[data-tab="tools"] { --tabfarbe: var(--blau); }
+
+/* ---------- Grundlagen ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font: var(--fs-text)/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--blau); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* App-Rahmen: volle Höhe, Inhalt scrollt, Kopf und Tabs bleiben stehen */
+.app {
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh;
+  max-width: 30rem; margin: 0 auto;
+  background: var(--hintergrund);
+  position: relative;
+}
+header.kopf {
+  flex: none; display: flex; align-items: center; gap: .5rem;
+  min-height: 56px;
+  padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem 1.5rem;
+}
+header.kopf .platz { flex: 1; }
+header.kopf.lektion { border-bottom: 1px solid var(--linie); }
+main {
+  flex: 1; min-height: 0; overflow-y: auto;
+  position: relative; /* Bezugspunkt für die Positionen im Lernpfad */
+  padding: .5rem 1.5rem 1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.fuss[hidden], nav.tabs[hidden] { display: none; }
+.fuss {
+  flex: none;
+  padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linie);
+  background: var(--hintergrund);
+}
+
+/* Symbol-Knopf (Zahnrad, Zurück) – mindestens 44 × 44 px */
+.symbolknopf { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius); flex: none; }
+.symbolknopf.links { margin-left: -.5rem; }
+
+/* ---------- Tab-Leiste (aktiver Tab als gefüllte Pille, Stil K) ---------- */
+nav.tabs {
+  flex: none;
+  display: flex; gap: .25rem; align-items: center;
+  padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom));
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+}
+nav.tabs a {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  min-height: 56px; padding: .25rem;
+  border-radius: 999px;
+  color: var(--grau); text-decoration: none;
+  font-size: var(--fs-meta); font-weight: 700; line-height: 1.15;
+  white-space: nowrap; hyphens: none;
+}
+nav.tabs a[aria-current="page"] {
+  flex: 1.7; flex-direction: row; gap: .5rem;
+  background: var(--pillenfarbe); color: var(--auf-farbe);
+}
+/* Jeder Tab hat seine Farbe, auch wenn gerade die Einstellungen offen sind */
+nav.tabs a[href="#lernpfad"] { --pillenfarbe: var(--gruen); }
+nav.tabs a[href="#fortschritt"] { --pillenfarbe: var(--rot); }
+nav.tabs a[href="#tools"] { --pillenfarbe: var(--blau); }
+nav.tabs a[aria-current="page"] svg.ic { width: 1.375rem; height: 1.375rem; }
+
+/* ---------- Typografie ---------- */
+.titel {
+  color: var(--tabfarbe);
+  font-size: var(--fs-1); line-height: 2.5rem; font-weight: 700; font-style: italic;
+  margin: 0 0 1rem; letter-spacing: -.01em; overflow-wrap: break-word;
+}
+h2 { font-size: var(--fs-2); line-height: 1.25; font-weight: 700; font-style: italic; margin: 1.5rem 0 .5rem; }
+h2:first-child { margin-top: 0; }
+.titel + h2 { margin-top: .5rem; }
+.kicker { font-size: var(--fs-meta); font-weight: 700; color: var(--grau); margin: 0 0 .25rem; }
+.hinweis { color: var(--grau); font-size: var(--fs-meta); margin: 1rem 0 0; }
+p { margin: 0 0 1rem; }
+ul.aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
+ul.aufzaehlung li + li { margin-top: .5rem; }
+
+/* ---------- Buttons ---------- */
+.knopf {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; min-height: 56px; padding: .5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 700; text-align: center; line-height: 1.2; text-decoration: none;
+}
+.knopf.primaer { background: var(--blau); color: var(--auf-farbe); border: 1px solid var(--blau); }
+.knopf.sekundaer { background: var(--flaeche); color: var(--blau); border: 1px solid var(--blau); }
+.knopf.warnung { background: var(--rot); color: var(--auf-farbe); border: 1px solid var(--rot); }
+.knopf:disabled { opacity: .4; cursor: default; }
+.knopf .beschriftung { display: flex; flex-direction: column; align-items: flex-start; text-align: left; flex: 1; }
+.knopf .beschriftung small { font-weight: 400; font-size: var(--fs-meta); opacity: .92; }
+/* "Weiterlernen ➤": Pfeil direkt hinter dem Wort, mit etwas mehr Abstand */
+.knopf .zeile1 { display: inline-flex; align-items: center; }
+.knopf .weiter-pfeil { margin-left: .75rem; width: 1.125rem; height: 1.125rem; }
+
+/* ---------- Zielscheibe ---------- */
+.scheibe { display: block; flex: none; }
+.scheibe-mit-zahl { display: flex; flex-direction: column; align-items: center; gap: .25rem; flex: none; }
+.zahl { font-size: var(--fs-meta); color: var(--grau); font-weight: 700; line-height: 1; }
+
+/* ---------- Gesamtfortschritt (Balken, Idee aus Stil A) ---------- */
+.gesamt { margin: 0 0 .5rem; }
+.gesamt .leiste { height: 8px; border-radius: 999px; background: var(--aus); overflow: hidden; }
+.gesamt .leiste span { display: block; height: 100%; background: var(--gruen); border-radius: 999px; }
+.gesamt .text { font-size: var(--fs-meta); color: var(--grau); margin-top: .25rem; }
+
+/* ---------- Lernpfad ---------- */
+.lernpfad-kopf {
+  position: sticky; top: -.5rem; z-index: 3;
+  background: var(--hintergrund);
+  margin: -.5rem 0 0; padding: .5rem 0 .5rem;
+}
+.lernpfad-kopf::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .75rem;
+  background: linear-gradient(var(--hintergrund), transparent); pointer-events: none;
+}
+.lernpfad-kopf .titel { margin-bottom: .5rem; }
+.pfad { position: relative; padding: 1rem 0 0; }
+.pfad svg.linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.station {
+  position: relative; display: flex; align-items: center; gap: 1rem;
+  margin: 2rem 0;
+  transform-origin: center;
+}
+.station.links { flex-direction: row-reverse; }
+.station .knoten {
+  position: relative; z-index: 1; flex: none;
+  border-radius: 50%; background: var(--hintergrund); padding: 4px;
+  transform-origin: center;
+}
+.station .etikett {
+  flex: 1; position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: .25rem;
+  align-items: flex-start; text-align: left;
+  transform-origin: left center;
+}
+.station.links .etikett { align-items: flex-end; text-align: right; transform-origin: right center; }
+.station .etikett .name,
+.station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; hyphens: manual; }
+.station .etikett .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.2; }
+.station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
+/* Ausgewählte Lektion: Ring um die Scheibe + Kennzeichnung im Text */
+.station.ausgewaehlt .knoten { outline: 3px solid var(--blau); outline-offset: 2px; }
+.station .marke {
+  display: inline-flex; align-items: center; gap: .25rem;
+  font-size: var(--fs-meta); font-weight: 700; color: var(--blau);
+  background: var(--hintergrund); padding: 0 .25rem;
+}
+.pfad-ende { text-align: center; color: var(--grau); font-size: var(--fs-meta); position: relative; z-index: 1; }
+.pfad-ende span { display: inline-block; background: var(--hintergrund); padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: 999px; }
+/* Platz unten, damit Lektion 1 nicht am Rand klebt */
+.pfad-auslauf { height: 2rem; }
+
+/* ---------- Listen und Karten ---------- */
+.zeile { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .5rem .25rem; text-align: left; border-radius: var(--radius); text-decoration: none; color: inherit; }
+.zeile .txt { flex: 1; }
+.zeile .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.25; }
+.zeile .unter { color: var(--grau); font-size: var(--fs-meta); line-height: 1.3; }
+.klappe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: 1rem; overflow: hidden; }
+.klappe > button { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; text-align: left; }
+.klappe > button .txt { flex: 1; }
+.klappe > button .name { font-weight: 700; font-size: var(--fs-3); }
+.klappe > button .unter { color: var(--grau); font-size: var(--fs-meta); }
+.klappe .pfeil-runter { color: var(--grau); transition: transform .2s; }
+.klappe.offen .pfeil-runter { transform: rotate(180deg); }
+.klappe .inhalt { border-top: 1px solid var(--linie); padding: 0 1rem; }
+.klappe .inhalt .zeile { border-bottom: 1px solid var(--aus); border-radius: 0; padding: 1rem 0; }
+.klappe .inhalt .zeile:last-child { border-bottom: 0; }
+
+/* ---------- Tools ---------- */
+.suche { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--aus-linie); border-radius: var(--radius); background: var(--flaeche); padding: 0 1rem; min-height: 52px; margin-bottom: 1rem; color: var(--grau); }
+.suche input { flex: 1; border: 0; background: none; font: inherit; padding: .5rem 0; color: var(--text); }
+.suche input:focus { outline: none; }
+.suche:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
+.werkzeug { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: .5rem; color: inherit; text-decoration: none; }
+.werkzeug .symbol { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--linie); display: grid; place-items: center; color: var(--blau); flex: none; }
+.werkzeug .txt { flex: 1; }
+.werkzeug .name { font-weight: 700; font-size: var(--fs-3); display: block; }
+.werkzeug .unter { color: var(--grau); font-size: var(--fs-meta); }
+.werkzeug > svg.ic:last-child { color: var(--grau); }
+dl.glossar { margin: 0; }
+dl.glossar div { padding: .5rem 0; border-bottom: 1px solid var(--linie); }
+dl.glossar dt { font-weight: 700; font-size: var(--fs-3); }
+dl.glossar dd { margin: 0; }
+
+/* ---------- Lektion ---------- */
+.lektion-status { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: var(--fs-meta); color: var(--grau); font-weight: 700; }
+.lektion-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.platzhalter {
+  display: grid; place-items: center; text-align: center;
+  background: var(--platzhalter); border: 1px dashed var(--aus-linie); border-radius: var(--radius);
+  color: var(--grau); padding: 2rem 1rem; min-height: 180px; margin: 0 0 1rem;
+}
+.uebung-kasten { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: 1rem; margin: 0 0 1rem; }
+.uebung-kasten .art { font-size: var(--fs-meta); font-weight: 700; color: var(--blau); margin: 0 0 .5rem; }
+
+/* ---------- Einstellungen ---------- */
+.gruppe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: .5rem; }
+.gruppe .eintrag { display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; min-height: 56px; width: 100%; text-align: left; }
+.gruppe .eintrag + .eintrag { border-top: 1px solid var(--linie); }
+.gruppe .eintrag .txt { flex: 1; }
+.gruppe .eintrag .unter { color: var(--grau); font-size: var(--fs-meta); display: block; }
+.gruppe .aufgeklappt { padding: 0 1rem 1rem; }
+.schalter { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.schalter .zustand { font-size: var(--fs-meta); color: var(--grau); width: 2rem; text-align: right; }
+.schalter .bahn { width: 52px; height: 32px; border-radius: 999px; background: var(--aus); border: 1px solid var(--aus-linie); position: relative; flex: none; transition: background .2s; }
+.schalter .bahn::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid var(--aus-linie); transition: transform .2s; }
+.schalter[aria-checked="true"] .bahn { background: var(--blau); border-color: var(--blau); }
+.schalter[aria-checked="true"] .bahn::after { transform: translateX(20px); }
+.rot { color: var(--rot); }
+
+/* Dialog (Fortschritt zurücksetzen) */
+.dialog { position: absolute; inset: 0; background: var(--schleier); display: grid; place-items: center; padding: 1rem; z-index: 10; }
+.dialog .box { background: var(--hintergrund); border-radius: var(--radius); border: 1px solid var(--linie); padding: 1.5rem; width: 100%; max-width: 360px; }
+.dialog h2 { margin: 0 0 .5rem; }
+.dialog .knoepfe { display: grid; gap: .5rem; }
+
+/* Bewegung reduzieren: keine Übergänge, keine Tiefenwirkung im Lernpfad */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
