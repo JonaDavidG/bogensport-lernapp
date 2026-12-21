@@ -93,31 +93,44 @@ p { margin: 0 0 0.5rem; }
 .auswahl input:checked + span { background: var(--blau); color: #fff; }
 .auswahl input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* Plus/Minus-Eingabe */
-.stepper {
-  display: grid;
-  grid-template-columns: 48px 1fr 48px;
+/* Freie Zahleneingabe */
+.feld {
+  display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-.stepper button {
-  width: 48px;
-  height: 48px;
+  min-height: 48px;
+  padding: 0 1rem;
   border: 1px solid var(--blau);
   border-radius: var(--radius);
   background: var(--flaeche);
-  color: var(--blau);
-  font: inherit;
-  font-size: 1.5rem;
-  cursor: pointer;
 }
-.stepper button:active { background: var(--blau); color: #fff; }
-.stepper output {
-  text-align: center;
+.feld:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.feld input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
   font-size: 1.25rem;
   font-weight: 700;
+  color: var(--text);
+  outline: none;
 }
-.stepper small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--grau); }
+.einheit { color: var(--grau); font-weight: 700; }
+.feld-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.einheiten { grid-template-columns: auto auto; }
+.einheiten span { min-width: 56px; padding: 0 0.75rem; }
+#auszug-umgerechnet { margin-top: 0.5rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 /* Aufklappbare Erklärungen */
 .aufklapp { margin-top: 1rem; }
@@ -152,3 +165,7 @@ p { margin: 0 0 0.5rem; }
   border-radius: var(--radius);
 }
 .quelle { margin-top: 1.5rem; font-size: 0.875rem; color: var(--grau); }
+
+/* Ungültige Eingabe: altes Ergebnis abgeschwächt zeigen */
+.ergebnis.veraltet .ergebnis-zeile,
+.ergebnis.veraltet #erg-karbon-bereich { opacity: 0.4; }

@@ -91,14 +91,62 @@ function zahl(wert) {
   return String(Math.round(wert * 10) / 10).replace(".", ",");
 }
 
+// Eingabe lesen: Komma oder Punkt erlaubt. Gibt NaN zurück, wenn leer.
+function leseZahl(feld) {
+  return parseFloat(String(feld.value).replace(",", "."));
+}
+
+const feldAufschrift = document.getElementById("aufschrift");
+const feldAuszug = document.getElementById("auszug");
+let einheit = "zoll";  // Anzeige-Einheit der Auszugslänge; gerechnet wird immer in Zoll
+
+// Grenzen in Zoll (gelten auch umgerechnet für cm)
+const AUSZUG_MIN = 18, AUSZUG_MAX = 33;
+const ZUG_MIN = 10, ZUG_MAX = 80;
+
+function zeigeFehler(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.hidden = !text;
+}
+
+// Liest beide Felder, prüft sie und rechnet nur mit gültigen Werten.
+function eingabenPruefen() {
+  const zug = leseZahl(feldAufschrift);
+  let ok = true;
+  if (isNaN(zug) || zug < ZUG_MIN || zug > ZUG_MAX) {
+    zeigeFehler("fehler-aufschrift", "Bitte gib eine Zahl zwischen " + ZUG_MIN + " und " + ZUG_MAX + " ein.");
+    ok = false;
+  } else {
+    zeigeFehler("fehler-aufschrift", "");
+    eingabe.aufschrift = zug;
+  }
+
+  const wert = leseZahl(feldAuszug);
+  const zoll = einheit === "cm" ? wert / 2.54 : wert;
+  if (isNaN(zoll) || zoll < AUSZUG_MIN || zoll > AUSZUG_MAX) {
+    const grenzen = einheit === "cm"
+      ? zahl(AUSZUG_MIN * 2.54) + " und " + zahl(AUSZUG_MAX * 2.54) + " cm"
+      : AUSZUG_MIN + " und " + AUSZUG_MAX + " Zoll";
+    zeigeFehler("fehler-auszug", "Bitte gib einen Wert zwischen " + grenzen + " ein.");
+    ok = false;
+  } else {
+    zeigeFehler("fehler-auszug", "");
+    eingabe.auszug = zoll;
+  }
+
+  // Umrechnung in die andere Einheit unter dem Feld anzeigen
+  document.getElementById("auszug-umgerechnet").textContent = isNaN(zoll) ? "" :
+    (einheit === "cm" ? "entspricht " + zahl(zoll) + " Zoll" : "entspricht " + zahl(zoll * 2.54) + " cm");
+
+  document.getElementById("ergebnis").classList.toggle("veraltet", !ok);
+  if (ok) zeigeErgebnis();
+}
+
 function zeigeErgebnis() {
   const zug = echtesZuggewicht(eingabe.aufschrift, eingabe.auszug);
   const laenge = pfeillaenge(eingabe.auszug);
   const karbon = eastonKarbon(eingabe.bogenart, zug, laenge);
-
-  document.getElementById("wert-aufschrift").textContent = eingabe.aufschrift;
-  document.getElementById("wert-auszug").textContent = zahl(eingabe.auszug);
-  document.getElementById("auszug-cm").textContent = zahl(eingabe.auszug * 2.54) + " cm";
 
   document.getElementById("erg-laenge").textContent = laenge + " Zoll";
   document.getElementById("erg-laenge-cm").textContent = "(" + zahl(laenge * 2.54) + " cm)";
@@ -123,13 +171,24 @@ function zeigeErgebnis() {
   document.getElementById("erg-holz").textContent = holzGruppe(zug);
 }
 
-// Plus/Minus-Knöpfe: data-feld, data-schritt, data-min, data-max stehen im HTML.
-document.querySelectorAll("[data-feld]").forEach(function (knopf) {
-  knopf.addEventListener("click", function () {
-    const feld = knopf.dataset.feld;
-    const neu = eingabe[feld] + Number(knopf.dataset.schritt);
-    eingabe[feld] = Math.min(Number(knopf.dataset.max), Math.max(Number(knopf.dataset.min), neu));
-    zeigeErgebnis();
+// Bei jeder Eingabe sofort neu rechnen.
+feldAufschrift.addEventListener("input", eingabenPruefen);
+feldAuszug.addEventListener("input", eingabenPruefen);
+
+// Einheit wechseln: Der Wert im Feld wird automatisch umgerechnet.
+document.querySelectorAll('input[name="einheit"]').forEach(function (radio) {
+  radio.addEventListener("change", function () {
+    const wert = leseZahl(feldAuszug);
+    einheit = radio.value;
+    if (!isNaN(wert)) {
+      const neu = einheit === "cm" ? wert * 2.54 : wert / 2.54;
+      feldAuszug.value = Math.round(neu * 10) / 10;
+    }
+    // Schrittweite passend zur Einheit
+    feldAuszug.step = einheit === "cm" ? "1" : "0.5";
+    feldAuszug.min = einheit === "cm" ? String(Math.round(AUSZUG_MIN * 2.54)) : String(AUSZUG_MIN);
+    feldAuszug.max = einheit === "cm" ? String(Math.round(AUSZUG_MAX * 2.54)) : String(AUSZUG_MAX);
+    eingabenPruefen();
   });
 });
 
@@ -137,8 +196,8 @@ document.querySelectorAll("[data-feld]").forEach(function (knopf) {
 document.querySelectorAll('input[name="bogenart"]').forEach(function (radio) {
   radio.addEventListener("change", function () {
     eingabe.bogenart = radio.value;
-    zeigeErgebnis();
+    eingabenPruefen();
   });
 });
 
-zeigeErgebnis();
+eingabenPruefen();
