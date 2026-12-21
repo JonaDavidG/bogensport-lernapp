@@ -100,7 +100,6 @@ function zeigeErgebnis() {
   document.getElementById("wert-auszug").textContent = zahl(eingabe.auszug);
   document.getElementById("auszug-cm").textContent = zahl(eingabe.auszug * 2.54) + " cm";
 
-  document.getElementById("erg-zug").textContent = zahl(zug) + " lb";
   document.getElementById("erg-laenge").textContent = laenge + " Zoll";
   document.getElementById("erg-laenge-cm").textContent = "(" + zahl(laenge * 2.54) + " cm)";
 
