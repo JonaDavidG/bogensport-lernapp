@@ -63,18 +63,20 @@ var AnsichtLernpfad = (function () {
   /*
     Beschriftung des Knopfs (Entscheidung J, 20.12.2026):
     - ganz am Anfang (noch nichts gelernt):         "Lernen starten"
-    - empfohlene oder angefangene Lektion:          "Weiterlernen", rechts der Pfeil ➤
+    - empfohlene oder angefangene Lektion:          "Weiterlernen"
     - frei gewählte, noch nicht begonnene Lektion:  "Lektion starten"
     - fertige Lektion (5/5):                        "Lektion wiederholen"
+    Hinter jeder Beschriftung steht der Pfeil ➤.
     Über dem Knopf steht, um welche Lektion es geht (Entscheidung J, 22.12.2026):
     "Nächste Lektion: …" bei der empfohlenen, sonst "Ausgewählte Lektion: …".
   */
   function startKnopf(l, empfohlen) {
     var erledigt = Speicher.erledigt(l.id);
-    var text, pfeil = "", abschnitt = erledigt + 1;
+    var text, abschnitt = erledigt + 1;
+    var pfeil = ICON.pfeilWeiter.replace('class="ic"', 'class="ic weiter-pfeil"');
     if (erledigt >= 5) { text = "Lektion wiederholen"; abschnitt = 1; }
     else if (!App.irgendwasGelernt()) text = "Lernen starten";
-    else if (l === empfohlen || erledigt > 0) { text = "Weiterlernen"; pfeil = ICON.pfeilWeiter.replace('class="ic"', 'class="ic weiter-pfeil"'); }
+    else if (l === empfohlen || erledigt > 0) text = "Weiterlernen";
     else text = "Lektion starten";
     var zeile = (l === empfohlen ? "Nächste" : "Ausgewählte") + " Lektion: ";
     return '<p class="naechste-lektion" id="naechste-lektion">' + zeile + "<b>" + l.titel + "</b></p>" +

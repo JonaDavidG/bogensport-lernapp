@@ -207,7 +207,7 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
    Die Zeile ist so groß wie die Lektionsnamen auf dem Pfad. */
 .naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-3); line-height: 1.25; text-wrap: balance; hyphens: manual; }
 .naechste-lektion + .knopf { font-size: var(--fs-2); }
-/* "Weiterlernen": Pfeil ➤ neben dem Text */
+/* Pfeil ➤ neben dem Text */
 .knopf .weiter-pfeil { width: 1.5rem; height: 1.5rem; }
 
 /* ---------- Zielscheibe ---------- */
