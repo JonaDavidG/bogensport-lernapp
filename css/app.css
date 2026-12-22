@@ -318,7 +318,10 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .sortierknopf[aria-pressed="true"] { background: var(--blau); color: var(--auf-farbe); }
 .glossar-status { margin: 0 0 1rem; color: var(--grau); font-size: var(--fs-meta); }
 dl.glossar { margin: 0; }
-dl.glossar div { padding: .5rem 0; border-bottom: 1px solid var(--linie); }
+#treffer h2 { margin-top: 2.25rem; }        /* Buchstaben */
+#treffer .klappe { margin-bottom: 1.5rem; } /* Kategorien */
+#treffer .glossar-status + h2 { margin-top: 1.5rem; }
+dl.glossar div { padding: .75rem 0; border-bottom: 1px solid var(--linie); }
 dl.glossar dt { font-weight: 700; font-size: var(--fs-3); }
 dl.glossar dd { margin: 0; }
 
