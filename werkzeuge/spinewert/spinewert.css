@@ -212,3 +212,8 @@ p { margin: 0 0 0.5rem; }
 /* Titel nie mitten im Wort umbrechen, auf sehr schmalen Handys dafür kleiner */
 h1 { white-space: nowrap; }
 @media (max-width: 359px) { h1 { font-size: 1.625rem; } }
+
+/* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
+   balance = kurze Texte werden auf etwa gleich lange Zeilen verteilt, pretty = kein einzelnes Wort in der letzten Zeile */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }

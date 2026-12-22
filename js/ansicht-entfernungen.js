@@ -1,5 +1,5 @@
 /*
-  Ansicht: Werkzeug "Entfernungen und Auflagen"
+  Ansicht: Werkzeug "Distanz und Scheibe"
   ---------------------------------------------
   Alter (heutiges Alter) und Bogenart eingeben, darunter erscheinen sofort die passenden Zeilen
   aus js/daten-entfernungen.js, sortiert nach Verband und Disziplin.
@@ -11,7 +11,7 @@ var AnsichtEntfernungen = (function () {
   var bogen = "Recurve";
 
   function zeige() {
-    App.inhalt.innerHTML = App.titel("Entfernungen und Auflagen") +
+    App.inhalt.innerHTML = App.titel("Distanz und Scheibe") +
       "<p>Gib dein Alter ein und wähle deinen Bogen. Du siehst dann, auf welche Entfernung du im Turnier schießt.</p>" +
       '<div class="eingaben">' +
         '<div><label for="alter">Dein Alter</label>' +

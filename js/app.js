@@ -175,7 +175,8 @@ App.haltWoerterZusammen = function () {
   while (texte.nextNode()) {
     if (texte.currentNode.parentNode.tagName === "OPTION") continue; // Auswahllisten brechen nicht um
     var alt = texte.currentNode.data;
-    var neu = alt.replace(/([-–])(?=[^\s\u2060])/g, "$1\u2060");
+    var neu = alt.replace(/([-–])(?=[^\s\u2060])/g, "$1\u2060")
+      .replace(/(\d) (?=(m|cm|lbs|Zoll|Pfeile)\b)/g, "$1\u00A0"); // "70 m" bleibt zusammen (festes Leerzeichen)
     if (neu !== alt) texte.currentNode.data = neu;
   }
 };

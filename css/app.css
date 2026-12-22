@@ -191,6 +191,12 @@ p { margin: 0 0 1rem; }
 ul.aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
 ul.aufzaehlung li + li { margin-top: .5rem; }
 
+/* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
+   balance = kurze Texte werden auf etwa gleich lange Zeilen verteilt, pretty = kein einzelnes Wort in der letzten Zeile */
+h1, h2, h3, .name, .unter, .platzhalter, .hinweis, .knopf { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.unter { display: block; } /* balance wirkt nur bei Blöcken */
+
 /* ---------- Buttons ---------- */
 .knopf {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
@@ -325,7 +331,7 @@ dl.glossar div { padding: 1rem 0; border-bottom: 1px solid var(--linie); }
 dl.glossar dt { font-weight: 700; font-size: var(--fs-3); }
 dl.glossar dd { margin: 0; }
 
-/* Werkzeug "Entfernungen und Auflagen" */
+/* Werkzeug "Distanz und Scheibe" */
 .eingaben { display: grid; gap: 1rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
 .eingaben label { display: block; font-weight: 700; font-size: var(--fs-3); margin-bottom: .5rem; }
 .eingaben input, .eingaben select {

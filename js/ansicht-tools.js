@@ -3,14 +3,14 @@
   ----------------------
   Liste der Werkzeuge: Rechner, Entfernungen, Checkliste und Glossar.
   Der Spinewert-Rechner liegt als eigene Seite im Ordner werkzeuge/,
-  "Entfernungen und Auflagen" steht in js/ansicht-entfernungen.js, das Glossar in js/ansicht-glossar.js.
+  "Distanz und Scheibe" steht in js/ansicht-entfernungen.js, das Glossar in js/ansicht-glossar.js.
 */
 var AnsichtTools = (function () {
 
   var WERKZEUGE = [
     { id: "spinewert", name: "Spinewert-Rechner", unter: "Berechne, welche Pfeile zu dir passen", icon: ICON.pfeil,
       adresse: "werkzeuge/spinewert/index.html" },
-    { id: "entfernungen", name: "Entfernungen und Auflagen", unter: "Was du in deiner Klasse und deinem Alter schießt", icon: ICON.auflage,
+    { id: "entfernungen", name: "Distanz und Scheibe", unter: "Finde die richtige Entfernung und Scheibengröße für dich", icon: ICON.auflage,
       zeige: function () { AnsichtEntfernungen.zeige(); } },
     { id: "checkliste", name: "Checkliste Bogenkauf", unter: "Worauf du beim Kauf achtest", icon: ICON.checkliste },
     { id: "glossar", name: "Glossar", unter: "Fachbegriffe suchen und nachlesen", icon: ICON.buch,
