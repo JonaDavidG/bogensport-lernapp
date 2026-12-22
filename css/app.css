@@ -378,7 +378,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .abschluss-scheibe .scheibe { width: 100%; height: auto; overflow: visible; }
 .abschluss-text .titel { margin-bottom: .5rem; }
 .abschluss-text p { margin-bottom: 0; text-wrap: balance; }
-.abschluss-text .aufruf { margin-top: 1.5rem; font-size: var(--fs-2); font-weight: 700; line-height: 1.3; } /* hervorgehoben: lädt zum Weiterlernen ein */
+.abschluss-text .aufruf { color: var(--blau); margin-top: 1.5rem; font-size: var(--fs-2); font-weight: 700; line-height: 1.3; } /* hervorgehoben: lädt zum Weiterlernen ein */
 .abschluss-knoepfe { display: grid; gap: .5rem; }
 @media (max-height: 640px) { .abschluss-scheibe { width: 7rem; margin-bottom: 1rem; } }
 .platzhalter {
