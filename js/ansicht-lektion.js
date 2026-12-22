@@ -3,8 +3,8 @@
   ----------------
   Jede Lektion hat genau 5 Abschnitte. Oben zeigt die Zielscheibe, wie viele erledigt sind.
   "Weiter" markiert den aktuellen Abschnitt als erledigt.
-  Nach Abschnitt 5 folgt der Abschluss (Wunsch J, 22.12.2026): Der Pfeil trifft die Scheibe oben,
-  sie wandert in die Mitte und wird größer. Darunter stehen das Lob und zwei Knöpfe.
+  Nach Abschnitt 5 folgt der Abschluss (Wunsch J, 22.12.2026): Die Scheibe wandert von oben in die Mitte
+  und wird größer, dann trifft der Pfeil. Darunter stehen das Lob und zwei Knöpfe.
 */
 var AnsichtLektion = (function () {
 
@@ -56,7 +56,7 @@ var AnsichtLektion = (function () {
     App.inhalt.innerHTML =
       '<div class="abschluss-mitte">' +
         '<div class="abschluss-scheibe">' + zielscheibe(5, 176, "") + "</div>" +
-        '<div class="abschluss-text"><p class="kicker">' + l.titel + "</p>" + App.titel("Klasse!") +
+        '<div class="abschluss-text">' + App.titel("Klasse!") +
         "<p>Du hast die Lektion erfolgreich bestanden.</p>" +
         "<p>" + (naechste ? "Lerne gleich weiter und starte die nächste Lektion." : "Du hast damit den ganzen Lernpfad geschafft.") + "</p></div></div>";
 
@@ -71,10 +71,11 @@ var AnsichtLektion = (function () {
   }
 
   /*
-    Animation im Abschluss (etwa 1,5 Sekunden):
-    1. Der Pfeil trifft die kleine Scheibe oben in der Kopfzeile.
+    Animation im Abschluss (etwa 1,6 Sekunden):
+    1. Der letzte Ring der kleinen Scheibe in der Kopfzeile wird gold.
     2. Die Scheibe wandert nach unten in die Mitte und wird größer.
-    3. Text und Knöpfe blenden ein.
+    3. Der Pfeil fliegt ein und trifft die Mitte, die Scheibe federt kurz nach.
+    4. Text und Knöpfe blenden ein.
     Ohne Startplatz (Seite neu geladen) oder bei "Bewegung reduzieren" steht alles sofort da.
   */
   function animiereAbschluss() {
@@ -87,21 +88,25 @@ var AnsichtLektion = (function () {
     var oben = "translate(" + (start.left - ziel.left) + "px, " + (start.top - ziel.top) + "px) scale(" + start.width / ziel.width + ")";
     var sanft = "cubic-bezier(.3, .9, .3, 1)";
 
-    // 1. letzter Ring wird gold, Pfeil fliegt ein (Maße im Koordinatensystem der Zielscheibe)
+    // 1. letzter Ring wird gold
     scheibe.querySelectorAll("circle")[4].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
-    scheibe.querySelector(".treffer").animate(
-      [{ transform: "translate(260px, -260px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 300, delay: 150, easing: "ease-in", fill: "backwards" });
 
     // 2. Scheibe wandert in die Mitte. Solange darf sie über den Rand des Inhalts hinausragen.
     App.inhalt.classList.add("bewegt");
-    scheibe.animate([{ transform: oben }, { transform: "none" }], { duration: 700, delay: 600, easing: sanft, fill: "backwards" })
-      .onfinish = function () { App.inhalt.classList.remove("bewegt"); };
+    scheibe.animate([{ transform: oben }, { transform: "none" }], { duration: 700, delay: 200, easing: sanft, fill: "backwards" });
 
-    // 3. Text, Kopfzeile und Knöpfe blenden ein
+    // 3. Pfeil fliegt ein (Maße im Koordinatensystem der Zielscheibe), beim Treffer federt die Scheibe
+    scheibe.querySelector(".treffer").animate(
+      [{ transform: "translate(420px, -420px)", opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1 }],
+      { duration: 300, delay: 950, easing: "ease-in", fill: "backwards" })
+      .onfinish = function () { App.inhalt.classList.remove("bewegt"); };
+    scheibe.querySelector(".scheibe").animate(
+      [{ transform: "none" }, { transform: "scale(.95)" }, { transform: "none" }], { duration: 200, delay: 1250, easing: "ease-out" });
+
+    // 4. Text, Kopfzeile und Knöpfe blenden ein
     [App.kopf.querySelector(".lektion-status"), App.inhalt.querySelector(".abschluss-text"), App.fuss.firstChild].forEach(function (el) {
       el.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
-        { duration: 300, delay: 1050, easing: "ease-out", fill: "backwards" });
+        { duration: 300, delay: 1300, easing: "ease-out", fill: "backwards" });
     });
   }
 
