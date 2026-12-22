@@ -245,6 +245,10 @@ p, li, dd { text-wrap: pretty; }
   margin: 2rem 0;
   transform-origin: center;
 }
+/* Tippfläche: die ganze Zeile von Rand zu Rand, dazu je 1rem darüber und darunter (bis zur Nachbarlektion) */
+.station { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.station::before { content: ""; position: absolute; inset: -1rem 0; }
+.station:active .etikett { opacity: .7; }
 .station.links { flex-direction: row-reverse; }
 .station .knoten {
   position: relative; z-index: 1; flex: none;

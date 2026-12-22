@@ -3,7 +3,7 @@
   -------------------------
   - Zickzack-Pfad von unten (Lektion 1) nach oben (letzte Lektion)
   - Jede Lektion als Zielscheibe mit Fortschritt
-  - Antippen wählt eine Lektion aus; der Knopf unten startet sie
+  - Antippen wählt eine Lektion aus und scrollt sie in die Mitte; der Knopf unten startet sie
   - Tiefenwirkung: Die Lektion in der Bildschirmmitte ist am größten,
     nach oben und unten werden Scheibe und Schrift kleiner.
     Bei "Bewegung reduzieren" im Gerät bleibt alles gleich groß.
@@ -29,14 +29,17 @@ var AnsichtLernpfad = (function () {
       '<div class="pfad-auslauf"></div></div>';
     App.setzeFuss(startKnopf(auswahl, empfohlen));
 
-    // Antippen einer Lektion = auswählen (nicht sofort öffnen)
-    App.inhalt.querySelectorAll(".knoten, .etikett").forEach(function (el) {
+    // Antippen einer Lektion (Scheibe, Text oder Fläche daneben) = auswählen und in die Mitte scrollen, nicht sofort öffnen
+    App.inhalt.querySelectorAll(".station").forEach(function (el) {
       el.addEventListener("click", function () {
-        App.auswahl = el.closest(".station").dataset.id;
+        App.auswahl = el.dataset.id;
         var scroll = App.inhalt.scrollTop;
         zeige();
-        App.inhalt.scrollTop = scroll;
+        App.inhalt.scrollTop = scroll; // erst dort bleiben, wo man war ...
         tiefe();
+        var neu = App.inhalt.querySelector('.station[data-id="' + App.auswahl + '"]');
+        neu.querySelector(".knoten").focus({ preventScroll: true });
+        App.inhalt.scrollTo({ top: scrollZiel(neu), behavior: bewegungReduziert ? "auto" : "smooth" }); // ... dann sanft scrollen
       });
     });
 
@@ -83,15 +86,51 @@ var AnsichtLernpfad = (function () {
       '<a class="knopf primaer" href="#lektion/' + l.id + "/" + abschnitt + '" aria-describedby="naechste-lektion">' + text + pfeil + "</a>";
   }
 
-  /* Ausgewählte Lektion in die Mitte scrollen */
+  /* Ausgewählte Lektion in die Mitte scrollen (ohne Animation, beim Öffnen) */
   function zentriere(l) {
     var el = App.inhalt.querySelector('.station[data-id="' + l.id + '"]');
     if (!el) return;
-    App.inhalt.scrollTop = mitte(el) - App.inhalt.clientHeight / 2;
+    App.inhalt.scrollTop = scrollZiel(el);
   }
 
   /* Mitte einer Station im Inhaltsbereich (in Pixeln ab oben) */
   function mitte(el) { return el.parentNode.offsetTop + el.offsetTop + el.offsetHeight / 2; }
+
+  /*
+    Maße für das Scrollen:
+    - bildmitte: Mitte des sichtbaren Pfads, also zwischen Fortschrittsbalken und Knopfleiste
+    - versatzUnten / versatzOben: So weit liegen Lektion 1 und die letzte Lektion von der Mitte weg,
+      wenn der Pfad ganz nach unten bzw. ganz nach oben gescrollt ist.
+  */
+  function masse() {
+    var box = App.inhalt;
+    var stationen = box.querySelectorAll(".station");
+    var kopf = box.querySelector(".lernpfad-kopf");
+    var kopfHoehe = getComputedStyle(kopf).position === "sticky" ? kopf.offsetHeight : 0;
+    var bildmitte = (kopfHoehe + box.clientHeight) / 2;
+    var maxScroll = box.scrollHeight - box.clientHeight;
+    var unten = mitte(stationen[stationen.length - 1]); // Lektion 1
+    var oben = mitte(stationen[0]);                     // letzte Lektion
+    return {
+      stationen: stationen, bildmitte: bildmitte, maxScroll: maxScroll, unten: unten, oben: oben,
+      versatzUnten: unten - (maxScroll + bildmitte),
+      versatzOben: bildmitte - oben
+    };
+  }
+
+  /*
+    Scroll-Position, bei der eine Lektion am größten ist.
+    Normalerweise steht sie dann in der Mitte. Die ersten und letzten Lektionen können nicht ganz
+    in die Mitte rücken, weil der Pfad dort endet. Dort wandert der Fokus doppelt so schnell (siehe tiefe),
+    deshalb wird der Abstand halbiert.
+  */
+  function scrollZiel(el) {
+    var m = masse(), y = mitte(el);
+    var vomEnde = (m.unten - y) / 2, vomAnfang = (y - m.oben) / 2;
+    if (vomEnde < m.versatzUnten) return m.maxScroll - vomEnde;
+    if (vomAnfang < m.versatzOben) return vomAnfang;
+    return y - m.bildmitte;
+  }
 
   /*
     Tiefenwirkung beim Scrollen.
@@ -100,23 +139,13 @@ var AnsichtLernpfad = (function () {
     So ist am Anfang Lektion 1 am größten, dann 2, dann 3; ab Lektion 3 liegt der Fokus mittig.
   */
   function tiefe() {
-    if (bewegungReduziert) return;
-    var box = App.inhalt;
-    var stationen = box.querySelectorAll(".station");
-    if (!stationen.length) return;
-    var hoehe = box.clientHeight;
-    var maxScroll = box.scrollHeight - hoehe;
-    var fokus = box.scrollTop + hoehe / 2;
+    if (bewegungReduziert || !App.inhalt.querySelector(".station")) return;
+    var m = masse(), scroll = App.inhalt.scrollTop, hoehe = App.inhalt.clientHeight;
+    var fokus = scroll + m.bildmitte;
+    if (m.versatzUnten > 0) fokus += Math.max(0, m.versatzUnten - (m.maxScroll - scroll));
+    if (m.versatzOben > 0) fokus -= Math.max(0, m.versatzOben - scroll);
 
-    var unten = mitte(stationen[stationen.length - 1]);          // Lektion 1
-    var versatzUnten = unten - (maxScroll + hoehe / 2);           // > 0, wenn Lektion 1 unter der Mitte liegt
-    if (versatzUnten > 0) fokus += versatzUnten * Math.max(0, 1 - (maxScroll - box.scrollTop) / versatzUnten);
-
-    var oben = mitte(stationen[0]);                               // letzte Lektion
-    var versatzOben = hoehe / 2 - oben;                           // > 0, wenn sie über der Mitte liegt
-    if (versatzOben > 0) fokus -= versatzOben * Math.max(0, 1 - box.scrollTop / versatzOben);
-
-    stationen.forEach(function (st) {
+    m.stationen.forEach(function (st) {
       var abstand = Math.abs(mitte(st) - fokus);
       var faktor = 1 - (1 - KLEINSTE_GROESSE) * Math.min(abstand / (hoehe * 0.55), 1);
       st.querySelector(".knoten").style.transform = "scale(" + faktor.toFixed(3) + ")";
