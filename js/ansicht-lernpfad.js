@@ -31,14 +31,15 @@ var AnsichtLernpfad = (function () {
 
     // Antippen einer Lektion (Scheibe, Text oder Fläche daneben) = auswählen und in die Mitte scrollen, nicht sofort öffnen
     App.inhalt.querySelectorAll(".station").forEach(function (el) {
-      el.addEventListener("click", function () {
+      el.addEventListener("click", function (ereignis) {
         App.auswahl = el.dataset.id;
         var scroll = App.inhalt.scrollTop;
         zeige();
         App.inhalt.scrollTop = scroll; // erst dort bleiben, wo man war ...
         tiefe();
         var neu = App.inhalt.querySelector('.station[data-id="' + App.auswahl + '"]');
-        neu.querySelector(".knoten").focus({ preventScroll: true });
+        // Bei Tastaturbedienung (detail = 0) bleibt der Fokus auf der Lektion, beim Tippen soll kein Fokusring erscheinen
+        if (ereignis.detail === 0) neu.querySelector(".knoten").focus({ preventScroll: true });
         App.inhalt.scrollTo({ top: scrollZiel(neu), behavior: bewegungReduziert ? "auto" : "smooth" }); // ... dann sanft scrollen
       });
     });
