@@ -7,6 +7,7 @@
   - Tiefenwirkung: Die Lektion in der Bildschirmmitte ist am größten,
     nach oben und unten werden Scheibe und Schrift kleiner.
     Bei "Bewegung reduzieren" im Gerät bleibt alles gleich groß.
+  - Der Pfad beginnt unten in der Mitte und führt von dort zu Lektion 1
   - Pfadlinie grün bis zur empfohlenen Lektion, danach grau
 */
 var AnsichtLernpfad = (function () {
@@ -65,6 +66,8 @@ var AnsichtLernpfad = (function () {
     - empfohlene oder angefangene Lektion:          "Weiterlernen", rechts der Pfeil ➤
     - frei gewählte, noch nicht begonnene Lektion:  "Lektion starten"
     - fertige Lektion (5/5):                        "Lektion wiederholen"
+    Über dem Knopf steht, um welche Lektion es geht (Entscheidung J, 22.12.2026):
+    "Nächste Lektion: …" bei der empfohlenen, sonst "Ausgewählte Lektion: …".
   */
   function startKnopf(l, empfohlen) {
     var erledigt = Speicher.erledigt(l.id);
@@ -73,8 +76,9 @@ var AnsichtLernpfad = (function () {
     else if (!App.irgendwasGelernt()) text = "Lernen starten";
     else if (l === empfohlen || erledigt > 0) { text = "Weiterlernen"; pfeil = ICON.pfeilWeiter.replace('class="ic"', 'class="ic weiter-pfeil"'); }
     else text = "Lektion starten";
-    return '<a class="knopf primaer" href="#lektion/' + l.id + "/" + abschnitt + '">' +
-      '<span class="beschriftung"><span>' + text + "</span><small>" + l.titel.replace(/\u00AD/g, "") + "</small></span>" + pfeil + "</a>";
+    var zeile = (l === empfohlen ? "Nächste" : "Ausgewählte") + " Lektion: ";
+    return '<p class="naechste-lektion" id="naechste-lektion">' + zeile + "<b>" + l.titel + "</b></p>" +
+      '<a class="knopf primaer" href="#lektion/' + l.id + "/" + abschnitt + '" aria-describedby="naechste-lektion">' + text + pfeil + "</a>";
   }
 
   /* Ausgewählte Lektion in die Mitte scrollen */
@@ -128,7 +132,9 @@ var AnsichtLernpfad = (function () {
     var fertigBis = 0;
     while (fertigBis < LEKTIONEN.length && Speicher.erledigt(LEKTIONEN[fertigBis].id) >= 5) fertigBis++;
     var grau = "", gruen = "", n = punkte.length;
-    for (var i = 0; i < n - 1; i++) {
+    // Startpunkt des Pfads: unten in der Mitte, direkt über der Knopfleiste. Von dort geht es zu Lektion 1.
+    punkte.push({ x: pfad.offsetWidth / 2, y: pfad.offsetHeight });
+    for (var i = 0; i < n; i++) {
       var a = punkte[i], b = punkte[i + 1], m = (a.y + b.y) / 2;
       var stueck = "M" + a.x + "," + a.y + " C" + a.x + "," + m + " " + b.x + "," + m + " " + b.x + "," + b.y + " ";
       if (n - 1 - i <= fertigBis) gruen += stueck; else grau += stueck;
