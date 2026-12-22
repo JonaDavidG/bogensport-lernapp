@@ -205,9 +205,8 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .knopf:disabled { opacity: .4; cursor: default; }
 .knopf .beschriftung { display: flex; flex-direction: column; align-items: flex-start; text-align: left; flex: 1; }
 .knopf .beschriftung small { font-weight: 400; font-size: var(--fs-meta); opacity: .92; }
-/* "Weiterlernen ➤": Pfeil direkt hinter dem Wort, mit etwas mehr Abstand */
-.knopf .zeile1 { display: inline-flex; align-items: center; }
-.knopf .weiter-pfeil { margin-left: .75rem; width: 1.125rem; height: 1.125rem; }
+/* "Weiterlernen": Pfeil ➤ am rechten Rand des Knopfs */
+.knopf .weiter-pfeil { width: 1.5rem; height: 1.5rem; }
 
 /* ---------- Zielscheibe ---------- */
 .scheibe { display: block; flex: none; }
@@ -263,11 +262,6 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
   content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: 50%;
   background: var(--glow-innen);
   box-shadow: 0 0 12px 4px var(--glow-innen), 0 0 28px 12px var(--glow-aussen);
-}
-.station .marke {
-  display: inline-flex; align-items: center; gap: .25rem;
-  font-size: var(--fs-meta); font-weight: 700; color: var(--blau);
-  background: var(--hintergrund); padding: 0 .25rem;
 }
 .pfad-ende { text-align: center; color: var(--grau); font-size: var(--fs-meta); position: relative; z-index: 1; }
 .pfad-ende span { display: inline-block; background: var(--hintergrund); padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: 999px; }

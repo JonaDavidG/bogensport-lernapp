@@ -56,14 +56,13 @@ var AnsichtLernpfad = (function () {
       '<span class="etikett" aria-hidden="true">' +
         '<span class="name">' + l.titel + "</span>" +
         '<span class="bereich">' + App.bereichName(l.bereich) + " · " + erledigt + "/5</span>" +
-        (empfohlen ? '<span class="marke">Empfohlen</span>' : "") +
       "</span></div>";
   }
 
   /*
     Beschriftung des Knopfs (Entscheidung J, 20.12.2026):
     - ganz am Anfang (noch nichts gelernt):         "Lernen starten"
-    - empfohlene oder angefangene Lektion:          "Weiterlernen ➤"
+    - empfohlene oder angefangene Lektion:          "Weiterlernen", rechts der Pfeil ➤
     - frei gewählte, noch nicht begonnene Lektion:  "Lektion starten"
     - fertige Lektion (5/5):                        "Lektion wiederholen"
   */
@@ -75,7 +74,7 @@ var AnsichtLernpfad = (function () {
     else if (l === empfohlen || erledigt > 0) { text = "Weiterlernen"; pfeil = ICON.pfeilWeiter.replace('class="ic"', 'class="ic weiter-pfeil"'); }
     else text = "Lektion starten";
     return '<a class="knopf primaer" href="#lektion/' + l.id + "/" + abschnitt + '">' +
-      '<span class="beschriftung"><span class="zeile1">' + text + pfeil + "</span><small>" + App.nummer(l) + ". " + l.titel.replace(/\u00AD/g, "") + " · " + App.bereichName(l.bereich) + "</small></span></a>";
+      '<span class="beschriftung"><span>' + text + "</span><small>" + l.titel.replace(/\u00AD/g, "") + "</small></span>" + pfeil + "</a>";
   }
 
   /* Ausgewählte Lektion in die Mitte scrollen */
