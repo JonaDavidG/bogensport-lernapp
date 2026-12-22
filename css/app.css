@@ -211,7 +211,8 @@ p, li, dd { text-wrap: pretty; }
 /* Lernpfad: Über dem Knopf steht die Lektion, im Knopf nur die Aktion.
    Die Zeile ist so groß wie die Lektionsnamen auf dem Pfad. */
 .naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-3); line-height: 1.25; text-wrap: balance; }
-.naechste-lektion + .knopf { font-size: var(--fs-2); }
+/* Pillenform wie der aktive Tab. Feste Breite, damit der Knopf bei allen vier Beschriftungen gleich groß bleibt. */
+.naechste-lektion + .knopf { font-size: var(--fs-2); width: 17rem; max-width: 100%; margin: 0 auto; border-radius: 999px; }
 /* Pfeil ➤ neben dem Text */
 .knopf .weiter-pfeil { width: 1.5rem; height: 1.5rem; }
 
