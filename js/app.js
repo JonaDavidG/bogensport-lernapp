@@ -23,7 +23,8 @@ var App = {
   auswahl: null,          // auf dem Lernpfad ausgewählte Lektion (id)
   letzterTab: "lernpfad", // wohin "Zurück" aus Lektion/Einstellungen führt
   offeneKlappen: {},      // aufgeklappte Bereiche im Tab Fortschritt / Einstellungen
-  suchbegriff: ""
+  suchbegriff: "",
+  aktuelleAnsicht: null   // gerade gezeigte Ansicht (erster Teil der Adresse)
 };
 
 /* ---------- Hilfen zum Lernstand ---------- */
@@ -90,9 +91,40 @@ App.zeichneTabs = function (aktiv) {
     ["fortschritt", ICON.balken, "Fortschritt"],
     ["tools", ICON.werkzeugkiste, "Tools"]
   ];
-  App.tabs.innerHTML = tabs.map(function (t) {
-    return '<a href="#' + t[0] + '"' + (t[0] === aktiv ? ' aria-current="page"' : "") + ">" + t[1] + "<span>" + t[2] + "</span></a>";
-  }).join("");
+  // Leiste nur einmal aufbauen, danach nur den aktiven Tab umschalten (sonst gäbe es keinen Übergang)
+  if (!App.tabs.children.length) {
+    App.tabs.innerHTML = '<span class="pille" aria-hidden="true"></span>' + tabs.map(function (t) {
+      return '<a href="#' + t[0] + '">' + t[1] + "<span>" + t[2] + "</span></a>";
+    }).join("");
+  }
+  App.tabs.querySelectorAll("a").forEach(function (a) {
+    if (a.getAttribute("href") === "#" + aktiv) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+};
+
+/* Farbige Pille hinter den aktiven Tab schieben. sofort = ohne Bewegung (Start, Fenstergröße) */
+App.schiebePille = function (sofort) {
+  var pille = App.tabs.querySelector(".pille");
+  var tab = App.tabs.querySelector("[aria-current]");
+  if (App.tabs.hidden || !pille || !tab) return;
+  pille.classList.toggle("sofort", sofort);
+  pille.dataset.tab = tab.getAttribute("href").slice(1);
+  pille.style.width = tab.offsetWidth + "px";
+  pille.style.transform = "translateX(" + tab.offsetLeft + "px)";
+};
+
+/* Übergang beim Tab-Wechsel: Der neue Inhalt gleitet aus der Richtung des Tabs herein und blendet ein */
+App.tabUebergang = function (von, zu) {
+  var reihenfolge = ["lernpfad", "fortschritt", "tools"];
+  var richtung = reihenfolge.indexOf(zu) > reihenfolge.indexOf(von) ? 1 : -1;
+  if (!App.inhalt.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [App.inhalt, App.fuss].forEach(function (el) {
+    el.animate(
+      [{ opacity: 0, transform: "translateX(" + richtung * 32 + "px)" }, { opacity: 1, transform: "none" }],
+      { duration: 240, easing: "cubic-bezier(.2, .8, .2, 1)" }
+    );
+  });
 };
 
 /* ---------- Router: zeigt die Ansicht passend zur Adresse ---------- */
@@ -102,14 +134,20 @@ App.zeige = function () {
   var ziel = teile[0];
   var istTab = ["lernpfad", "fortschritt", "tools"].indexOf(ziel) >= 0;
 
+  var vorher = App.aktuelleAnsicht;   // für den Übergang beim Tab-Wechsel
+  var tabsWarenWeg = App.tabs.hidden;
+  App.aktuelleAnsicht = ziel;
   if (istTab) App.letzterTab = ziel;
+  if (ziel === "werkzeug") App.letzterTab = "tools";   // auch wenn die Seite dort neu geladen wird
   // Tab-Farbe: Unterseiten erben die Farbe ihres Tabs, Einstellungen bleiben neutral
   App.rahmen.dataset.tab = ziel === "einstellungen" ? "" : (ziel === "lektion" ? "lernpfad" : (istTab ? ziel : App.letzterTab));
   App.tabs.hidden = ziel === "lektion";
   App.rahmen.classList.toggle("ohne-tabs", ziel === "lektion");
   App.zeichneTabs(istTab ? ziel : App.letzterTab);
+  App.schiebePille(!vorher || tabsWarenWeg);
   var offenerDialog = App.rahmen.querySelector(".dialog");
   if (offenerDialog) offenerDialog.remove();
+  App.inhalt.className = "";
   App.inhalt.scrollTop = 0;
   App.inhalt.onscroll = null;
 
@@ -120,6 +158,9 @@ App.zeige = function () {
   else if (ziel === "einstellungen") AnsichtEinstellungen.zeige();
   else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), parseInt(teile[2], 10) || 1);
   else location.replace("#lernpfad");
+
+  var warTab = ["lernpfad", "fortschritt", "tools"].indexOf(vorher) >= 0;
+  if (istTab && warTab && vorher !== ziel) App.tabUebergang(vorher, ziel);
 };
 
 /* ---------- Start ---------- */
@@ -137,5 +178,6 @@ document.addEventListener("DOMContentLoaded", function () {
   App.auswahl = start ? start.id : LEKTIONEN[0].id;
 
   window.addEventListener("hashchange", App.zeige);
+  window.addEventListener("resize", function () { App.schiebePille(true); });
   App.zeige();
 });

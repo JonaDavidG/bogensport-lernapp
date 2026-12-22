@@ -2,14 +2,16 @@
   Ansicht: Tools (Tab 3)
   ----------------------
   Schnellsuche über Lektionen und Glossar, Liste der Werkzeuge, Glossar.
-  Werkzeuge, die schon fertig sind, liegen als eigene Seite im Ordner werkzeuge/.
+  Der Spinewert-Rechner liegt als eigene Seite im Ordner werkzeuge/,
+  "Entfernungen und Auflagen" steht in js/ansicht-entfernungen.js.
 */
 var AnsichtTools = (function () {
 
   var WERKZEUGE = [
     { id: "spinewert", name: "Spinewert-Rechner", unter: "Passende Pfeile für deinen Bogen finden", icon: ICON.pfeil,
       adresse: "werkzeuge/spinewert/index.html" },
-    { id: "entfernungen", name: "Entfernungen und Auflagen", unter: "Was du in deiner Klasse und deinem Alter schießt", icon: ICON.lineal },
+    { id: "entfernungen", name: "Entfernungen und Auflagen", unter: "Was du in deiner Klasse und deinem Alter schießt", icon: ICON.lineal,
+      zeige: function () { AnsichtEntfernungen.zeige(); } },
     { id: "checkliste", name: "Checkliste Bogenkauf", unter: "Worauf du beim Kauf achtest", icon: ICON.checkliste }
   ];
 
@@ -55,18 +57,31 @@ var AnsichtTools = (function () {
   }
 
   function werkzeugKarte(w) {
-    return '<a class="werkzeug" href="' + (w.adresse || "#werkzeug/" + w.id) + '">' +
+    return '<a class="werkzeug" href="#werkzeug/' + w.id + '">' +
       '<span class="symbol">' + w.icon + "</span>" +
       '<span class="txt"><span class="name">' + w.name + '</span><span class="unter">' + w.unter + "</span></span>" +
       ICON.rechts + "</a>";
   }
 
-  /* Werkzeuge, die noch gebaut werden (Platzhalter) */
+  /*
+    Ein Werkzeug öffnen:
+    - mit zeige: eigene Ansicht in der App
+    - mit adresse: eigene Seite, wird eingebettet, damit Kopfzeile und Tabs stehen bleiben.
+      "#in-app" sagt der Seite, dass sie in der App läuft.
+    - sonst: Platzhalter, wird noch gebaut
+  */
   function zeigeWerkzeug(id) {
     var w = WERKZEUGE.find(function (x) { return x.id === id; });
     if (!w) { location.replace("#tools"); return; }
     App.setzeKopf(true);
     App.setzeFuss("");
+    if (w.zeige) { w.zeige(); return; }
+    if (w.adresse) {
+      var dunkel = Speicher.einstellung("modus") === "dunkel" ? "-dunkel" : "";
+      App.inhalt.className = "eingebettet";
+      App.inhalt.innerHTML = '<iframe src="' + w.adresse + "#in-app" + dunkel + '" title="' + w.name + '"></iframe>';
+      return;
+    }
     App.inhalt.innerHTML = App.titel(w.name) + '<div class="platzhalter">Werkzeug „' + w.name + "“<br>folgt</div>";
   }
 

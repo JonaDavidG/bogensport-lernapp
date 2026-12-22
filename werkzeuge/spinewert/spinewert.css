@@ -2,6 +2,11 @@
   Spinewert-Rechner – Gestaltung (Stand V2 hell, 20.12.2026)
   Abstände in Vielfachen von 8 px, Außenrand 24 px.
 */
+/* Schrift lokal, damit die Seite auch ohne Internet (CD) richtig aussieht */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../../schrift/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../../schrift/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../../schrift/atkinson-hyperlegible-next-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+
 :root {
   --blau: #1F5FA8;     /* Primär, Farbe des Tabs Werkzeuge */
   --gold: #F5C518;     /* nur als Fläche */
@@ -12,7 +17,20 @@
   --hintergrund: #F5F0E6;
   --flaeche: #FFFFFF;
   --radius: 12px;
+  --auf-farbe: #FFFFFF;
+  --hinweis: #FDF3C7;  /* Gold aufgehellt, dunkle Schrift */
 }
+
+/* Dunkler Modus, gleiche Werte wie in css/app.css */
+html[data-modus="dunkel"] {
+  color-scheme: dark;
+  --blau: #8DB8EE; --rot: #F2897F; --text: #ECE8E1; --grau: #ABA59B; --linie: #3A3732;
+  --hintergrund: #161513; --flaeche: #1E1D1A; --auf-farbe: #10213A; --hinweis: #3A3215;
+}
+
+/* In der App: Kopfzeile mit Zurück kommt von der App */
+.in-app .zurueck { display: none; }
+.in-app .seite { padding-top: 0; }
 
 * { box-sizing: border-box; }
 
@@ -90,7 +108,7 @@ p { margin: 0 0 0.5rem; }
   font-weight: 700;
   cursor: pointer;
 }
-.auswahl input:checked + span { background: var(--blau); color: #fff; }
+.auswahl input:checked + span { background: var(--blau); color: var(--auf-farbe); }
 .auswahl input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* Freie Zahleneingabe */
@@ -161,7 +179,7 @@ p { margin: 0 0 0.5rem; }
 .hinweis {
   margin-top: 1rem;
   padding: 0.5rem 1rem;
-  background: #FDF3C7;  /* Gold aufgehellt, dunkle Schrift */
+  background: var(--hinweis);
   border-radius: var(--radius);
 }
 .quelle { margin-top: 1.5rem; font-size: 0.875rem; color: var(--grau); }

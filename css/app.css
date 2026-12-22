@@ -42,6 +42,8 @@
   --pfad: #B0A99B;
   --pfeil: #1C1C1C;
   --auf-farbe: #FFFFFF; /* Schrift auf farbigen Flächen */
+  --glow-innen: rgba(31, 95, 168, .75);  /* Scheibenblau, Glow der ausgewählten Lektion */
+  --glow-aussen: rgba(31, 95, 168, .4);
   --schleier: rgba(28, 28, 28, .45);
   --radius: 12px;
   /* Sichere Bereiche (Notch/Dynamic Island oben, Home-Leiste unten) */
@@ -74,6 +76,8 @@ html[data-modus="dunkel"] {
   --pfad: #5E5A53;
   --pfeil: #ECE8E1;
   --auf-farbe: #10213A;
+  --glow-innen: rgba(141, 184, 238, .75);
+  --glow-aussen: rgba(141, 184, 238, .4);
   --schleier: rgba(0, 0, 0, .6);
   --gedrueckt: rgba(255, 255, 255, .1);
 }
@@ -110,6 +114,7 @@ svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
   max-width: 30rem; margin: 0 auto;
   background: var(--hintergrund);
   position: relative;
+  overflow: hidden; /* beim Tab-Wechsel gleitet der Inhalt kurz seitlich herein */
 }
 header.kopf {
   flex: none; display: flex; align-items: center; gap: .5rem;
@@ -140,7 +145,7 @@ main {
 
 /* ---------- Tab-Leiste (aktiver Tab als gefüllte Pille, Stil K) ---------- */
 nav.tabs {
-  flex: none;
+  flex: none; position: relative;
   display: flex; gap: .25rem; align-items: center;
   padding: .5rem 1rem calc(.5rem + var(--sicher-unten));
   background: var(--flaeche);
@@ -157,19 +162,26 @@ nav.tabs a {
 }
 nav.tabs a[aria-current="page"] {
   flex: 1.7; flex-direction: row; gap: .5rem;
-  background: var(--pillenfarbe); color: var(--auf-farbe);
+  color: var(--auf-farbe);
 }
-/* Jeder Tab hat seine Farbe, auch wenn gerade die Einstellungen offen sind */
-nav.tabs a[href="#lernpfad"] { --pillenfarbe: var(--gruen); }
-nav.tabs a[href="#fortschritt"] { --pillenfarbe: var(--rot); }
-nav.tabs a[href="#tools"] { --pillenfarbe: var(--blau); }
+nav.tabs a { position: relative; z-index: 1; transition: color .2s; }
+/* Die farbige Pille liegt hinter den Tabs und gleitet zum aktiven Tab (Position setzt js/app.js).
+   Jeder Tab hat seine Farbe, auch wenn gerade die Einstellungen offen sind. */
+nav.tabs .pille {
+  position: absolute; top: .5rem; left: 0; height: 56px; border-radius: 999px;
+  background: var(--gruen);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), width .28s cubic-bezier(.2, .8, .2, 1), background-color .28s;
+}
+nav.tabs .pille[data-tab="fortschritt"] { background: var(--rot); }
+nav.tabs .pille[data-tab="tools"] { background: var(--blau); }
+nav.tabs .pille.sofort { transition: none; }
 nav.tabs a[aria-current="page"] svg.ic { width: 1.375rem; height: 1.375rem; }
 
 /* ---------- Typografie ---------- */
 .titel {
   color: var(--tabfarbe);
   font-size: var(--fs-1); line-height: 2.5rem; font-weight: 700; font-style: italic;
-  margin: 0 0 1rem; letter-spacing: -.01em; overflow-wrap: break-word;
+  margin: 0 0 1rem; letter-spacing: -.01em; overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual;
 }
 h2 { font-size: var(--fs-2); line-height: 1.25; font-weight: 700; font-style: italic; margin: 1.5rem 0 .5rem; }
 h2:first-child { margin-top: 0; }
@@ -243,8 +255,9 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; hyphens: manual; }
 .station .etikett .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.2; }
 .station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
-/* Ausgewählte Lektion: Ring um die Scheibe + Kennzeichnung im Text */
-.station.ausgewaehlt .knoten { outline: 3px solid var(--blau); outline-offset: 2px; }
+/* Ausgewählte Lektion: blauer Glow nach außen, gleiche Farbe wie der Knopf unten.
+   Der Name der Lektion steht zusätzlich im Knopf, die Farbe ist also nicht die einzige Information. */
+.station.ausgewaehlt .knoten { box-shadow: 0 0 10px 2px var(--glow-innen), 0 0 28px 10px var(--glow-aussen); }
 .station .marke {
   display: inline-flex; align-items: center; gap: .25rem;
   font-size: var(--fs-meta); font-weight: 700; color: var(--blau);
@@ -286,6 +299,36 @@ dl.glossar { margin: 0; }
 dl.glossar div { padding: .5rem 0; border-bottom: 1px solid var(--linie); }
 dl.glossar dt { font-weight: 700; font-size: var(--fs-3); }
 dl.glossar dd { margin: 0; }
+
+/* Werkzeug "Entfernungen und Auflagen" */
+.eingaben { display: grid; gap: 1rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.eingaben label { display: block; font-weight: 700; font-size: var(--fs-3); margin-bottom: .5rem; }
+.eingaben input, .eingaben select {
+  width: 100%; min-height: 48px; padding: .5rem 1rem;
+  font: inherit; color: var(--text); background: var(--flaeche);
+  border: 1px solid var(--blau); border-radius: var(--radius);
+}
+.eingaben .mit-einheit { display: flex; align-items: center; gap: .5rem; color: var(--grau); }
+.eingaben .mit-einheit input { width: 7rem; font-weight: 700; font-size: var(--fs-2); text-align: center; }
+.eingaben .auswahl { position: relative; display: block; }
+.eingaben .auswahl select { appearance: none; -webkit-appearance: none; padding-right: 3rem; }
+.eingaben .auswahl svg { position: absolute; right: 1rem; top: 12px; color: var(--blau); pointer-events: none; }
+.eingaben select:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+.eingaben .hinweis { margin-top: .5rem; }
+.eingaben .fehler { display: flex; align-items: center; gap: .25rem; margin: .5rem 0 0; color: var(--rot); font-size: var(--fs-meta); }
+.eingaben .fehler[hidden] { display: none; }
+h2.verband { margin: 1.5rem 0 .5rem; }
+.verband small { display: block; font-style: normal; font-weight: 400; font-size: var(--fs-meta); color: var(--grau); }
+.ergebnis { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1rem; margin-bottom: .5rem; }
+.ergebnis h3 { margin: 0; font-size: var(--fs-3); line-height: 1.5; }
+.ergebnis .klasse { color: var(--grau); font-size: var(--fs-meta); margin: 0 0 .5rem; }
+.ergebnis dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; }
+.ergebnis dt { color: var(--grau); font-size: var(--fs-meta); line-height: 1.5rem; }
+.ergebnis dd { margin: 0; font-weight: 700; }
+
+/* Der Spinewert-Rechner ist eine eigene Seite und wird in den Inhaltsbereich eingebettet */
+main.eingebettet { padding: 0; overflow: hidden; }
+main.eingebettet iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Lektion ---------- */
 .lektion-status { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: var(--fs-meta); color: var(--grau); font-weight: 700; }

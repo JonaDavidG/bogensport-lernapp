@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spinewert-Rechner</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="spinewert.css">
+  <script>
+    // In die App eingebettet (Adresse endet auf #in-app oder #in-app-dunkel):
+    // eigener Zurück-Link entfällt, dunkler Modus wird übernommen.
+    if (location.hash.indexOf("#in-app") === 0) document.documentElement.classList.add("in-app");
+    if (location.hash === "#in-app-dunkel") document.documentElement.dataset.modus = "dunkel";
+  </script>
 </head>
 <body>
   <main class="seite">
 
-    <!-- Kopf: zurück zu den Werkzeugen (Ziel wird beim Einbau in die App gesetzt) -->
-    <a class="zurueck" href="#">
+    <!-- Kopf: zurück zur App (nur sichtbar, wenn die Seite einzeln geöffnet wird) -->
+    <a class="zurueck" href="../../index.html#tools">
       <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M160 208 80 128l80-80" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Werkzeuge
+      Tools
     </a>
     <h1>Spinewert-Rechner</h1>
     <p>Finde heraus, welche Pfeile zu deinem Bogen passen. Du brauchst nur drei Angaben.</p>
@@ -25,9 +28,9 @@
       <div class="aufklapp-inhalt">
         <!-- Platzhalter für Grafik: Pfeil biegt sich beim Abschuss -->
         <svg class="pfeil-grafik" viewBox="0 0 320 70" role="img" aria-label="Ein Pfeil biegt sich beim Abschuss leicht durch.">
-          <path d="M20 35 Q160 70 290 35" fill="none" stroke="#1F5FA8" stroke-width="5" stroke-linecap="round"/>
-          <path d="M290 35 l-14 -8 v16 z" fill="#1C1C1C"/>
-          <path d="M20 35 l14 -10 M20 35 l14 10" stroke="#C62828" stroke-width="4" stroke-linecap="round"/>
+          <path d="M20 35 Q160 70 290 35" fill="none" stroke="var(--blau)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M290 35 l-14 -8 v16 z" fill="var(--text)"/>
+          <path d="M20 35 l14 -10 M20 35 l14 10" stroke="var(--rot)" stroke-width="4" stroke-linecap="round"/>
         </svg>
         <p>Ein Pfeil biegt sich beim Schuss. Wie steif er ist, nennt man <strong>Spinewert</strong>.</p>
         <p>Passt der Spinewert nicht zu deinem Bogen, fliegt der Pfeil unsauber.</p>
