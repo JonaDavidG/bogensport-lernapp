@@ -33,6 +33,7 @@ html[data-modus="dunkel"] {
 .in-app .seite { padding-top: 0; }
 
 * { box-sizing: border-box; }
+button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
@@ -160,11 +161,35 @@ p { margin: 0 0 0.5rem; }
   font-weight: 700;
   cursor: pointer;
 }
+.aufklapp summary { gap: 0.5rem; list-style: none; }
+.aufklapp summary::-webkit-details-marker { display: none; }
+.aufklapp summary svg, .info-knopf svg { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* Frage mit Info-Icon: Erklärung klappt darunter auf */
+.frage-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.frage-kopf h2 { margin: 0; }
+.info-knopf {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; margin: -0.5rem -0.5rem -0.5rem 0; padding: 0;
+  border: 0; border-radius: var(--radius); background: none; color: var(--blau); cursor: pointer;
+}
+.info-knopf[aria-expanded="true"] { background: var(--hintergrund); }
+.info-knopf:focus-visible, .berechnen:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.info-text { color: var(--grau); margin-bottom: 1rem; }
+
+/* Knopf "Berechnen", wie die Hauptknöpfe der App */
+.berechnen {
+  width: 100%; min-height: 56px; margin-top: 1.5rem;
+  border: 0; border-radius: var(--radius);
+  background: var(--blau); color: var(--auf-farbe);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.berechnen:active { filter: brightness(.9); }
 .aufklapp-inhalt { padding-top: 0.5rem; }
 .pfeil-grafik { width: 100%; height: auto; margin-bottom: 0.5rem; }
 
 /* Ergebnis */
-.ergebnis { border: 2px solid var(--blau); }
+.ergebnis { border: 2px solid var(--blau); scroll-margin-top: 0.5rem; outline: none; }
 .ergebnis-zeile {
   display: flex;
   justify-content: space-between;
@@ -183,7 +208,3 @@ p { margin: 0 0 0.5rem; }
   border-radius: var(--radius);
 }
 .quelle { margin-top: 1.5rem; font-size: 0.875rem; color: var(--grau); }
-
-/* Ungültige Eingabe: altes Ergebnis abgeschwächt zeigen */
-.ergebnis.veraltet .ergebnis-zeile,
-.ergebnis.veraltet #erg-karbon-bereich { opacity: 0.4; }

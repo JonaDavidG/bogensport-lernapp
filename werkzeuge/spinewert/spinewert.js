@@ -37,7 +37,7 @@ function eastonKarbon(bogenart, zuggewicht, laenge) {
   // Zeile: erste Zeile, deren Obergrenze das Zuggewicht nicht überschreitet.
   let zeile = grenzen.findIndex(function (grenze) { return lb <= grenze; });
   if (zeile === -1) {
-    return { fehler: "Dein Zuggewicht ist höher, als die Tabelle reicht (bis " + grenzen[grenzen.length - 1] + " lb)." };
+    return { fehler: "Dein Zuggewicht ist höher, als die Tabelle reicht (bis " + grenzen[grenzen.length - 1] + " lbs)." };
   }
 
   // Spalte: Die Tabelle geht von 21 bis 34 Zoll.
@@ -78,7 +78,7 @@ function aluminiumWert(karbon) {
 // Schritt 5: Holz-Spine = Zuggewicht, in üblichen 5-lb-Gruppen.
 function holzGruppe(zuggewicht) {
   const unten = Math.floor(Math.round(zuggewicht) / 5) * 5;
-  return unten + "–" + (unten + 5) + " lb";
+  return unten + "–" + (unten + 5) + " lbs";
 }
 
 // ---------- Oberfläche ----------
@@ -110,7 +110,7 @@ function zeigeFehler(id, text) {
   el.hidden = !text;
 }
 
-// Liest beide Felder, prüft sie und rechnet nur mit gültigen Werten.
+// Liest beide Felder und prüft sie. Gibt true zurück, wenn beide Werte gültig sind.
 function eingabenPruefen() {
   const zug = leseZahl(feldAufschrift);
   let ok = true;
@@ -139,8 +139,29 @@ function eingabenPruefen() {
   document.getElementById("auszug-umgerechnet").textContent = isNaN(zoll) ? "" :
     (einheit === "cm" ? "entspricht " + zahl(zoll) + " Zoll" : "entspricht " + zahl(zoll * 2.54) + " cm");
 
-  document.getElementById("ergebnis").classList.toggle("veraltet", !ok);
-  if (ok) zeigeErgebnis();
+  return ok;
+}
+
+// Eingabe geändert: Das alte Ergebnis passt nicht mehr und klappt zu.
+function eingabeGeaendert() {
+  eingabenPruefen();
+  document.getElementById("ergebnis").hidden = true;
+}
+
+// Knopf "Berechnen": Ergebnis aufklappen und in den sichtbaren Bereich holen.
+function berechnen() {
+  if (!eingabenPruefen()) {
+    // Zum ersten ungültigen Feld springen
+    const zugFalsch = !document.getElementById("fehler-aufschrift").hidden;
+    (zugFalsch ? feldAufschrift : feldAuszug).focus();
+    return;
+  }
+  zeigeErgebnis();
+  const ergebnis = document.getElementById("ergebnis");
+  ergebnis.hidden = false;
+  ergebnis.focus({ preventScroll: true });
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ergebnis.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
 }
 
 function zeigeErgebnis() {
@@ -171,9 +192,20 @@ function zeigeErgebnis() {
   document.getElementById("erg-holz").textContent = holzGruppe(zug);
 }
 
-// Bei jeder Eingabe sofort neu rechnen.
-feldAufschrift.addEventListener("input", eingabenPruefen);
-feldAuszug.addEventListener("input", eingabenPruefen);
+document.getElementById("berechnen").addEventListener("click", berechnen);
+[feldAufschrift, feldAuszug].forEach(function (feld) {
+  feld.addEventListener("input", eingabeGeaendert);
+  feld.addEventListener("keydown", function (e) { if (e.key === "Enter") berechnen(); });
+});
+
+// Info-Icons: Erklärung zur Frage auf- und zuklappen
+document.querySelectorAll(".info-knopf").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    const text = document.getElementById(knopf.getAttribute("aria-controls"));
+    text.hidden = !text.hidden;
+    knopf.setAttribute("aria-expanded", String(!text.hidden));
+  });
+});
 
 // Einheit wechseln: Der Wert im Feld wird automatisch umgerechnet.
 document.querySelectorAll('input[name="einheit"]').forEach(function (radio) {
@@ -188,7 +220,7 @@ document.querySelectorAll('input[name="einheit"]').forEach(function (radio) {
     feldAuszug.step = einheit === "cm" ? "1" : "0.5";
     feldAuszug.min = einheit === "cm" ? String(Math.round(AUSZUG_MIN * 2.54)) : String(AUSZUG_MIN);
     feldAuszug.max = einheit === "cm" ? String(Math.round(AUSZUG_MAX * 2.54)) : String(AUSZUG_MAX);
-    eingabenPruefen();
+    eingabeGeaendert();
   });
 });
 
@@ -196,7 +228,7 @@ document.querySelectorAll('input[name="einheit"]').forEach(function (radio) {
 document.querySelectorAll('input[name="bogenart"]').forEach(function (radio) {
   radio.addEventListener("change", function () {
     eingabe.bogenart = radio.value;
-    eingabenPruefen();
+    eingabeGeaendert();
   });
 });
 
