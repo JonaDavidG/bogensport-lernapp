@@ -106,6 +106,7 @@ App.zeige = function () {
   // Tab-Farbe: Unterseiten erben die Farbe ihres Tabs, Einstellungen bleiben neutral
   App.rahmen.dataset.tab = ziel === "einstellungen" ? "" : (ziel === "lektion" ? "lernpfad" : (istTab ? ziel : App.letzterTab));
   App.tabs.hidden = ziel === "lektion";
+  App.rahmen.classList.toggle("ohne-tabs", ziel === "lektion");
   App.zeichneTabs(istTab ? ziel : App.letzterTab);
   var offenerDialog = App.rahmen.querySelector(".dialog");
   if (offenerDialog) offenerDialog.remove();

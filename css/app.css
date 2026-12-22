@@ -44,6 +44,11 @@
   --auf-farbe: #FFFFFF; /* Schrift auf farbigen Flächen */
   --schleier: rgba(28, 28, 28, .45);
   --radius: 12px;
+  /* Sichere Bereiche (Notch/Dynamic Island oben, Home-Leiste unten) */
+  --sicher-oben: env(safe-area-inset-top, 0px);
+  --sicher-unten: env(safe-area-inset-bottom, 0px);
+  /* Rückmeldung beim Antippen: kurze Abdunklung, ändert keine Größen */
+  --gedrueckt: rgba(28, 28, 28, .08);
   /* Typo-System */
   --fs-1: 2rem;        /* Seitentitel 32 px, fett kursiv */
   --fs-2: 1.25rem;     /* Abschnitt 20 px, fett kursiv */
@@ -70,6 +75,7 @@ html[data-modus="dunkel"] {
   --pfeil: #ECE8E1;
   --auf-farbe: #10213A;
   --schleier: rgba(0, 0, 0, .6);
+  --gedrueckt: rgba(255, 255, 255, .1);
 }
 
 /* Farbe des aktiven Tabs: Lernpfad Grün, Fortschritt Rot, Tools Blau */
@@ -90,6 +96,8 @@ body {
   -webkit-hyphens: auto;
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* Touch: keine 300-ms-Verzögerung, kein grauer Standard-Blitz (eigene Rückmeldung siehe unten) */
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 a { color: var(--blau); }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
 svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
@@ -106,7 +114,7 @@ svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
 header.kopf {
   flex: none; display: flex; align-items: center; gap: .5rem;
   min-height: 56px;
-  padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem 1.5rem;
+  padding: calc(.5rem + var(--sicher-oben)) 1rem .5rem 1.5rem;
 }
 header.kopf .platz { flex: 1; }
 header.kopf.lektion { border-bottom: 1px solid var(--linie); }
@@ -119,10 +127,12 @@ main {
 .fuss[hidden], nav.tabs[hidden] { display: none; }
 .fuss {
   flex: none;
-  padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom));
+  padding: 1rem 1.5rem 1rem;
   border-top: 1px solid var(--linie);
   background: var(--hintergrund);
 }
+/* Ohne Tab-Leiste (in der Lektion) liegt die Knopfleiste ganz unten: Platz für die Home-Leiste */
+.app.ohne-tabs .fuss { padding-bottom: calc(1rem + var(--sicher-unten)); }
 
 /* Symbol-Knopf (Zahnrad, Zurück) – mindestens 44 × 44 px */
 .symbolknopf { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius); flex: none; }
@@ -132,7 +142,7 @@ main {
 nav.tabs {
   flex: none;
   display: flex; gap: .25rem; align-items: center;
-  padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom));
+  padding: .5rem 1rem calc(.5rem + var(--sicher-unten));
   background: var(--flaeche);
   border-top: 1px solid var(--linie);
 }
@@ -243,7 +253,7 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .pfad-ende { text-align: center; color: var(--grau); font-size: var(--fs-meta); position: relative; z-index: 1; }
 .pfad-ende span { display: inline-block; background: var(--hintergrund); padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: 999px; }
 /* Platz unten, damit Lektion 1 nicht am Rand klebt */
-.pfad-auslauf { height: 2rem; }
+.pfad-auslauf { height: 3rem; }
 
 /* ---------- Listen und Karten ---------- */
 .zeile { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .5rem .25rem; text-align: left; border-radius: var(--radius); text-decoration: none; color: inherit; }
@@ -308,6 +318,27 @@ dl.glossar dd { margin: 0; }
 .dialog .box { background: var(--hintergrund); border-radius: var(--radius); border: 1px solid var(--linie); padding: 1.5rem; width: 100%; max-width: 360px; }
 .dialog h2 { margin: 0 0 .5rem; }
 .dialog .knoepfe { display: grid; gap: .5rem; }
+
+/* ---------- Rückmeldung beim Antippen (ohne Größenänderung) ---------- */
+.symbolknopf:active, .zeile:active, .werkzeug:active, .klappe > button:active,
+.gruppe .eintrag:active, nav.tabs a:not([aria-current]):active { background: var(--gedrueckt); }
+.knopf:not(:disabled):active, nav.tabs a[aria-current]:active { filter: brightness(.9); }
+.station .knoten:active { background: var(--aus); }
+
+/* Breite Bildschirme (Tablet, PC): App bleibt schmal in der Mitte, Rand drumherum */
+@media (min-width: 600px) {
+  body { background: var(--aus); }
+  .app { border-inline: 1px solid var(--linie); }
+}
+
+/* Querformat / sehr niedrige Bildschirme: Kopf scrollt mit, damit mehr Pfad sichtbar bleibt */
+@media (max-height: 500px) {
+  .lernpfad-kopf { position: static; }
+  .lernpfad-kopf::after { display: none; }
+  header.kopf { min-height: 48px; padding-top: calc(.25rem + var(--sicher-oben)); padding-bottom: .25rem; }
+  .fuss { padding-top: .5rem; padding-bottom: .5rem; }
+  .knopf { min-height: 48px; }
+}
 
 /* Bewegung reduzieren: keine Übergänge, keine Tiefenwirkung im Lernpfad */
 @media (prefers-reduced-motion: reduce) {

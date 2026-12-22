@@ -88,7 +88,15 @@ var AnsichtEinstellungen = (function () {
       '<button class="knopf sekundaer" id="nein">Abbrechen</button></div></div>';
     App.rahmen.appendChild(d);
     var schliessen = function () { d.remove(); document.removeEventListener("keydown", esc); document.getElementById("zuruecksetzen").focus(); };
-    var esc = function (e) { if (e.key === "Escape") schliessen(); };
+    var esc = function (e) {
+      if (e.key === "Escape") schliessen();
+      // Fokus bleibt im Dialog (Tab springt zwischen den beiden Knöpfen)
+      if (e.key === "Tab") {
+        var ja = d.querySelector("#ja"), nein = d.querySelector("#nein");
+        if (e.shiftKey && document.activeElement === ja) { e.preventDefault(); nein.focus(); }
+        else if (!e.shiftKey && document.activeElement === nein) { e.preventDefault(); ja.focus(); }
+      }
+    };
     document.addEventListener("keydown", esc);
     d.querySelector("#nein").addEventListener("click", schliessen);
     d.querySelector("#ja").addEventListener("click", function () {
