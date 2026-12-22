@@ -8,9 +8,9 @@
 var AnsichtTools = (function () {
 
   var WERKZEUGE = [
-    { id: "spinewert", name: "Spinewert-Rechner", unter: "Passende Pfeile für deinen Bogen finden", icon: ICON.pfeil,
+    { id: "spinewert", name: "Spinewert-Rechner", unter: "Berechne, welche Pfeile zu dir passen", icon: ICON.pfeil,
       adresse: "werkzeuge/spinewert/index.html" },
-    { id: "entfernungen", name: "Entfernungen und Auflagen", unter: "Was du in deiner Klasse und deinem Alter schießt", icon: ICON.lineal,
+    { id: "entfernungen", name: "Entfernungen und Auflagen", unter: "Was du in deiner Klasse und deinem Alter schießt", icon: ICON.auflage,
       zeige: function () { AnsichtEntfernungen.zeige(); } },
     { id: "checkliste", name: "Checkliste Bogenkauf", unter: "Worauf du beim Kauf achtest", icon: ICON.checkliste },
     { id: "glossar", name: "Glossar", unter: "Fachbegriffe suchen und nachlesen", icon: ICON.buch,

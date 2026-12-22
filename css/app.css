@@ -295,6 +295,8 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .suche input:focus { outline: none; }
 .suche:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
 .werkzeug { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 7.5rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: 1rem; color: inherit; text-decoration: none; }
+/* Das erste Feld beginnt auf derselben Höhe wie "Schießumgebung" im Tab Fortschritt */
+.titel + .werkzeug { margin-top: 4.5625rem; }
 .werkzeug .symbol { width: 56px; height: 56px; border-radius: var(--radius); border: 1px solid var(--linie); display: grid; place-items: center; color: var(--blau); flex: none; }
 .werkzeug .symbol svg.ic { width: 2rem; height: 2rem; }
 .werkzeug .txt { flex: 1; }
