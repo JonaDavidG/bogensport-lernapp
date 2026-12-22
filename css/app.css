@@ -325,10 +325,14 @@ dl.glossar dd { margin: 0; }
 .knopf:not(:disabled):active, nav.tabs a[aria-current]:active { filter: brightness(.9); }
 .station .knoten:active { background: var(--aus); }
 
-/* Breite Bildschirme (Tablet, PC): App bleibt schmal in der Mitte, Rand drumherum */
+/* Breite Bildschirme (Mac, PC, Tablet): App im Hochformat eines iPhone 17 (402 × 874), mittig */
 @media (min-width: 600px) {
-  body { background: var(--aus); }
-  .app { border-inline: 1px solid var(--linie); }
+  body { background: var(--aus); display: grid; place-items: center; }
+  .app {
+    height: min(874px, calc(100dvh - 2rem));
+    width: auto; aspect-ratio: 402 / 874; max-width: none; margin: 0;
+    border: 1px solid var(--aus-linie); border-radius: 28px; overflow: hidden;
+  }
 }
 
 /* Querformat / sehr niedrige Bildschirme: Kopf scrollt mit, damit mehr Pfad sichtbar bleibt */
