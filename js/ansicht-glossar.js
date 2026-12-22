@@ -1,14 +1,14 @@
 /*
   Ansicht: Glossar (Eintrag im Tab Tools)
   ---------------------------------------
-  Oben Suchfeld und zwei Knöpfe zum Sortieren: von A bis Z oder nach Kategorien.
+  Oben Suchfeld und zwei Knöpfe zum Sortieren: nach Kategorien (Standard) oder von A bis Z.
   Die Begriffe stehen in js/daten-glossar.js.
   Beim Suchen erscheinen unter den Begriffen auch passende Lektionen.
 */
 var AnsichtGlossar = (function () {
 
   // Bleibt erhalten, solange die App offen ist
-  var sortierung = "abc";        // "abc" oder "kategorien"
+  var sortierung = "kategorien"; // "kategorien" oder "abc"
   var offeneKategorien = {};     // aufgeklappte Kategorien
 
   function zeige() {
@@ -16,8 +16,8 @@ var AnsichtGlossar = (function () {
       '<div class="glossar-kopf">' +
         '<label class="suche">' + ICON.lupe + '<input id="suche" type="search" placeholder="Suchen" aria-label="Glossar durchsuchen" value="' +
           App.suchbegriff.replace(/"/g, "&quot;") + '"></label>' +
-        '<button class="sortierknopf" data-sortierung="abc" aria-label="Von A bis Z sortieren" title="Von A bis Z">A–Z</button>' +
         '<button class="sortierknopf" data-sortierung="kategorien" aria-label="Nach Kategorien sortieren" title="Nach Kategorien">' + ICON.kategorien + "</button>" +
+        '<button class="sortierknopf" data-sortierung="abc" aria-label="Von A bis Z sortieren" title="Von A bis Z">A–Z</button>' +
       "</div>" +
       '<div id="treffer"></div>';
     zeichne();
