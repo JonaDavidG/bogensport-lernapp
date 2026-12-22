@@ -257,7 +257,13 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
 /* Ausgewählte Lektion: blauer Glow nach außen, gleiche Farbe wie der Knopf unten.
    Der Name der Lektion steht zusätzlich im Knopf, die Farbe ist also nicht die einzige Information. */
-.station.ausgewaehlt .knoten { box-shadow: 0 0 10px 2px var(--glow-innen), 0 0 28px 10px var(--glow-aussen); }
+.station.ausgewaehlt .knoten { background: none; z-index: 2; } /* über dem Text, damit der Glow nicht abgeschnitten wird */
+/* Blaue Fläche genau hinter der Scheibe: So beginnt der Glow ohne Abstand direkt am Scheibenrand */
+.station.ausgewaehlt .knoten::before {
+  content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: 50%;
+  background: var(--glow-innen);
+  box-shadow: 0 0 12px 4px var(--glow-innen), 0 0 28px 12px var(--glow-aussen);
+}
 .station .marke {
   display: inline-flex; align-items: center; gap: .25rem;
   font-size: var(--fs-meta); font-weight: 700; color: var(--blau);
