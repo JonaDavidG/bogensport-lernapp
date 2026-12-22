@@ -1,53 +1,109 @@
 /*
   Ansicht: Glossar (Eintrag im Tab Tools)
   ---------------------------------------
-  Suchfeld oben, darunter alle Begriffe von A bis Z aus js/daten-glossar.js.
+  Oben Suchfeld und zwei Knöpfe zum Sortieren: von A bis Z oder nach Kategorien.
+  Die Begriffe stehen in js/daten-glossar.js.
   Beim Suchen erscheinen unter den Begriffen auch passende Lektionen.
 */
 var AnsichtGlossar = (function () {
 
+  // Bleibt erhalten, solange die App offen ist
+  var sortierung = "abc";        // "abc" oder "kategorien"
+  var offeneKategorien = {};     // aufgeklappte Kategorien
+
   function zeige() {
     App.inhalt.innerHTML = App.titel("Glossar") +
-      '<label class="suche">' + ICON.lupe + '<input id="suche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen" value="' +
-        App.suchbegriff.replace(/"/g, "&quot;") + '"></label>' +
-      '<div id="treffer">' + treffer() + "</div>";
+      '<div class="glossar-kopf">' +
+        '<label class="suche">' + ICON.lupe + '<input id="suche" type="search" placeholder="Suchen" aria-label="Glossar durchsuchen" value="' +
+          App.suchbegriff.replace(/"/g, "&quot;") + '"></label>' +
+        '<button class="sortierknopf" data-sortierung="abc" aria-label="Von A bis Z sortieren" title="Von A bis Z">A–Z</button>' +
+        '<button class="sortierknopf" data-sortierung="kategorien" aria-label="Nach Kategorien sortieren" title="Nach Kategorien">' + ICON.kategorien + "</button>" +
+      "</div>" +
+      '<div id="treffer"></div>';
+    zeichne();
 
     document.getElementById("suche").addEventListener("input", function (e) {
       App.suchbegriff = e.target.value;
-      document.getElementById("treffer").innerHTML = treffer();
+      zeichne();
+    });
+    App.inhalt.querySelectorAll(".sortierknopf").forEach(function (knopf) {
+      knopf.addEventListener("click", function () {
+        sortierung = knopf.dataset.sortierung;
+        App.inhalt.scrollTop = 0;
+        zeichne();
+      });
+    });
+    // Kategorie auf- und zuklappen (ein Listener für alle, weil die Liste neu gezeichnet wird)
+    document.getElementById("treffer").addEventListener("click", function (e) {
+      var knopf = e.target.closest("[data-kategorie]");
+      if (!knopf) return;
+      var nr = knopf.dataset.kategorie;
+      offeneKategorien[nr] = !offeneKategorien[nr];
+      zeichne();
+      document.querySelector('[data-kategorie="' + nr + '"]').focus({ preventScroll: true });
     });
   }
 
-  /* Inhalt unter dem Suchfeld: ohne Suchbegriff alle Begriffe, sonst nur Treffer */
-  function treffer() {
+  /* Alles unter dem Suchfeld neu zeichnen */
+  function zeichne() {
+    App.inhalt.querySelectorAll(".sortierknopf").forEach(function (knopf) {
+      knopf.setAttribute("aria-pressed", knopf.dataset.sortierung === sortierung);
+    });
+
     var q = App.suchbegriff.trim().toLowerCase();
     // \u00AD = unsichtbares Trennzeichen, stört beim Vergleichen
     var passt = function (text) { return text.replace(/\u00AD/g, "").toLowerCase().indexOf(q) >= 0; };
 
-    var begriffe = GLOSSAR.filter(function (g) { return passt(g.begriff + " " + g.erklaerung); });
-    var html = begriffe.length ? liste(begriffe) : '<p class="hinweis">Kein Begriff gefunden.</p>';
-    if (!q) return html;
+    // Kategorien mit den Begriffen, die zur Suche passen
+    var gruppen = GLOSSAR.map(function (g, nr) {
+      return { nr: nr, name: g.kategorie, begriffe: g.begriffe.filter(function (b) { return passt(b.begriff + " " + b.erklaerung); }) };
+    }).filter(function (g) { return g.begriffe.length; });
+    var alle = gruppen.reduce(function (liste, g) { return liste.concat(g.begriffe); }, []);
 
-    var lektionen = LEKTIONEN.filter(function (l) {
-      return passt(l.titel + " " + l.untertitel + " " + JSON.stringify(l.abschnitte));
-    });
-    if (lektionen.length) html += "<h2>Passende Lektionen</h2>" + lektionen.map(lektionZeile).join("");
-    return html;
+    var html = '<p class="glossar-status" role="status">' + alle.length + (alle.length === 1 ? " Begriff, " : " Begriffe, ") +
+      (sortierung === "abc" ? "sortiert von A bis Z" : "sortiert nach Kategorien") + "</p>";
+    html += sortierung === "abc" ? nachAlphabet(alle) : gruppen.map(function (g) { return kategorie(g, !!q); }).join("");
+
+    if (q) {
+      var lektionen = LEKTIONEN.filter(function (l) {
+        return passt(l.titel + " " + l.untertitel + " " + JSON.stringify(l.abschnitte));
+      });
+      if (lektionen.length) html += "<h2>Passende Lektionen</h2>" + lektionen.map(lektionZeile).join("");
+    }
+    document.getElementById("treffer").innerHTML = html;
   }
 
-  /* Begriffe alphabetisch, mit Buchstaben als Zwischenüberschrift (Ä zählt als A usw.) */
-  function liste(begriffe) {
+  /* Von A bis Z, mit Buchstaben als Zwischenüberschrift */
+  function nachAlphabet(begriffe) {
+    var ohneZeichen = function (b) { return b.begriff.replace(/^[„"]/, ""); };   // „Scheibe frei“ steht unter S
     var html = "";
-    var buchstabe = "";
-    begriffe.slice().sort(function (a, b) { return a.begriff.localeCompare(b.begriff, "de"); }).forEach(function (g) {
-      var anfang = g.begriff.charAt(0).toUpperCase().replace("Ä", "A").replace("Ö", "O").replace("Ü", "U");
-      if (anfang !== buchstabe) {
-        html += (buchstabe ? "</dl>" : "") + "<h2>" + anfang + '</h2><dl class="glossar">';
-        buchstabe = anfang;
+    var letzter = "";
+    begriffe.slice().sort(function (a, b) { return ohneZeichen(a).localeCompare(ohneZeichen(b), "de"); }).forEach(function (b) {
+      var anfang = ohneZeichen(b).charAt(0).toUpperCase().replace("Ä", "A").replace("Ö", "O").replace("Ü", "U");
+      if (/[0-9]/.test(anfang)) anfang = "0–9";
+      if (anfang !== letzter) {
+        html += (letzter ? "</dl>" : "") + "<h2>" + anfang + '</h2><dl class="glossar">';
+        letzter = anfang;
       }
-      html += "<div><dt>" + g.begriff + "</dt><dd>" + g.erklaerung + "</dd></div>";
+      html += eintrag(b);
     });
-    return html + "</dl>";
+    return html ? html + "</dl>" : "";
+  }
+
+  /* Eine Kategorie zum Aufklappen. Beim Suchen sind alle Kategorien mit Treffern offen. */
+  function kategorie(g, suchtGerade) {
+    var offen = suchtGerade || !!offeneKategorien[g.nr];
+    return '<div class="klappe' + (offen ? " offen" : "") + '">' +
+      '<button data-kategorie="' + g.nr + '" aria-expanded="' + offen + '"' + (suchtGerade ? " disabled" : "") + ">" +
+        '<span class="txt"><span class="name">' + g.name + '</span><br><span class="unter">' + g.begriffe.length + (g.begriffe.length === 1 ? " Begriff" : " Begriffe") + "</span></span>" +
+        (suchtGerade ? "" : '<span class="pfeil-runter">' + ICON.runter + "</span>") +
+      "</button>" +
+      (offen ? '<div class="inhalt"><dl class="glossar">' + g.begriffe.map(eintrag).join("") + "</dl></div>" : "") +
+      "</div>";
+  }
+
+  function eintrag(b) {
+    return "<div><dt>" + b.begriff + "</dt><dd>" + b.erklaerung + "</dd></div>";
   }
 
   function lektionZeile(l) {
