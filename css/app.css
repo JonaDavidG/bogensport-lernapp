@@ -96,8 +96,7 @@ body {
   background: var(--hintergrund);
   color: var(--text);
   font: var(--fs-text)/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  hyphens: none; -webkit-hyphens: none; /* keine Umbrüche mitten im Wort (Wunsch J, 22.12.2026) */
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 /* Touch: keine 300-ms-Verzögerung, kein grauer Standard-Blitz (eigene Rückmeldung siehe unten) */
@@ -158,7 +157,7 @@ nav.tabs a {
   border-radius: 999px;
   color: var(--grau); text-decoration: none;
   font-size: var(--fs-meta); font-weight: 700; line-height: 1.15;
-  white-space: nowrap; hyphens: none;
+  white-space: nowrap;
 }
 nav.tabs a[aria-current="page"] {
   flex: 1.7; flex-direction: row; gap: .5rem;
@@ -181,7 +180,7 @@ nav.tabs a[aria-current="page"] svg.ic { width: 1.375rem; height: 1.375rem; }
 .titel {
   color: var(--tabfarbe);
   font-size: var(--fs-1); line-height: 2.5rem; font-weight: 700; font-style: italic;
-  margin: 0 0 1rem; letter-spacing: -.01em; overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual;
+  margin: 0 0 1rem; letter-spacing: -.01em;
 }
 h2 { font-size: var(--fs-2); line-height: 1.25; font-weight: 700; font-style: italic; margin: 1.5rem 0 .5rem; }
 h2:first-child { margin-top: 0; }
@@ -205,7 +204,7 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 .knopf:disabled { opacity: .4; cursor: default; }
 /* Lernpfad: Über dem Knopf steht die Lektion, im Knopf nur die Aktion.
    Die Zeile ist so groß wie die Lektionsnamen auf dem Pfad. */
-.naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-3); line-height: 1.25; text-wrap: balance; hyphens: manual; }
+.naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-3); line-height: 1.25; text-wrap: balance; }
 .naechste-lektion + .knopf { font-size: var(--fs-2); }
 /* Pfeil ➤ neben dem Text */
 .knopf .weiter-pfeil { width: 1.5rem; height: 1.5rem; }
@@ -253,7 +252,7 @@ ul.aufzaehlung li + li { margin-top: .5rem; }
 }
 .station.links .etikett { align-items: flex-end; text-align: right; transform-origin: right center; }
 .station .etikett .name,
-.station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; hyphens: manual; }
+.station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .station .etikett .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.2; }
 .station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
 /* Ausgewählte Lektion: blauer Glow nach außen, gleiche Farbe wie der Knopf unten.
@@ -415,4 +414,10 @@ main.eingebettet iframe { display: block; width: 100%; height: 100%; border: 0; 
 /* Bewegung reduzieren: keine Übergänge, keine Tiefenwirkung im Lernpfad */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Sehr schmale Handys: kleinere Titel und Abstände, damit auch lange Wörter ganz in eine Zeile passen */
+@media (max-width: 359px) {
+  :root { --fs-1: 1.625rem; }
+  .klappe > button, .zeile, .werkzeug, .gruppe .eintrag { gap: .5rem; }
 }

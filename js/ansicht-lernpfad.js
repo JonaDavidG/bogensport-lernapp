@@ -50,7 +50,7 @@ var AnsichtLernpfad = (function () {
   function station(l, ausgewaehlt, empfohlen) {
     var n = App.nummer(l);
     var erledigt = Speicher.erledigt(l.id);
-    var beschreibung = "Lektion " + n + ": " + l.titel.replace(/\u00AD/g, "") + ", " + erledigt + " von 5 Abschnitten" +
+    var beschreibung = "Lektion " + n + ": " + l.titel + ", " + erledigt + " von 5 Abschnitten" +
       (empfohlen ? ", empfohlen" : "") + (ausgewaehlt ? ", ausgewählt" : "");
     return '<div class="station ' + (n % 2 === 0 ? "links" : "rechts") + (ausgewaehlt ? " ausgewaehlt" : "") + '" data-id="' + l.id + '">' +
       '<button class="knoten" aria-label="' + beschreibung + '" aria-pressed="' + ausgewaehlt + '">' + zielscheibe(erledigt, 64, "") + "</button>" +

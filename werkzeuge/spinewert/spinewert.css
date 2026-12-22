@@ -42,7 +42,7 @@ body {
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  hyphens: auto;
+  hyphens: none; -webkit-hyphens: none; /* keine Umbrüche mitten im Wort */
 }
 
 .seite {
@@ -208,3 +208,7 @@ p { margin: 0 0 0.5rem; }
   border-radius: var(--radius);
 }
 .quelle { margin-top: 1.5rem; font-size: 0.875rem; color: var(--grau); }
+
+/* Titel nie mitten im Wort umbrechen, auf sehr schmalen Handys dafür kleiner */
+h1 { white-space: nowrap; }
+@media (max-width: 359px) { h1 { font-size: 1.625rem; } }

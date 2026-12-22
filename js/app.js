@@ -163,6 +163,23 @@ App.zeige = function () {
   if (istTab && warTab && vorher !== ziel) App.tabUebergang(vorher, ziel);
 };
 
+/*
+  Wörter mit Bindestrich zusammenhalten (Wunsch J, 22.12.2026)
+  Browser brechen nach einem Bindestrich um: "Spinewert-" / "Rechner".
+  Hinter jeden Bindestrich im Wort kommt deshalb ein unsichtbares Zeichen (\u2060),
+  das den Umbruch verhindert. Das ganze Wort rutscht dann in die nächste Zeile.
+  Der Beobachter ruft die Funktion immer auf, wenn eine Ansicht neu gezeichnet wurde.
+*/
+App.haltWoerterZusammen = function () {
+  var texte = document.createTreeWalker(App.rahmen, NodeFilter.SHOW_TEXT);
+  while (texte.nextNode()) {
+    if (texte.currentNode.parentNode.tagName === "OPTION") continue; // Auswahllisten brechen nicht um
+    var alt = texte.currentNode.data;
+    var neu = alt.replace(/([-–])(?=[^\s\u2060])/g, "$1\u2060");
+    if (neu !== alt) texte.currentNode.data = neu;
+  }
+};
+
 /* ---------- Start ---------- */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -179,5 +196,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener("hashchange", App.zeige);
   window.addEventListener("resize", function () { App.schiebePille(true); });
+  new MutationObserver(App.haltWoerterZusammen).observe(App.rahmen, { childList: true, subtree: true });
   App.zeige();
 });

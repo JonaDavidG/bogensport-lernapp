@@ -51,8 +51,7 @@ var AnsichtGlossar = (function () {
     });
 
     var q = App.suchbegriff.trim().toLowerCase();
-    // \u00AD = unsichtbares Trennzeichen, stört beim Vergleichen
-    var passt = function (text) { return text.replace(/\u00AD/g, "").toLowerCase().indexOf(q) >= 0; };
+    var passt = function (text) { return text.toLowerCase().indexOf(q) >= 0; };
 
     // Kategorien mit den Begriffen, die zur Suche passen
     var gruppen = GLOSSAR.map(function (g, nr) {

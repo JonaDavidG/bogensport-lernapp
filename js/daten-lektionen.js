@@ -114,8 +114,8 @@ var LEKTIONEN = [
   { id: "verhalten", titel: "Verhalten", untertitel: "Verhalten auf dem Schießplatz", bereich: "umg" },
   { id: "fachbegriffe", titel: "Fachbegriffe", untertitel: "Wichtige Fachbegriffe verstehen", bereich: "pfl" },
   { id: "bogenarten", titel: "Bogenarten", untertitel: "Recurve, Compound, Blank- und Langbogen", bereich: "aus" },
-  { id: "bestandteile-recurve", titel: "Bestandteile Recurve\u00ADbogen", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus" },
-  { id: "bestandteile-compound", titel: "Bestandteile Compound\u00ADbogen", untertitel: "Woraus ein Compoundbogen besteht", bereich: "aus" },
+  { id: "bestandteile-recurve", titel: "Bestandteile Recurvebogen", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus" },
+  { id: "bestandteile-compound", titel: "Bestandteile Compoundbogen", untertitel: "Woraus ein Compoundbogen besteht", bereich: "aus" },
   { id: "zubehoer", titel: "Zubehör", untertitel: "Zubehör, das du brauchst", bereich: "aus" },
   { id: "kontrolle", titel: "Kontrolle", untertitel: "Ausrüstung vor dem Schießen prüfen", bereich: "sic" },
   { id: "orte", titel: "Orte", untertitel: "Orte, an denen du schießen kannst", bereich: "umg" },
@@ -129,11 +129,11 @@ var LEKTIONEN = [
   { id: "konzentration", titel: "Konzentration", untertitel: "Konzentriert von Schuss zu Schuss", bereich: "kg" },
   { id: "lagerung", titel: "Lagerung", untertitel: "Bogen und Pfeile richtig lagern", bereich: "pfl" },
   { id: "pflege", titel: "Pflege", untertitel: "Sehne und Bogen pflegen", bereich: "pfl" },
-  { id: "technikunterschiede", titel: "Technik\u00ADunterschiede", untertitel: "Technik je nach Bogenart", bereich: "tec" },
+  { id: "technikunterschiede", titel: "Technikunterschiede", untertitel: "Technik je nach Bogenart", bereich: "tec" },
   { id: "pfeilkunde", titel: "Pfeilkunde", untertitel: "Aufbau und Auswahl von Pfeilen", bereich: "aus" },
   { id: "bogenauswahl", titel: "Auswahl Bogen", untertitel: "Den passenden Bogen finden", bereich: "aus" },
   { id: "reparatur", titel: "Reparatur", untertitel: "Kleine Schäden selbst reparieren", bereich: "pfl" },
-  { id: "gesundheit", titel: "Gesundes Bogen\u00ADschießen", untertitel: "Gesund bleiben beim Bogenschießen", bereich: "kg" },
+  { id: "gesundheit", titel: "Gesundes Bogenschießen", untertitel: "Gesund bleiben beim Bogenschießen", bereich: "kg" },
   { id: "wettkampf", titel: "Wettkampf", untertitel: "Ablauf eines Wettkampfs", bereich: "umg" }
 ];
 
