@@ -8,7 +8,7 @@
 var AnsichtTools = (function () {
 
   var WERKZEUGE = [
-    { id: "spinewert", name: "Spinewert-Rechner", unter: "Berechne, welche Pfeile zu dir passen", icon: ICON.pfeil,
+    { id: "spinewert", name: "Spinewert-Rechner", unter: "Berechne, welche\u00A0Pfeile zu dir passen", icon: ICON.pfeil, // \u00A0 = festes Leerzeichen, Umbruch erst nach "Pfeile"
       adresse: "werkzeuge/spinewert/index.html" },
     { id: "entfernungen", name: "Distanz und Scheibe", unter: "Finde die richtige Entfernung und Scheibengröße für dich", icon: ICON.auflage,
       zeige: function () { AnsichtEntfernungen.zeige(); } },
