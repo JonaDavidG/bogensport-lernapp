@@ -12,6 +12,7 @@
     #tools                     ansicht-tools.js
     #werkzeug/<name>           ansicht-tools.js
     #lektion/<id>/<1–5>        ansicht-lektion.js
+    #lektion/<id>/fertig       ansicht-lektion.js (Abschluss mit Lob)
     #einstellungen             ansicht-einstellungen.js
 */
 
@@ -156,7 +157,7 @@ App.zeige = function () {
   else if (ziel === "tools") AnsichtTools.zeige();
   else if (ziel === "werkzeug") AnsichtTools.zeigeWerkzeug(teile[1]);
   else if (ziel === "einstellungen") AnsichtEinstellungen.zeige();
-  else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), parseInt(teile[2], 10) || 1);
+  else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), teile[2]);
   else location.replace("#lernpfad");
 
   var warTab = ["lernpfad", "fortschritt", "tools"].indexOf(vorher) >= 0;

@@ -19,7 +19,7 @@ function zielscheibe(gefuellt, groesse, text) {
   });
   if (gefuellt >= 5) {
     // Pfeil in der Mitte (Vorlage von J)
-    svg += '<g style="fill:var(--pfeil)"><circle cx="178" cy="183.37" r="10.4"/>' +
+    svg += '<g class="treffer" style="fill:var(--pfeil)"><circle cx="178" cy="183.37" r="10.4"/>' +
       '<rect x="259.19" y="-32.53" width="14.65" height="255.05" rx="7.32" transform="translate(387.79 350.63) rotate(-135)"/>' +
       '<path d="M314.9,54.97l33.76-33.76,11.2,11.19c2.97,2.98,1.72,8.05-2.3,9.3L314.9,54.97Z"/>' +
       '<path d="M306.56,46.59l33.76-33.75-11.19-11.2c-2.98-2.97-8.05-1.72-9.3,2.3L306.56,46.59Z"/></g>';

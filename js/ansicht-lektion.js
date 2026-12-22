@@ -2,13 +2,18 @@
   Ansicht: Lektion
   ----------------
   Jede Lektion hat genau 5 Abschnitte. Oben zeigt die Zielscheibe, wie viele erledigt sind.
-  "Weiter" markiert den aktuellen Abschnitt als erledigt. Nach Abschnitt 5 ist die Lektion fertig
-  (Pfeil in der Mitte der Scheibe) und es geht zurück zum Lernpfad.
+  "Weiter" markiert den aktuellen Abschnitt als erledigt.
+  Nach Abschnitt 5 folgt der Abschluss (Wunsch J, 22.12.2026): Der Pfeil trifft die Scheibe oben,
+  sie wandert in die Mitte und wird größer. Darunter stehen das Lob und zwei Knöpfe.
 */
 var AnsichtLektion = (function () {
 
-  function zeige(l, nr) {
-    nr = Math.min(Math.max(nr, 1), 5);
+  var startplatz = null; // Position der kleinen Scheibe oben, von dort startet die Animation im Abschluss
+
+  /* schritt: "1" bis "5" oder "fertig" (aus der Adresse) */
+  function zeige(l, schritt) {
+    if (schritt === "fertig" && Speicher.erledigt(l.id) >= 5) { zeigeAbschluss(l); return; }
+    var nr = Math.min(Math.max(parseInt(schritt, 10) || 1, 1), 5);
     var abschnitt = l.abschnitte[nr - 1];
     var erledigt = Speicher.erledigt(l.id);
 
@@ -33,13 +38,70 @@ var AnsichtLektion = (function () {
 
     document.getElementById("weiter").addEventListener("click", function () {
       Speicher.abschnittErledigt(l.id, nr);
-      if (nr < 5) {
-        location.replace("#lektion/" + l.id + "/" + (nr + 1)); // ersetzt, damit "Zurück" direkt zum Lernpfad führt
-      } else {
-        var naechste = App.empfohlen();
-        App.auswahl = naechste ? naechste.id : l.id; // Lernpfad zeigt danach die nächste empfohlene Lektion
-        location.hash = "#lernpfad";
-      }
+      if (nr === 5) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
+      // replace statt neuer Eintrag im Verlauf, damit "Zurück" direkt zum Lernpfad führt
+      location.replace("#lektion/" + l.id + "/" + (nr < 5 ? nr + 1 : "fertig"));
+    });
+  }
+
+  /* Abschluss: Lob, nächste Lektion, zurück zur Übersicht */
+  function zeigeAbschluss(l) {
+    var naechste = App.empfohlen(); // null, wenn alle Lektionen fertig sind
+    App.auswahl = naechste ? naechste.id : l.id; // Lernpfad zeigt danach die nächste empfohlene Lektion
+
+    App.setzeKopf(true, '<div class="lektion-status"><span>5 von 5 Abschnitten</span></div>');
+    App.kopf.classList.add("lektion");
+
+    App.inhalt.className = "abschluss";
+    App.inhalt.innerHTML =
+      '<div class="abschluss-mitte">' +
+        '<div class="abschluss-scheibe">' + zielscheibe(5, 176, "") + "</div>" +
+        '<div class="abschluss-text"><p class="kicker">' + l.titel + "</p>" + App.titel("Klasse!") +
+        "<p>Du hast die Lektion erfolgreich bestanden.</p>" +
+        "<p>" + (naechste ? "Lerne gleich weiter und starte die nächste Lektion." : "Du hast damit den ganzen Lernpfad geschafft.") + "</p></div></div>";
+
+    App.setzeFuss('<div class="abschluss-knoepfe">' +
+      (naechste ? '<button class="knopf primaer" id="naechste">Weiter zur nächsten Lektion' + ICON.rechts + "</button>" : "") +
+      '<a class="knopf ' + (naechste ? "sekundaer" : "primaer") + '" href="#lernpfad">Zurück zur Übersicht</a></div>');
+    if (naechste) document.getElementById("naechste").addEventListener("click", function () {
+      location.replace("#lektion/" + naechste.id + "/" + (Speicher.erledigt(naechste.id) + 1));
+    });
+
+    animiereAbschluss();
+  }
+
+  /*
+    Animation im Abschluss (etwa 1,5 Sekunden):
+    1. Der Pfeil trifft die kleine Scheibe oben in der Kopfzeile.
+    2. Die Scheibe wandert nach unten in die Mitte und wird größer.
+    3. Text und Knöpfe blenden ein.
+    Ohne Startplatz (Seite neu geladen) oder bei "Bewegung reduzieren" steht alles sofort da.
+  */
+  function animiereAbschluss() {
+    var start = startplatz;
+    startplatz = null;
+    var scheibe = App.inhalt.querySelector(".abschluss-scheibe");
+    if (!start || !scheibe.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var ziel = scheibe.getBoundingClientRect();
+    var oben = "translate(" + (start.left - ziel.left) + "px, " + (start.top - ziel.top) + "px) scale(" + start.width / ziel.width + ")";
+    var sanft = "cubic-bezier(.3, .9, .3, 1)";
+
+    // 1. letzter Ring wird gold, Pfeil fliegt ein (Maße im Koordinatensystem der Zielscheibe)
+    scheibe.querySelectorAll("circle")[4].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
+    scheibe.querySelector(".treffer").animate(
+      [{ transform: "translate(260px, -260px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 300, delay: 150, easing: "ease-in", fill: "backwards" });
+
+    // 2. Scheibe wandert in die Mitte. Solange darf sie über den Rand des Inhalts hinausragen.
+    App.inhalt.classList.add("bewegt");
+    scheibe.animate([{ transform: oben }, { transform: "none" }], { duration: 700, delay: 600, easing: sanft, fill: "backwards" })
+      .onfinish = function () { App.inhalt.classList.remove("bewegt"); };
+
+    // 3. Text, Kopfzeile und Knöpfe blenden ein
+    [App.kopf.querySelector(".lektion-status"), App.inhalt.querySelector(".abschluss-text"), App.fuss.firstChild].forEach(function (el) {
+      el.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+        { duration: 300, delay: 1050, easing: "ease-out", fill: "backwards" });
     });
   }
 
