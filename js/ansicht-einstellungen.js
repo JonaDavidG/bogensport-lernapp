@@ -22,11 +22,11 @@ var AnsichtEinstellungen = (function () {
     App.inhalt.innerHTML = App.titel("Einstellungen") +
       "<h2>Rückmeldung bei Übungen</h2>" +
       '<div class="gruppe">' +
-        schalter("ton", ton ? ICON.tonAn : ICON.tonAus, "Ton", "Ton bei richtigen und falschen Antworten", ton) +
-        schalter("vibration", vib ? ICON.vibration : ICON.vibrationAus, "Vibration", "Nur auf Android-Geräten", vib) +
+        schalter("ton", "Ton", "Ton bei richtigen und falschen Antworten", ton) +
+        schalter("vibration", "Vibration", "Nur auf Android-Geräten", vib) +
       "</div>" +
       "<h2>Darstellung</h2>" +
-      '<div class="gruppe">' + schalter("modus", dunkel ? ICON.mond : ICON.sonne, "Dunkler Modus", "Dunkle Farben, angenehm bei wenig Licht", dunkel) + "</div>" +
+      '<div class="gruppe">' + schalter("modus", "Dunkler Modus", "Dunkle Farben, angenehm bei wenig Licht", dunkel) + "</div>" +
       "<h2>Informationen</h2>" +
       '<div class="gruppe">' +
         klappe("ueber", "Über diese App", "<p>Diese App entsteht im Rahmen einer Bachelorarbeit an der Technischen Hochschule Ulm. Sie hilft dir beim Einstieg in den Bogensport. Dein Lernstand bleibt nur auf deinem Gerät gespeichert.</p>") +
@@ -40,15 +40,14 @@ var AnsichtEinstellungen = (function () {
     App.inhalt.querySelectorAll("[data-schalter]").forEach(function (k) {
       k.addEventListener("click", function () {
         var name = k.dataset.schalter;
+        var an = k.getAttribute("aria-checked") !== "true"; // neuer Zustand
         if (name === "modus") {
-          var neu = Speicher.einstellung("modus") === "dunkel" ? "hell" : "dunkel";
-          Speicher.setzeEinstellung("modus", neu);
-          document.documentElement.dataset.modus = neu;
+          Speicher.setzeEinstellung("modus", an ? "dunkel" : "hell");
+          document.documentElement.dataset.modus = an ? "dunkel" : "hell";
         } else {
-          Speicher.setzeEinstellung(name, !Speicher.einstellung(name));
+          Speicher.setzeEinstellung(name, an);
         }
-        neuZeichnen();
-        App.inhalt.querySelector('[data-schalter="' + name + '"]').focus();
+        schalteUm(k, name, an);
       });
     });
     App.inhalt.querySelectorAll("[data-klappe]").forEach(function (k) {
@@ -62,10 +61,43 @@ var AnsichtEinstellungen = (function () {
 
   function neuZeichnen() { var s = App.inhalt.scrollTop; zeige(); App.inhalt.scrollTop = s; }
 
-  function schalter(name, icon, titel, unter, an) {
-    return '<div class="eintrag">' + icon + '<span class="txt">' + titel + '<span class="unter">' + unter + "</span></span>" +
+  /* Symbol vor dem Schalter, passend zum Zustand */
+  function symbol(name, an) {
+    if (name === "ton") return an ? ICON.tonAn : ICON.tonAus;
+    if (name === "vibration") return an ? ICON.vibration : ICON.vibrationAus;
+    return an ? ICON.mond : ICON.sonne;
+  }
+
+  function schalter(name, titel, unter, an) {
+    return '<div class="eintrag"><span class="symbol-platz">' + symbol(name, an) + "</span>" +
+      '<span class="txt">' + titel + '<span class="unter">' + unter + "</span></span>" +
       '<button class="schalter" role="switch" aria-checked="' + an + '" aria-label="' + titel + '" data-schalter="' + name + '">' +
-      '<span class="zustand" aria-hidden="true">' + (an ? "an" : "aus") + '</span><span class="bahn"></span></button></div>';
+      '<span class="zustand" aria-hidden="true">' + (an ? "an" : "aus") + '</span><span class="bahn"><span class="griff"></span></span></button></div>';
+  }
+
+  /*
+    Schalter umlegen (nach dem Vorbild von iOS, Wunsch J, 23.12.2026):
+    Der Griff hebt sich ab und wird durchsichtig wie Glas, gleitet hinüber und setzt sich wieder.
+    Die Ansicht wird dafür nicht neu gezeichnet, sonst gäbe es keine Bewegung.
+  */
+  function schalteUm(knopf, name, an) {
+    var griff = knopf.querySelector(".griff");
+    var vorher = getComputedStyle(griff).transform; // auch mitten in einer Bewegung richtig
+
+    knopf.setAttribute("aria-checked", an);
+    knopf.querySelector(".zustand").textContent = an ? "an" : "aus";
+    knopf.parentNode.querySelector(".symbol-platz").innerHTML = symbol(name, an);
+
+    if (!griff.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    griff.getAnimations().forEach(function (a) { a.cancel(); });
+    var ziel = an ? 20 : 0; // Weg des Griffs in Pixeln, wie in css/app.css
+    var glas = "rgba(255, 255, 255, .45)";
+    griff.animate([
+      { transform: vorher === "none" ? "translateX(0)" : vorher },
+      { transform: "translateX(" + (an ? 8 : 12) + "px) scale(1.35, 1.4)", backgroundColor: glas, offset: 0.3 },
+      { transform: "translateX(" + ziel + "px) scale(1.35, 1.4)", backgroundColor: glas, offset: 0.65 },
+      { transform: "translateX(" + ziel + "px) scale(1)" }
+    ], { duration: 450, easing: "ease-in-out" });
   }
 
   function klappe(id, titel, inhalt) {

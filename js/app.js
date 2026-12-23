@@ -198,6 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener("hashchange", App.zeige);
   window.addEventListener("resize", function () { App.schiebePille(true); });
+  document.addEventListener("touchstart", function () {}, { passive: true }); // sonst zeigt Safari auf dem iPhone keine Tipp-Rückmeldung (:active)
   new MutationObserver(App.haltWoerterZusammen).observe(App.rahmen, { childList: true, subtree: true });
   App.zeige();
 });
