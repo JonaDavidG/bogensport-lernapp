@@ -58,7 +58,7 @@ var AnsichtLektion = (function () {
         '<div class="abschluss-scheibe">' + zielscheibe(5, 176, "") + "</div>" +
         '<div class="abschluss-text">' + App.titel("Klasse!") +
         "<p>Du hast die Lektion bestanden.</p>" +
-        '<p class="aufruf">' + (naechste ? "Lerne gleich weiter und starte die nächste Lektion." : "Du hast damit den ganzen Lernpfad geschafft.") + "</p></div></div>";
+        (naechste ? "" : '<p class="aufruf">Du hast damit den ganzen Lernpfad geschafft.</p>') + "</div></div>";
 
     App.setzeFuss('<div class="abschluss-knoepfe">' +
       (naechste ? '<button class="knopf primaer" id="naechste">Weiter zur nächsten Lektion' + ICON.rechts + "</button>" : "") +
