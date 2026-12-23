@@ -72,7 +72,7 @@ var AnsichtEinstellungen = (function () {
     return '<div class="eintrag"><span class="symbol-platz">' + symbol(name, an) + "</span>" +
       '<span class="txt">' + titel + '<span class="unter">' + unter + "</span></span>" +
       '<button class="schalter" role="switch" aria-checked="' + an + '" aria-label="' + titel + '" data-schalter="' + name + '">' +
-      '<span class="zustand" aria-hidden="true">' + (an ? "an" : "aus") + '</span><span class="bahn"><span class="griff"></span></span></button></div>';
+      '<span class="bahn"><span class="griff"></span></span></button></div>';
   }
 
   /*
@@ -85,7 +85,6 @@ var AnsichtEinstellungen = (function () {
     var vorher = getComputedStyle(griff).transform; // auch mitten in einer Bewegung richtig
 
     knopf.setAttribute("aria-checked", an);
-    knopf.querySelector(".zustand").textContent = an ? "an" : "aus";
     knopf.parentNode.querySelector(".symbol-platz").innerHTML = symbol(name, an);
 
     if (!griff.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
