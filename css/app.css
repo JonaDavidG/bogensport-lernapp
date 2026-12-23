@@ -28,6 +28,7 @@
   color-scheme: light;
   /* Palette B "Zielscheibe" */
   --blau: #1F5FA8;
+  --blau-hauch: #EAF1F9;     /* große Icons im Hintergrund der Tools */
   --gold: #F5C518;      /* nur als Fläche, nie als Schrift */
   --rot: #C62828;
   --gruen: #2E7D32;
@@ -63,6 +64,7 @@
 html[data-modus="dunkel"] {
   color-scheme: dark;
   --blau: #8DB8EE;
+  --blau-hauch: #262E38;
   --rot: #F2897F;
   --gruen: #81C784;
   --text: #ECE8E1;
@@ -305,11 +307,19 @@ p, li, dd { text-wrap: pretty; }
 .suche input { flex: 1; border: 0; background: none; font: inherit; padding: .5rem 0; color: var(--text); }
 .suche input:focus { outline: none; }
 .suche:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
-.werkzeug { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 7.5rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: 1rem; color: inherit; text-decoration: none; }
+.werkzeug { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 7.5rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: 1rem; color: inherit; text-decoration: none; }
 /* Das erste Feld beginnt auf derselben Höhe wie "Schießumgebung" im Tab Fortschritt */
 .titel + .werkzeug { margin-top: 4.5625rem; }
-.werkzeug .symbol { width: 56px; height: 56px; border-radius: var(--radius); border: 1px solid var(--linie); display: grid; place-items: center; color: var(--blau); flex: none; }
-.werkzeug .symbol svg.ic { width: 2rem; height: 2rem; }
+.werkzeug .symbol { display: flex; color: var(--blau); flex: none; }
+.werkzeug .symbol svg.ic { width: 2.5rem; height: 2.5rem; }
+.werkzeug > :not(.hintergrund) { position: relative; }   /* Inhalt liegt über dem großen Icon */
+/* Großes Icon unten rechts, der Rand der Karte schneidet es ab */
+.werkzeug .hintergrund { position: absolute; right: -5.5rem; bottom: -5.5rem; color: var(--blau-hauch); pointer-events: none; }
+.werkzeug .hintergrund svg.ic { display: block; width: 14rem; height: 14rem; }
+.werkzeug .hintergrund.entfernungen { right: -7rem; bottom: -7.5rem; }                       /* nur das obere linke Viertel der Scheibe */
+.werkzeug .hintergrund.entfernungen svg.ic { width: 16rem; height: 16rem; }
+.werkzeug .hintergrund.glossar { right: -3.5rem; }                                             /* Zeilen der rechten Seite bleiben sichtbar */
+.werkzeug .hintergrund.spinewert { right: -1.25rem; bottom: -5.125rem; }                          /* Spitze sichtbar, Federn angeschnitten */
 .werkzeug .txt { flex: 1; }
 .werkzeug .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.25; display: block; margin-bottom: .25rem; }
 .werkzeug .unter { color: var(--grau); font-size: var(--fs-meta); }

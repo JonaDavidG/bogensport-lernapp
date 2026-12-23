@@ -24,7 +24,9 @@ var AnsichtTools = (function () {
   }
 
   function werkzeugKarte(w) {
+    // Das Icon steht zweimal da: klein vor dem Text und sehr groß, blass und angeschnitten im Hintergrund
     return '<a class="werkzeug" href="#werkzeug/' + w.id + '">' +
+      '<span class="hintergrund ' + w.id + '">' + w.icon + "</span>" +
       '<span class="symbol">' + w.icon + "</span>" +
       '<span class="txt"><span class="name">' + w.name + '</span><span class="unter">' + w.unter + "</span></span>" +
       ICON.rechts + "</a>";
