@@ -4,6 +4,7 @@
   Oben Suchfeld und zwei Knöpfe zum Sortieren: nach Kategorien (Standard) oder von A bis Z.
   Die Begriffe stehen in js/daten-glossar.js.
   Beim Suchen erscheinen unter den Begriffen auch passende Lektionen.
+  Steht das Gesuchte in keinem Begriff, helfen ähnlich klingende Begriffe weiter (js/suche.js).
 */
 var AnsichtGlossar = (function () {
 
@@ -59,7 +60,24 @@ var AnsichtGlossar = (function () {
     }).filter(function (g) { return g.begriffe.length; });
     var alle = gruppen.reduce(function (liste, g) { return liste.concat(g.begriffe); }, []);
 
-    var html = '<p class="glossar-status" role="status">' + alle.length + (alle.length === 1 ? " Begriff, " : " Begriffe, ") +
+    // Vielleicht verschrieben? Dann ähnliche Begriffe vorschlagen, die ähnlichsten zuerst.
+    var aehnliche = [];
+    if (q && !alle.some(function (b) { return b.begriff.toLowerCase().indexOf(q) >= 0; })) {
+      var alleBegriffe = GLOSSAR.reduce(function (liste, g) { return liste.concat(g.begriffe); }, []);
+      aehnliche = Suche.aehnliche(q, alleBegriffe, function (b) { return b.begriff; }, alle.length > 0)
+        .filter(function (b) { return alle.indexOf(b) < 0; });
+    }
+
+    var html = "";
+    if (aehnliche.length) {
+      html += '<p class="glossar-status" role="status">Kein Begriff heißt genau so. Meinst du:</p>' +
+        '<dl class="glossar vorschlaege">' + aehnliche.map(eintrag).join("") + "</dl>";
+      if (alle.length) html += "<h2>Kommt in Erklärungen vor</h2>";
+    }
+    if (q && !alle.length && !aehnliche.length) {
+      html += '<p class="glossar-status" role="status">Kein Begriff gefunden. Versuche es mit einem kürzeren Wort.</p>';
+    }
+    if (alle.length) html += '<p class="glossar-status" role="status">' + alle.length + (alle.length === 1 ? " Begriff, " : " Begriffe, ") +
       (sortierung === "abc" ? "sortiert von A bis Z" : "sortiert nach Kategorien") + "</p>";
     html += sortierung === "abc" ? nachAlphabet(alle) : gruppen.map(function (g) { return kategorie(g, !!q); }).join("");
 
@@ -67,6 +85,7 @@ var AnsichtGlossar = (function () {
       var lektionen = LEKTIONEN.filter(function (l) {
         return passt(l.titel + " " + l.untertitel + " " + JSON.stringify(l.abschnitte));
       });
+      if (!lektionen.length) lektionen = Suche.aehnliche(q, LEKTIONEN, function (l) { return l.titel; });
       if (lektionen.length) html += "<h2>Passende Lektionen</h2>" + lektionen.map(lektionZeile).join("");
     }
     document.getElementById("treffer").innerHTML = html;

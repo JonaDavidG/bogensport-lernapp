@@ -330,6 +330,7 @@ p, li, dd { text-wrap: pretty; }
 .sortierknopf[aria-pressed="true"] { background: var(--blau); color: var(--auf-farbe); }
 .glossar-status { margin: 0 0 1rem; color: var(--grau); font-size: var(--fs-meta); }
 dl.glossar { margin: 0; }
+dl.vorschlaege div:last-child { border-bottom: 0; }
 #treffer h2 { margin-top: 2.25rem; }        /* Buchstaben */
 #treffer .glossar-status + h2 { margin-top: 1.5rem; }
 dl.glossar div { padding: 1rem 0; border-bottom: 1px solid var(--linie); }
