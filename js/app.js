@@ -28,7 +28,7 @@ var App = {
   suchbegriff: "",
   aktuelleAnsicht: null,  // gerade gezeigte Ansicht (erster Teil der Adresse)
   adresse: "",            // gerade gezeigte Adresse, z. B. "#lektion/arten/2"
-  schonGezeigt: ""        // Adresse, die beim Wischen schon gezeichnet wurde (siehe js/wischen.js)
+  schonGezeigt: null      // Adresse, die beim Wischen schon gezeichnet wurde (siehe js/wischen.js)
 };
 
 /* ---------- Blatt: Kopfzeile, Inhalt und Knopfleiste ---------- */
@@ -171,7 +171,7 @@ App.zurueckZu = function (ziel) {
 
 App.zeige = function () {
   var schonGezeigt = App.schonGezeigt === location.hash;
-  App.schonGezeigt = "";
+  App.schonGezeigt = null;
   if (schonGezeigt) return;           // nach dem Wischen steht die Ansicht schon da
   Wischen.abbrechen();
 
