@@ -1,7 +1,8 @@
 /*
   Ansicht: Lernpfad (Tab 1)
   -------------------------
-  - Zickzack-Pfad von unten (Lektion 1) nach oben (letzte Lektion)
+  - Geschwungener Pfad von unten (Lektion 1) nach oben (letzte Lektion), abwechselnd links und rechts,
+    aber unterschiedlich weit vom Rand entfernt (siehe EINZUG)
   - Jede Lektion als Zielscheibe mit Fortschritt
   - Antippen wählt eine Lektion aus und scrollt sie in die Mitte; der Knopf unten startet sie
   - Tiefenwirkung: Die Lektion in der Bildschirmmitte ist am größten,
@@ -13,6 +14,9 @@
 var AnsichtLernpfad = (function () {
 
   var KLEINSTE_GROESSE = 0.6;   // so stark schrumpfen Lektionen am Rand (60 %)
+  // Natürlicher Verlauf: So weit rückt die Scheibe vom Rand zur Mitte (in % der Breite), von Lektion 1 an.
+  // Die Werte sind bewusst unregelmäßig. Bei langen Namen rückt die Scheibe weniger ein, damit der Name in eine Zeile passt.
+  var EINZUG = [5, 16, 0, 11, 22, 4, 14, 20, 2, 9, 24, 13, 0, 18, 7, 22, 12, 1, 17, 6, 24, 10, 3, 19, 8, 15];
   var bewegungReduziert = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function zeige() {
@@ -56,7 +60,7 @@ var AnsichtLernpfad = (function () {
     var erledigt = Speicher.erledigt(l.id);
     var beschreibung = "Lektion " + n + ": " + l.titel + ", " + erledigt + " von 5 Abschnitten" +
       (empfohlen ? ", empfohlen" : "") + (ausgewaehlt ? ", ausgewählt" : "");
-    return '<div class="station ' + (n % 2 === 0 ? "links" : "rechts") + (ausgewaehlt ? " ausgewaehlt" : "") + '" data-id="' + l.id + '">' +
+    return '<div class="station ' + (n % 2 === 0 ? "links" : "rechts") + (ausgewaehlt ? " ausgewaehlt" : "") + '" data-id="' + l.id + '" style="--einzug: ' + EINZUG[(n - 1) % EINZUG.length] + '%">' +
       '<button class="knoten" aria-label="' + beschreibung + '" aria-pressed="' + ausgewaehlt + '">' + zielscheibe(erledigt, 64, "") + "</button>" +
       '<span class="etikett" aria-hidden="true">' +
         '<span class="name">' + l.titel + "</span>" +
