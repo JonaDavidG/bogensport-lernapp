@@ -90,7 +90,7 @@ var LEKTIONEN = [
           ] }
         ] },
       { titel: "Wie fange ich an?",
-        text: ["Am besten mit einem Schnupperkurs. Danach findest du in einem Verein in deiner Nähe Leute, die dich beraten können.",
+        text: ["Am besten nimmst du an einem Schnupperkurs teil oder erkundigst dich bei einem Verein in deiner Nähe. Dort wird dir das Bogenschießen am besten beigebracht.",
           { webseite: "https://www.bogensportwelt.de/vereinsliste", name: "Verein in deiner Nähe finden", hinweis: "Öffnet die Vereinsliste von Bogensportwelt" },
           "Kauf dir am Anfang nicht voreilig einen Bogen. Viele Schützenvereine haben Vereinsbögen, die du dir am Anfang ausleihen kannst. So findest du heraus, welcher Bogen zu dir passt."],
         uebung: { art: "Fragen zum Bild", aufgabe: "Schau dir das Bild an und beantworte die Frage.", fragen: [
