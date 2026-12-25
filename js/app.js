@@ -72,7 +72,7 @@ App.scheibeMitZahl = function (lektion, groesse) {
     '<span class="zahl" aria-hidden="true">' + n + "/5</span></span>";
 };
 
-/* Kopfzeile: optional Zurück-Knopf, rechts immer das Zahnrad (außer in den Einstellungen) */
+/* Kopfzeile: optional Zurück-Knopf, in der Mitte z. B. der Titel eines Tabs, rechts immer das Zahnrad (außer in den Einstellungen) */
 App.setzeKopf = function (mitZurueck, mitte) {
   App.kopf.className = "kopf";
   App.kopf.innerHTML =

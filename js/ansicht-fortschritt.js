@@ -7,9 +7,9 @@
 var AnsichtFortschritt = (function () {
 
   function zeige() {
-    App.setzeKopf(false);
+    App.setzeKopf(false, App.titel("Fortschritt"));
     App.setzeFuss("");
-    App.inhalt.innerHTML = App.titel("Fortschritt") + App.gesamtfortschritt() + '<div style="height:1rem"></div>' +
+    App.inhalt.innerHTML = App.gesamtfortschritt() + '<div style="height:1rem"></div>' +
       BEREICHE.map(bereich).join("");
 
     App.inhalt.querySelectorAll("[data-klappe]").forEach(function (knopf) {

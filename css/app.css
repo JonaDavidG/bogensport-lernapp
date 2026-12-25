@@ -121,11 +121,13 @@ svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
 }
 header.kopf {
   flex: none; display: flex; align-items: center; gap: .5rem;
-  min-height: 56px;
+  height: calc(65px + var(--sicher-oben)); /* überall gleich hoch, damit das Zahnrad beim Wechseln nicht springt */
+  border-bottom: 1px solid transparent;
   padding: calc(.5rem + var(--sicher-oben)) 1rem .5rem 1.5rem;
 }
 header.kopf .platz { flex: 1; }
-header.kopf.lektion { border-bottom: 1px solid var(--linie); }
+header.kopf.lektion { border-bottom-color: var(--linie); }
+header.kopf .titel { flex: 1; margin: 0; } /* Titel der drei Tabs steht auf Höhe des Zahnrads */
 main {
   flex: 1; min-height: 0; overflow-y: auto;
   position: relative; /* Bezugspunkt für die Positionen im Lernpfad */
@@ -243,7 +245,6 @@ p, li, dd { text-wrap: pretty; }
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .75rem;
   background: linear-gradient(var(--hintergrund), transparent); pointer-events: none;
 }
-.lernpfad-kopf .titel { margin-bottom: .5rem; }
 .pfad { position: relative; padding: 1rem 0 0; }
 .pfad svg.linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .station {
@@ -314,8 +315,6 @@ p, li, dd { text-wrap: pretty; }
 .suche input:focus { outline: none; }
 .suche:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
 .werkzeug { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 7.5rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: 1rem; color: inherit; text-decoration: none; }
-/* Das erste Feld beginnt auf derselben Höhe wie "Schießumgebung" im Tab Fortschritt */
-.titel + .werkzeug { margin-top: 4.5625rem; }
 .werkzeug .symbol { display: flex; color: var(--blau); flex: none; }
 .werkzeug .symbol svg.ic { width: 2.5rem; height: 2.5rem; }
 .werkzeug > :not(.hintergrund) { position: relative; }   /* Inhalt liegt über dem großen Icon */
@@ -605,7 +604,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 @media (max-height: 500px) {
   .lernpfad-kopf, .glossar-kopf { position: static; }
   .lernpfad-kopf::after { display: none; }
-  header.kopf { min-height: 48px; padding-top: calc(.25rem + var(--sicher-oben)); padding-bottom: .25rem; }
+  header.kopf { height: calc(57px + var(--sicher-oben)); padding-top: calc(.25rem + var(--sicher-oben)); padding-bottom: .25rem; }
   .fuss { padding-top: .5rem; padding-bottom: .5rem; }
   .knopf { min-height: 48px; }
   .naechste-lektion { margin-bottom: .25rem; }

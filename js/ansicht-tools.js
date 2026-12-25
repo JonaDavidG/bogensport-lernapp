@@ -22,9 +22,9 @@ var AnsichtTools = (function () {
   ];
 
   function zeige() {
-    App.setzeKopf(false);
+    App.setzeKopf(false, App.titel("Tools"));
     App.setzeFuss("");
-    App.inhalt.innerHTML = App.titel("Tools") + WERKZEUGE.map(werkzeugKarte).join("");
+    App.inhalt.innerHTML = WERKZEUGE.map(werkzeugKarte).join("");
   }
 
   function werkzeugKarte(w) {

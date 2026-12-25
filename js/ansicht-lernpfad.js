@@ -28,9 +28,9 @@ var AnsichtLernpfad = (function () {
     var auswahl = App.lektion(App.auswahl) || empfohlen || LEKTIONEN[0];
     var vonOben = LEKTIONEN.slice().reverse(); // oben steht die letzte Lektion
 
-    App.setzeKopf(false);
+    App.setzeKopf(false, App.titel("Lernpfad"));
     App.inhalt.innerHTML =
-      '<div class="lernpfad-kopf">' + App.titel("Lernpfad") + App.gesamtfortschritt() + "</div>" +
+      '<div class="lernpfad-kopf">' + App.gesamtfortschritt() + "</div>" +
       '<div class="pfad" id="pfad"><svg class="linien" id="linien" aria-hidden="true"></svg>' +
       vonOben.map(function (l) { return station(l, l === auswahl, l === empfohlen); }).join("") +
       '<div class="pfad-auslauf"></div></div>';
