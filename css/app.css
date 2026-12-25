@@ -591,6 +591,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 @media (min-width: 600px) and (min-height: 501px) { /* nicht für Handys im Querformat */
   body { background: var(--aus); display: grid; place-items: center; }
   .app {
+    --sicher-oben: 62px; /* Platz für die Dynamic Island wie auf dem iPhone 17. Auf echten Handys meldet das Gerät den Wert selbst. */
     height: min(874px, calc(100dvh - 2rem));
     width: auto; aspect-ratio: 402 / 874; max-width: none; margin: 0;
     border: 1px solid var(--aus-linie); border-radius: 28px; overflow: hidden;
