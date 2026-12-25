@@ -19,6 +19,7 @@
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: [["name", "Titel"], ...]}  mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
+                           {vergleich: "Titel", symbole: [["Icon", "Name"], ...], mitte: 1}  Icons nebeneinander, "mitte" ist hervorgehoben
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -112,10 +113,13 @@ var LEKTIONEN = [
     id: "sicherheit", titel: "Sicher schießen", untertitel: "Sicherer Umgang mit Pfeil und Bogen", bereich: "sic",
     abschnitte: [
       { titel: "Ist Bogenschießen gefährlich?",
-        text: ["Nein, das Risiko ist sehr klein. Damit es so bleibt, gibt es ein paar einfache Regeln, die alle auf dem Platz kennen und immer einhalten. Sie sind schnell gelernt und werden bald zur Gewohnheit."] },
+        text: [
+          { vergleich: "Verletzungsrisiko im Vergleich", symbole: [["gehen", "Spazieren"], ["zielscheibe", "Bogenschießen"], ["fisch", "Angeln"]], mitte: 1 },
+          "Nein. Beim Bogenschießen verletzt man sich nur selten: Das Risiko liegt zwischen Spazierengehen und Angeln.",
+          "Damit es so bleibt, gibt es ein paar einfache Regeln, die alle auf dem Platz kennen und immer einhalten. Sie sind schnell gelernt und werden bald zur Gewohnheit."] },
       { titel: "Die wichtigsten Regeln",
-        text: [{ liste: [
-          "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil.",
+        text: [{ bild: "sicherStehen" }, { liste: [
+          "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
           "Lege den Pfeil erst auf die Sehne, wenn du sicher an deinem Platz stehst, niemals im Gehen.",
           "Schieße nie senkrecht in die Luft, denn du weißt nicht, wo der Pfeil landet.",
           "Neben und hinter dem Ziel muss alles frei und sicher sein.",
@@ -124,6 +128,7 @@ var LEKTIONEN = [
         ] }] },
       { titel: "Pfeile holen",
         text: [
+          { bild: "pfeilZiehen" },
           "Überraschend, aber wahr: Die meisten Unfälle passieren nicht beim Schießen, sondern beim Pfeileholen.",
           { liste: [
             "Geh nicht direkt von vorne auf die Scheibe zu, weil im Boden Pfeile stecken können.",
@@ -131,17 +136,17 @@ var LEKTIONEN = [
             "Halte die Scheibe mit einer Hand fest und zieh den Pfeil mit der anderen langsam und gerade heraus.",
             "Schau vorher, ob jemand hinter dir steht."
           ] }
-        ],
-        bild: "Richtig Pfeile ziehen (seitlich neben der Scheibe)" },
+        ] },
       { titel: "Kaputte Pfeile und zwei goldene Regeln",
         text: [
+          { bild: "pfeilKaputt" },
           "Ein beschädigter Pfeil kann beim Schuss brechen und dich verletzen. Sortiere ihn deshalb sofort aus und schieße ihn nie wieder.",
           { liste: [
             "<b>Nie ohne Pfeil schießen (Leerschuss):</b> Ohne Pfeil geht die ganze Kraft in den Bogen. Er kann brechen, und die Teile können dich verletzen.",
-            "<b>Nie weiter ziehen als vorgesehen</b> und nicht lange im vollen Auszug bleiben. Sonst ermüdet das Material und kann brechen."
+            "<b>Nie weiter ziehen als vorgesehen</b> und nicht lange im vollen Auszug bleiben. Sonst ermüdet vor allem ein Holzbogen und kann brechen."
           ] },
           { zwischentitel: "Versicherung" },
-          "In Deutschland gilt der Bogen als Sportgerät und nicht als Waffe. Trotzdem brauchst du eine private Haftpflichtversicherung, denn bei Turnieren und auf Parcours wird sie verlangt."
+          "In Deutschland gilt der Bogen als Sportgerät und nicht als Waffe. Eine private Haftpflichtversicherung ist keine gesetzliche Pflicht, aber sehr sinnvoll. Bei Turnieren und auf Parcours wird sie verlangt."
         ] },
       { titel: "Finde den Fehler",
         text: ["In jedem Bild macht jemand etwas falsch. Findest du alle vier Fehler?"],

@@ -559,6 +559,15 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .bild img { display: block; width: 100%; height: auto; }
 .bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
 
+/* Icons im Vergleich */
+.vergleich { margin: 0 0 1rem; padding: 1rem .5rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.vergleich figcaption { margin-bottom: .75rem; color: var(--grau); font-size: var(--fs-meta); text-align: center; }
+.vergleich ul { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; margin: 0; padding: 0; list-style: none; }
+.vergleich li { display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: var(--fs-meta); text-align: center; }
+.vergleich svg.ic { width: 3rem; height: 3rem; color: var(--grau); }
+.vergleich .mitte { font-weight: 700; }
+.vergleich .mitte svg.ic { width: 4rem; height: 4rem; color: var(--gruen); }
+
 /* Knopf zu einer anderen Webseite */
 .weblink { margin-bottom: 1rem; }
 .weblink .knopf { text-decoration: none; }

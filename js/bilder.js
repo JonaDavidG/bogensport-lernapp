@@ -15,6 +15,11 @@ var BILDER = {
   feldBergauf: { text: "Schuss bergauf im Gelände auf eine Feldbogen-Scheibe", datei: "" },
   tier:   { text: "3D-Tierfigur", datei: "" },
 
+  /* Sicher schießen */
+  sicherStehen: { text: "Person an der Schießlinie, der Bogen zeigt zur Scheibe, davor ist alles frei", datei: "" },
+  pfeilZiehen:  { text: "Pfeil richtig ziehen: seitlich neben der Scheibe, eine Hand an der Scheibe", datei: "" },
+  pfeilKaputt:  { text: "Gesplitterter Pfeilschaft von Nahem", datei: "" },
+
   /* Sicher schießen: Finde den Fehler */
   fehlerRichtung: { text: "Person zielt mit gespanntem Bogen auf andere Personen, die Scheibe steht woanders", datei: "" },
   fehlerZiehen:   { text: "Person zieht einen Pfeil und steht direkt vor der Scheibe", datei: "" },

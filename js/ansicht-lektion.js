@@ -125,6 +125,9 @@ var AnsichtLektion = (function () {
     if (a.pfiffe) return '<div class="pfiffe">' + a.pfiffe.map(function (p) {
       return '<button data-pfiffe="' + p.anzahl + '">' + ICON.tonAn + "<span><b>" + p.name + ":</b> " + p.text + "</span></button>";
     }).join("") + "</div>";
+    if (a.vergleich) return '<figure class="vergleich"><figcaption>' + a.vergleich + "</figcaption><ul>" + a.symbole.map(function (s, i) {
+      return "<li" + (i === a.mitte ? ' class="mitte"' : "") + ">" + ICON[s[0]] + s[1] + "</li>";
+    }).join("") + "</ul></figure>";
     if (a.webseite) return '<div class="weblink"><a class="knopf sekundaer" href="' + a.webseite + '" target="_blank" rel="noopener">' + a.name + ICON.linkExtern +
       '</a><p class="klein">' + a.hinweis + "</p></div>";
     if (a.liste) return '<ul class="aufzaehlung">' + a.liste.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
