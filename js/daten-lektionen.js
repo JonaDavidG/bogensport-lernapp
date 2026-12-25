@@ -17,6 +17,7 @@
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
                            {zwischentitel: "..."}     kleine Überschrift
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
+                           {bilder: [["name", "Titel"], ...]}  mehrere kleine Bilder nebeneinander
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -58,32 +59,37 @@ var LEKTIONEN = [
     id: "arten", titel: "Arten des Bogensports", untertitel: "Arten des Bogenschießens im Überblick", bereich: "umg",
     abschnitte: [
       { titel: "Viele Wege zum Bogensport",
-        text: ["Bogenschießen ist viel abwechslungsreicher, als die meisten denken: Man kann drinnen oder draußen schießen, im Wettkampf oder einfach in der Freizeit, allein oder mit anderen. Du musst dich am Anfang nicht festlegen. Probier ruhig verschiedene Arten aus und finde heraus, was dir am meisten Spaß macht."] },
-      { titel: "Scheibenschießen (Halle und im Freien)",
+        text: [{ bilder: [["halle", "Halle"], ["freien", "Im Freien"], ["feld", "Feldbogen"], ["tier", "3D"]] },
+          "Bogenschießen ist viel abwechslungsreicher, als die meisten denken: Man kann drinnen oder draußen schießen, im Wettkampf oder einfach in der Freizeit, allein oder mit anderen. Du musst dich am Anfang nicht festlegen. Probier ruhig verschiedene Arten aus und finde heraus, was dir am meisten Spaß macht."] },
+      { titel: "Scheibenschießen",
         text: [
+          { bild: "freien" },
           "Diese Art kennst du vielleicht von den Olympischen Spielen. Du schießt auf eine Zielscheibe mit verschiedenfarbigen Ringen. Das Ziel steht in einer festen, bekannten Entfernung.",
           "Im Verein schießt du meist auf Ringscheiben: im Winter in der Halle, im Sommer draußen.",
           { liste: [
             "<b>Halle:</b> meist 18 m, eine kleine Scheibe (z. B. 40 cm) und 3 Pfeile pro Durchgang. Einen Durchgang nennt man <b>Passe</b>.",
-            "<b>Im Freien:</b> je nach Alter und Bogen 30 bis 70 m, meist eine große 122-cm-Scheibe und 6 Pfeile pro Passe."
+            "<b>Im Freien:</b> Je nach Alter und Bogen schießt man aus einer Entfernung von 30 bis 70 m, mit jeweils 6 Pfeilen pro Passe. Die Scheibe ist meist 122 cm groß."
           ] },
-          "Für Kinder gibt es kürzere Entfernungen und größere Scheiben.",
-          { bild: "freien" }
+          "Für Kinder gibt es kürzere Entfernungen und größere Scheiben."
         ] },
       { titel: "Feldbogen",
-        text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst."] },
-      { titel: "3D-Schießen und weitere Arten",
+        text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst.",
+          "Im Gelände kommt die Steigung dazu: Du schießt mal mehr, mal weniger steil nach oben oder nach unten. Das musst du auch beim Zielen beachten."] },
+      { titel: "3D-Schießen",
         text: [
           { bild: "tier" },
-          "Hier sind die Ziele lebensgroße Tierfiguren aus Kunststoff, die irgendwo im Gelände stehen. Wie weit sie entfernt sind, weißt du nicht. Weil das mit jedem Bogen geht, ist 3D bei Familien und Freundesgruppen sehr beliebt.",
+          "Hier sind die Ziele lebensgroße Tierfiguren aus Kunststoff, die irgendwo im Gelände stehen. Die Entfernung der Ziele ist hier nicht angegeben.",
+          "3D-Parcours sind besonders bei Familien und Freundesgruppen sehr beliebt, um zusammen Bogenschießen zu gehen.",
+          { zwischentitel: "Weitere Formen des Bogenschießens" },
           { liste: [
-            "<b>Bogenschießen vom Pferd:</b> Schießen aus dem Sattel",
             "<b>Kyudo:</b> japanisches Bogenschießen, ruhig und mit festen Ritualen",
+            "<b>Bogenschießen vom Pferd:</b> Schießen aus dem Sattel",
             "<b>Bogenlaufen:</b> eine Mischung aus Laufen und Schießen, bei der auch das Tempo zählt"
           ] }
         ] },
       { titel: "Wie fange ich an?",
-        text: ["Am besten mit einem Schnupperkurs. Danach findest du in einem Verein in deiner Nähe Leute, die dich beraten können. Kauf am Anfang nichts blind im Internet, denn welcher Bogen zu dir passt, merkst du erst beim Schießen."],
+        text: ["Am besten mit einem Schnupperkurs. Danach findest du in einem Verein in deiner Nähe Leute, die dich beraten können.",
+          "Kauf dir am Anfang nicht voreilig einen Bogen. Viele Schützenvereine haben Vereinsbögen, die du dir am Anfang ausleihen kannst. So findest du heraus, welcher Bogen zu dir passt."],
         uebung: { art: "Bildauswahl", aufgabe: "Tippe auf das passende Bild.", fragen: [
           { frage: "Du schießt auf Tierfiguren im Wald. Welches Bild passt?",
             bilder: ["halle", "feld", "tier"], richtig: "tier",
