@@ -280,7 +280,7 @@ var LEKTIONEN = [
     ]
   },
   {
-    id: "bestandteile-recurve", titel: "Teile des Recurvebogens", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus",
+    id: "bestandteile-recurve", titel: "Aufbau Recurvebogen", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus",
     abschnitte: [
       { titel: "Mittelteil und Griff",
         text: ["Ein moderner Recurvebogen hat einige Teile mehr als ein einfacher Holzbogen. In fünf kurzen Abschnitten lernst du sie kennen.",
