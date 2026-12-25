@@ -15,8 +15,9 @@ var AnsichtLernpfad = (function () {
 
   var KLEINSTE_GROESSE = 0.6;   // so stark schrumpfen Lektionen am Rand (60 %)
   // Natürlicher Verlauf: So weit rückt die Scheibe vom Rand zur Mitte (in % der Breite), von Lektion 1 an.
-  // Die Werte sind bewusst unregelmäßig. Bei langen Namen rückt die Scheibe weniger ein, damit der Name in eine Zeile passt.
-  var EINZUG = [5, 16, 0, 11, 22, 4, 14, 20, 2, 9, 24, 13, 0, 18, 7, 22, 12, 1, 17, 6, 24, 10, 3, 19, 8, 15];
+  // Die Werte sind unregelmäßig, aber links und rechts ausgeglichen: Kein Abschnitt soll zu einer Seite kippen.
+  // Bei langen Namen rückt die Scheibe weniger ein, damit der Name in eine Zeile passt.
+  var EINZUG = [5, 13, 16, 8, 11, 14, 16, 9, 5, 16, 18, 8, 6, 13, 15, 5, 2, 14, 11, 1, 4, 13, 11, 2, 5, 13];
   var bewegungReduziert = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function zeige() {
