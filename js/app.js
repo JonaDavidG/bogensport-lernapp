@@ -152,19 +152,24 @@ App.tabUebergang = function (von, zu) {
 /* Jeder Eintrag im Browser-Verlauf merkt sich, welche Adresse davor kam */
 App.merkeVorher = function () {
   if (!history.state) history.replaceState({ vorher: App.adresse }, "");
-  App.adresse = location.hash;
+  App.adresse = location.hash || "#lernpfad";
 };
 
 /*
-  Zurück zu einer Adresse. Liegt sie im Verlauf direkt davor, geht der Browser wirklich zurück.
-  Sonst wird der aktuelle Eintrag ersetzt. So passen die Knöpfe, das Wischen und
-  die Zurück-Geste des Handys immer zusammen.
+  Adresse wechseln ohne neuen Eintrag im Verlauf, z. B. von Abschnitt 2 zu 3.
+  Eine Lektion zählt im Verlauf so immer nur als ein Schritt: Auch die Zurück-Taste des Handys
+  führt aus jedem Abschnitt dorthin, wo man die Lektion geöffnet hat.
 */
-App.zurueckZu = function (ziel) {
-  if (history.state && history.state.vorher === ziel) { history.back(); return; }
-  history.replaceState(history.state, "", ziel);
-  App.adresse = ziel;
+App.ersetze = function (adresse) {
+  history.replaceState(history.state, "", adresse);
+  App.adresse = adresse;
   App.zeige();
+};
+
+/* Zurück zu einer Adresse. Liegt sie im Verlauf direkt davor, geht der Browser wirklich zurück. */
+App.zurueckZu = function (ziel) {
+  if (history.state && history.state.vorher === ziel) history.back();
+  else App.ersetze(ziel);
 };
 
 /* ---------- Router: zeigt die Ansicht passend zur Adresse ---------- */

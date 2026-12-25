@@ -4,7 +4,7 @@
   Die Geste beginnt immer ganz außen am Rand, die Seiten folgen dem Finger:
   - vom rechten Rand zur Mitte: Der nächste Tab legt sich über den aktuellen.
   - vom linken Rand zur Mitte:  Die aktuelle Seite gleitet nach rechts weg, darunter liegt die vorherige
-    (Tabs: der Tab links daneben, Lektion: ein Abschnitt zurück, bei Abschnitt 1 aus der Lektion hinaus).
+    (Tabs: der Tab links daneben, Lektion: immer der Tab, von dem aus man sie geöffnet hat).
   Lässt man zu früh los, gleitet alles zurück und nichts ändert sich.
   Alles geht weiterhin auch mit den Knöpfen.
 
@@ -25,7 +25,7 @@ var Wischen = (function () {
   function zielAdresse(richtung) {
     var tab = TABS.indexOf(App.aktuelleAnsicht);
     if (tab >= 0) return TABS[tab + richtung] ? "#" + TABS[tab + richtung] : "";
-    return richtung === -1 ? AnsichtLektion.zurueckAdresse() : "";
+    return richtung === -1 ? "#" + App.letzterTab : "";   // aus der Lektion hinaus
   }
 
   /* ---------- Finger ---------- */

@@ -10,13 +10,6 @@ var AnsichtLektion = (function () {
 
   var startplatz = null; // Position der kleinen Scheibe oben, von dort startet die Animation im Abschluss
 
-  /* Einen Schritt zurück: zum vorherigen Abschnitt, von Abschnitt 1 aus der Lektion hinaus */
-  function zurueckAdresse() {
-    var teile = location.hash.split("/");   // z. B. ["#lektion", "arten", "2"]
-    var nr = teile[2] === "fertig" ? 6 : parseInt(teile[2], 10) || 1;
-    return nr > 1 ? "#lektion/" + teile[1] + "/" + (nr - 1) : "#" + App.letzterTab;
-  }
-
   /* schritt: "1" bis "5" oder "fertig" (aus der Adresse) */
   function zeige(l, schritt) {
     if (schritt === "fertig" && Speicher.erledigt(l.id) >= 5) { zeigeAbschluss(l); return; }
@@ -47,12 +40,11 @@ var AnsichtLektion = (function () {
         : '<button class="knopf sekundaer" disabled>' + ICON.links + "Zurück</button>") +
       '<button class="knopf primaer" id="weiter">' + (nr === 5 ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
 
-    if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.zurueckZu(zurueckAdresse()); });
+    if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.ersetze("#lektion/" + l.id + "/" + (nr - 1)); });
     document.getElementById("weiter").addEventListener("click", function () {
       Speicher.abschnittErledigt(l.id, nr);
       if (nr === 5) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
-      // Jeder Abschnitt ist ein Eintrag im Verlauf, damit auch die Zurück-Geste des Handys zum vorherigen Abschnitt führt
-      location.hash = "#lektion/" + l.id + "/" + (nr < 5 ? nr + 1 : "fertig");
+      App.ersetze("#lektion/" + l.id + "/" + (nr < 5 ? nr + 1 : "fertig"));
     });
   }
 
@@ -76,7 +68,7 @@ var AnsichtLektion = (function () {
       (naechste ? '<button class="knopf primaer" id="naechste">Weiter zur nächsten Lektion' + ICON.rechts + "</button>" : "") +
       '<a class="knopf ' + (naechste ? "sekundaer" : "primaer") + '" href="#lernpfad">Zurück zur Übersicht</a></div>');
     if (naechste) document.getElementById("naechste").addEventListener("click", function () {
-      location.hash = "#lektion/" + naechste.id + "/" + (Speicher.erledigt(naechste.id) + 1);
+      App.ersetze("#lektion/" + naechste.id + "/" + (Speicher.erledigt(naechste.id) + 1));
     });
 
     animiereAbschluss();
@@ -140,5 +132,5 @@ var AnsichtLektion = (function () {
       '<div class="uebung-feld"></div></div>';
   }
 
-  return { zurueckAdresse: zurueckAdresse, zeige: zeige };
+  return { zeige: zeige };
 })();

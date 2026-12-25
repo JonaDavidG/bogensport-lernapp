@@ -23,7 +23,7 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/zielscheibe.js` | Fortschritts-Zielscheibe |
 | `js/feedback.js` | Ton und Vibration bei Übungen |
 | `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion, Einstellungen |
-| `js/wischen.js` | Wischen vom Bildschirmrand: Tabs wechseln, in Lektionen zurück |
+| `js/wischen.js` | Wischen vom Bildschirmrand: Tabs wechseln, aus Lektionen hinaus |
 | `js/app.js` | Steuerung: welche Ansicht gezeigt wird |
 | `js/icons.js` | Icons |
 | `werkzeuge/` | eigenständige Werkzeuge (z. B. Spinewert-Rechner) |
