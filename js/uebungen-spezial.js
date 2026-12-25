@@ -11,17 +11,18 @@
 
 /*
   Steht in den Daten ein Film (film: "medien/….mp4"), wird er abgespielt.
-  Sonst läuft eine gezeichnete Animation mit denselben Kapiteln und Knöpfen.
+  Sonst steht dort ein Platzhalter, und man blättert mit den Pfeilen durch die Schritte.
 */
 Uebungen.FORMATE["Video steuern"] = function (feld, u) {
-  feld.innerHTML = '<div class="film">' + (u.film ? '<video src="' + u.film + '" playsinline preload="metadata"></video>' : '<div class="animation"></div>') + "</div>" +
+  feld.innerHTML = '<div class="' + (u.film ? "" : "ohne-film") + '"><div class="film">' + (u.film ? '<video src="' + u.film + '" playsinline preload="metadata"></video>' : '<span class="platzhalter">Video: Der ganze Schießablauf aus mehreren Perspektiven</span>') + "</div>" +
     '<p class="kapitel" aria-live="polite"></p>' +
     '<input class="regler" type="range" min="0" max="' + u.dauer + '" step="0.1" value="0" aria-label="Stelle im Video">' +
     '<div class="film-knoepfe">' +
       '<button class="symbolknopf" data-sprung="-1" aria-label="Voriger Schritt">' + ICON.links + "</button>" +
       '<button class="symbolknopf abspielen" aria-label="Abspielen">' + ICON.abspielen + "</button>" +
       '<button class="symbolknopf" data-sprung="1" aria-label="Nächster Schritt">' + ICON.rechts + "</button>" +
-      '<button class="zeitlupe" aria-pressed="false">Zeitlupe</button></div>';
+      '<button class="zeitlupe" aria-pressed="false">Zeitlupe</button></div>' +
+      (u.film ? "" : '<p class="klein">Das Video folgt noch. Mit den Pfeilen siehst du die ' + u.kapitel.length + " Schritte.</p>") + "</div>";
 
   var video = feld.querySelector("video");
   var regler = feld.querySelector(".regler");
@@ -42,11 +43,6 @@ Uebungen.FORMATE["Video steuern"] = function (feld, u) {
     regler.value = zeit;
     regler.style.setProperty("--anteil", zeit / u.dauer * 100 + "%");
     regler.setAttribute("aria-valuetext", "Schritt " + (nr + 1) + ", " + u.kapitel[nr].name);
-    if (video) return;
-    // Animation: Die Haltung bleibt kurz stehen, in der letzten Sekunde des Kapitels folgt die Bewegung zur nächsten
-    var ende = nr < u.kapitel.length - 1 ? u.kapitel[nr + 1].start : u.dauer;
-    var bewegung = Math.max(0, zeit - (ende - 1));
-    feld.querySelector(".animation").innerHTML = ZEICHNUNG.schussablauf(nr + (nr < u.kapitel.length - 1 ? bewegung : 0));
   }
 
   function setzeZeit(neu) {
@@ -95,34 +91,22 @@ Uebungen.FORMATE["Video steuern"] = function (feld, u) {
 /* ---------- 8. Simulation: Sehnenschatten ---------- */
 
 /*
-  Blick durch den Bogen im vollen Auszug (Rechtshand): Visierring vor der Scheibe, rechts das Mittelteil.
-  Neigt man den Kopf nach rechts, wandert die nahe Sehne scheinbar nach links und umgekehrt.
-  Vereinfachte Darstellung, die Werte sind nicht gemessen.
+  Der helle Strich ist die unscharfe Sehne, die gestrichelte Linie ihre richtige Stelle.
+  Neigt man den Kopf nach rechts, wandert die nahe Sehne scheinbar nach links und umgekehrt (Rechtshand, voller Auszug).
+  Vereinfachte Darstellung, die Werte sind nicht gemessen. Dahinter liegt später das Foto "sehnenschatten" aus js/bilder.js.
 */
 Uebungen.FORMATE["Simulation"] = function (feld, u) {
-  var STELLE = 186;        // x der gestrichelten Linie = Kopf gerade
-  var JE_GRAD = 4;         // so weit wandert der Strich je Grad Kopfneigung
+  var JE_GRAD = 1.25;      // so weit wandert der Strich je Grad Kopfneigung, in Prozent der Bildbreite
   var schuss = 1;
-  feld.innerHTML = '<p class="zaehler"></p><div class="sehnenbild"><svg class="zeichnung" viewBox="0 0 320 230" role="img" aria-label="Blick durch den Bogen auf die Scheibe">' +
-      '<rect class="z-himmel" width="320" height="230"/><rect class="z-wiese" y="150" width="320" height="80"/>' + ringscheibe(140, 112, 34) +
-      '<path class="z-metall" stroke-width="34" d="M222 -10V70Q226 110 222 150V240"/>' +
-      '<path d="M140 98V82M140 126V142M126 112H110M154 112H205" stroke="#2B2B2B" stroke-width="3"/><circle cx="140" cy="112" r="14" fill="none" stroke="#2B2B2B" stroke-width="4"/>' +
-      '<circle cx="140" cy="112" r="2.5" fill="#2B2B2B"/>' +
-      '<g class="sehnenschatten"><rect x="-9" width="18" height="230" fill="url(#unscharf)"/></g>' +
-      '<path d="M' + STELLE + ' 0V230" stroke="#1C1C1C" stroke-width="2" stroke-dasharray="7 7"/>' +
-      '<defs><linearGradient id="unscharf"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
-      // kleiner Kopf von hinten
-      '<g transform="translate(46 190)"><circle r="38" fill="#fff" stroke="#8a857b"/><path d="M-24 28Q-20 14 0 14T24 28" fill="#1F5FA8"/>' +
-      '<g class="kopf-neigung"><path d="M0 14V4" stroke="#E0AC82" stroke-width="8"/><ellipse cy="-9" rx="12" ry="15" fill="#7A5230"/><path d="M-13 -8V-5M13 -8V-5" stroke="#E0AC82" stroke-width="5"/></g></g>' +
-    "</svg></div>" +
+  feld.innerHTML = '<p class="zaehler"></p><div class="sehnenbild">' + bild("sehnenschatten") +
+    '<span class="sehne"></span><span class="richtige-stelle"></span></div>' +
     '<label class="regler-name">Kopf neigen<input class="regler" type="range" min="-12" max="12" step="0.5"></label>' +
     '<div class="regler-enden" aria-hidden="true"><span>links</span><span>rechts</span></div>' + Uebungen.MELDUNG + Uebungen.KNOPF;
   var regler = feld.querySelector(".regler");
 
   function zeichne() {
     var grad = Number(regler.value);
-    feld.querySelector(".sehnenschatten").setAttribute("transform", "translate(" + (STELLE - grad * JE_GRAD) + " 0)");
-    feld.querySelector(".kopf-neigung").setAttribute("transform", "rotate(" + grad * 2 + " 0 14)");   // doppelt gezeichnet, damit man es gut sieht
+    feld.querySelector(".sehne").style.left = 58 - grad * JE_GRAD + "%";   // 58 % = richtige Stelle, siehe .richtige-stelle in css/app.css
     regler.style.setProperty("--anteil", (grad + 12) / 24 * 100 + "%");
     regler.setAttribute("aria-valuetext", grad === 0 ? "gerade" : Math.abs(grad) + " Grad nach " + (grad < 0 ? "links" : "rechts"));
   }

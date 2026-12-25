@@ -25,7 +25,9 @@ var App = {
   letzterTab: "lernpfad", // wohin "Zurück" aus Lektion/Einstellungen führt
   offeneKlappen: {},      // aufgeklappte Bereiche im Tab Fortschritt / Einstellungen
   suchbegriff: "",
-  aktuelleAnsicht: null   // gerade gezeigte Ansicht (erster Teil der Adresse)
+  aktuelleAnsicht: null,  // gerade gezeigte Ansicht (erster Teil der Adresse)
+  adresse: "",            // gerade gezeigte Adresse, z. B. "#lektion/arten/2"
+  gleitetZurueck: false   // true = nächste Ansicht gleitet von links herein (nach dem Zurückwischen)
 };
 
 /* ---------- Hilfen zum Lernstand ---------- */
@@ -119,6 +121,11 @@ App.schiebePille = function (sofort) {
 App.tabUebergang = function (von, zu) {
   var reihenfolge = ["lernpfad", "fortschritt", "tools"];
   var richtung = reihenfolge.indexOf(zu) > reihenfolge.indexOf(von) ? 1 : -1;
+  App.gleite(richtung);
+};
+
+/* Inhalt hereingleiten lassen: richtung 1 = von rechts, -1 = von links */
+App.gleite = function (richtung) {
   if (!App.inhalt.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   [App.inhalt, App.fuss].forEach(function (el) {
     el.animate(
@@ -126,6 +133,26 @@ App.tabUebergang = function (von, zu) {
       { duration: 240, easing: "cubic-bezier(.2, .8, .2, 1)" }
     );
   });
+};
+
+/* ---------- Verlauf: einen Schritt zurück ---------- */
+
+/* Jeder Eintrag im Browser-Verlauf merkt sich, welche Adresse davor kam */
+App.merkeVorher = function () {
+  if (!history.state) history.replaceState({ vorher: App.adresse }, "");
+  App.adresse = location.hash;
+};
+
+/*
+  Zurück zu einer Adresse. Liegt sie im Verlauf direkt davor, geht der Browser wirklich zurück.
+  Sonst wird der aktuelle Eintrag ersetzt. So passen die Knöpfe, das Wischen und
+  die Zurück-Geste des Handys immer zusammen.
+*/
+App.zurueckZu = function (ziel) {
+  if (history.state && history.state.vorher === ziel) { history.back(); return; }
+  history.replaceState(history.state, "", ziel);
+  App.adresse = ziel;
+  App.zeige();
 };
 
 /* ---------- Router: zeigt die Ansicht passend zur Adresse ---------- */
@@ -162,6 +189,8 @@ App.zeige = function () {
 
   var warTab = ["lernpfad", "fortschritt", "tools"].indexOf(vorher) >= 0;
   if (istTab && warTab && vorher !== ziel) App.tabUebergang(vorher, ziel);
+  else if (App.gleitetZurueck) App.gleite(-1);
+  App.gleitetZurueck = false;
 };
 
 /*
@@ -196,9 +225,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var start = App.empfohlen();
   App.auswahl = start ? start.id : LEKTIONEN[0].id;
 
-  window.addEventListener("hashchange", App.zeige);
+  window.addEventListener("hashchange", function () { App.merkeVorher(); App.zeige(); });
   window.addEventListener("resize", function () { App.schiebePille(true); });
   document.addEventListener("touchstart", function () {}, { passive: true }); // sonst zeigt Safari auf dem iPhone keine Tipp-Rückmeldung (:active)
   new MutationObserver(App.haltWoerterZusammen).observe(App.rahmen, { childList: true, subtree: true });
+  Wischen.starte();
+  App.merkeVorher();
   App.zeige();
 });

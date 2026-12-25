@@ -17,12 +17,13 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/daten-glossar.js` | Glossar |
 | `js/daten-entfernungen.js` | Tabelle Entfernungen und Auflagen je Verband, Bogenart und Alter |
 | `js/uebungen.js`, `js/uebungen-spezial.js` | die 9 Übungsformate |
-| `js/zeichnungen.js` | einfache Zeichnungen (SVG) für Lektionen und Übungen |
+| `js/bilder.js` | Liste aller Bilder: hier eigene Fotos eintragen, bis dahin steht ein Platzhalter |
 | `js/speicher.js` | Lernstand und Einstellungen im Browser (localStorage) |
 | `js/suche.js` | Fehlertolerante Suche im Glossar |
 | `js/zielscheibe.js` | Fortschritts-Zielscheibe |
 | `js/feedback.js` | Ton und Vibration bei Übungen |
 | `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion, Einstellungen |
+| `js/wischen.js` | Wischen zwischen den Tabs und zurück in den Lektionen |
 | `js/app.js` | Steuerung: welche Ansicht gezeigt wird |
 | `js/icons.js` | Icons |
 | `werkzeuge/` | eigenständige Werkzeuge (z. B. Spinewert-Rechner) |

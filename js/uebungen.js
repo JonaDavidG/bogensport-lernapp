@@ -117,6 +117,11 @@ var Uebungen = (function () {
     });
   }
 
+  /* Übungen, die ohne Foto nicht gehen: Platzhalter und kurzer Hinweis */
+  function wartetAufFoto(name) {
+    return bild(name) + '<p class="klein">Diese Übung funktioniert, sobald das Bild eingefügt ist.</p>';
+  }
+
   /* ---------- 1. Bildauswahl ---------- */
 
   FORMATE["Bildauswahl"] = function (feld, u) {
@@ -125,10 +130,9 @@ var Uebungen = (function () {
       var f = u.fragen[nr];
       feld.innerHTML = '<p class="zaehler">Frage ' + (nr + 1) + " von " + u.fragen.length + "</p><p><b>" + f.frage + "</b></p>" +
         '<div class="bildwahl">' + f.bilder.map(function (b, i) {
-          return '<button data-bild="' + b + '" aria-label="Bild ' + (i + 1) + ": " + BILDNAMEN[b] + '">' + ZEICHNUNG[b]() + '<span class="marke"></span></button>';
+          return '<button data-bild="' + b + '" aria-label="Bild ' + (i + 1) + ": " + BILDER[b].text + '">' + bild(b) + '<span class="marke"></span></button>';
         }).join("") + "</div>" + MELDUNG + KNOPF;
       feld.querySelectorAll("[data-bild]").forEach(function (knopf) {
-        knopf.firstChild.setAttribute("preserveAspectRatio", "xMidYMid slice");   // Bild füllt den Knopf ganz aus
         knopf.addEventListener("click", function () { antwort(knopf, f); });
       });
     }
@@ -145,7 +149,6 @@ var Uebungen = (function () {
     }
     zeichne();
   };
-  var BILDNAMEN = { halle: "Ringscheibe in der Halle", freien: "Ringscheibe im Freien", feld: "Feldbogen-Scheibe im Gelände", tier: "3D-Tierfigur" };
 
   /* ---------- 2. Hotspot im Bild ---------- */
 
@@ -153,49 +156,36 @@ var Uebungen = (function () {
     var nr = 0;
     function zeichne() {
       var b = u.bilder[nr];
+      var bereit = hatBild(b.bild) && b.flaechen;
       feld.innerHTML = (u.bilder.length > 1 ? '<p class="zaehler">Bild ' + (nr + 1) + " von " + u.bilder.length + "</p>" : "") +
-        '<div class="tippbild" role="group" aria-label="' + b.beschreibung + '">' + ZEICHNUNG[b.zeichnung]() + "</div>" + MELDUNG + KNOPF;
-      var bild = feld.querySelector(".tippbild");
-      if (b.ausschnitt) bild.firstChild.setAttribute("viewBox", b.ausschnitt);
-      // Für Tastatur und Vorleseprogramm: jede Stelle ist ein Knopf ohne verräterischen Namen
-      bild.querySelectorAll("[data-teil]").forEach(function (teil, i) {
-        teil.setAttribute("tabindex", "0");
-        teil.setAttribute("role", "button");
-        teil.setAttribute("aria-label", "Stelle " + (i + 1));
-        teil.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); antwort(teil.dataset.teil); }
-        });
+        (bereit ? '<div class="tippbild">' + bild(b.bild) + "</div>" : wartetAufFoto(b.bild)) + MELDUNG + KNOPF;
+      if (!bereit) { weiter(); return; }
+      var tippbild = feld.querySelector(".tippbild");
+      // Über dem Foto liegen unsichtbare Knöpfe, ihr Name verrät die Lösung nicht
+      Object.keys(b.flaechen).forEach(function (teil, i) {
+        var f = b.flaechen[teil];
+        tippbild.insertAdjacentHTML("beforeend", '<button class="tippflaeche" data-teil="' + teil + '" aria-label="Stelle ' + (i + 1) +
+          '" style="left:' + f[0] + "%;top:" + f[1] + "%;width:" + f[2] + "%;height:" + f[3] + '%"></button>');
       });
-      bild.addEventListener("click", function (e) { antwort(teilBei(bild, e.clientX, e.clientY, b.richtig)); });
+      tippbild.addEventListener("click", function (e) { antwort(e.target.dataset.teil); });
     }
-
-    /* Welches Teil liegt unter dem Finger? Dünne Teile zählen auch, wenn man knapp daneben tippt. */
-    function teilBei(bild, x, y, gesucht) {
-      var getroffen = null;
-      for (var abstand = 0; abstand <= 20; abstand += 5) {
-        for (var winkel = 0; winkel < 360; winkel += 45) {
-          var el = document.elementFromPoint(x + abstand * Math.cos(winkel * Math.PI / 180), y + abstand * Math.sin(winkel * Math.PI / 180));
-          var teil = el && bild.contains(el) && el.dataset.teil;
-          if (!teil) continue;
-          if (teil === gesucht && abstand <= 10) return teil;
-          getroffen = getroffen || teil;
-        }
-      }
-      return getroffen;
-    }
-
     function antwort(teil) {
       var b = u.bilder[nr];
       if (feld.querySelector(".tippbild.geloest")) return;
       if (teil !== b.richtig) {
-        melde(feld, false, teil && b.andere[teil] ? b.andere[teil] + (b.zeichnung === "recurveTeile" ? " Such weiter." : "") : "Hier ist nichts. Tippe auf eine andere Stelle.");
+        melde(feld, false, b.andere[teil] || "Hier ist nichts. Tippe auf eine andere Stelle.");
         return;
       }
       feld.querySelector(".tippbild").classList.add("geloest");
-      feld.querySelectorAll('[data-teil="' + teil + '"]').forEach(function (el) { el.classList.add("gefunden"); });
+      feld.querySelector('[data-teil="' + teil + '"]').classList.add("gefunden");
       melde(feld, true, b.erklaerung);
+      weiter();
+    }
+    /* Knopf zum nächsten Bild, wenn die Übung mehrere hat */
+    function weiter() {
+      if (u.bilder.length === 1) return;
       var letztes = nr === u.bilder.length - 1;
-      if (u.bilder.length > 1) zeigeKnopf(feld, letztes ? "Nochmal üben" : "Nächstes Bild", function () { nr = letztes ? 0 : nr + 1; zeichne(); });
+      zeigeKnopf(feld, letztes ? "Nochmal von vorn" : "Nächstes Bild", function () { nr = letztes ? 0 : nr + 1; zeichne(); });
     }
     zeichne();
   };
@@ -351,8 +341,9 @@ var Uebungen = (function () {
       var k = stapel[0];
       feld.innerHTML = '<p class="zaehler">' + gewusst + " von " + u.karten.length + " gewusst</p>" +
         '<button class="lernkarte" aria-label="Karte umdrehen"><span class="innen">' +
-          '<span class="vorn">' + ZEICHNUNG[k.bild]() + '<span class="tipp">Zum Umdrehen antippen</span></span>' +
-          '<span class="hinten" aria-hidden="true"><b>' + k.name + "</b><span>" + k.merkmal + "</span></span>" +
+          // Ohne Foto steht vorn das Merkmal, sonst wäre der Name schon verraten
+          '<span class="vorn">' + (hatBild(k.bild) ? bild(k.bild) : '<span class="merkmal">' + k.merkmal + "</span>") + '<span class="tipp">Zum Umdrehen antippen</span></span>' +
+          '<span class="hinten" aria-hidden="true"><b>' + k.name + "</b>" + (hatBild(k.bild) ? "<span>" + k.merkmal + "</span>" : bild(k.bild)) + "</span>" +
         "</span></button>" +
         '<div class="karten-knoepfe" hidden><button class="knopf sekundaer" data-gewusst="nein">Noch mal zeigen</button>' +
         '<button class="knopf primaer" data-gewusst="ja">Gewusst</button></div>' + MELDUNG + KNOPF;
@@ -384,14 +375,12 @@ var Uebungen = (function () {
   /* ---------- 6. Bild beschriften ---------- */
 
   FORMATE["Bild beschriften"] = function (feld, u) {
-    feld.innerHTML = '<div class="beschriften" role="group" aria-label="' + u.beschreibung + '">' + ZEICHNUNG[u.zeichnung]() +
-      "</div>" + '<div class="woerter">' + gemischt(u.stellen).map(function (s) {
+    if (!hatBild(u.bild)) { feld.innerHTML = wartetAufFoto(u.bild); return; }
+    feld.innerHTML = '<div class="beschriften">' + bild(u.bild) + "</div>" + '<div class="woerter">' + gemischt(u.stellen).map(function (s) {
         return '<button class="wort" data-name="' + s.name + '">' + s.name + "</button>";
       }).join("") + "</div>" + MELDUNG + KNOPF;
-    var bild = feld.querySelector(".beschriften");
-    var mass = bild.firstChild.viewBox.baseVal;
-    bild.insertAdjacentHTML("beforeend", u.stellen.map(function (s, i) {
-      return '<button class="stelle" data-name="' + s.name + '" aria-label="Stelle ' + (i + 1) + '" style="left:' + s.x / mass.width * 100 + "%;top:" + s.y / mass.height * 100 + '%"><span>?</span></button>';
+    feld.querySelector(".beschriften").insertAdjacentHTML("beforeend", u.stellen.map(function (s, i) {
+      return '<button class="stelle" data-name="' + s.name + '" aria-label="Stelle ' + (i + 1) + '" style="left:' + s.x + "%;top:" + s.y + '%"><span>?</span></button>';
     }).join(""));
     var gewaehlt = null, fertig = 0;
 

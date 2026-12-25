@@ -16,7 +16,7 @@
                            "Text"                     ein Absatz
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
                            {zwischentitel: "..."}     kleine Überschrift
-                           {zeichnung: "name", text}  Zeichnung aus js/zeichnungen.js mit Bildtext
+                           {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -68,13 +68,13 @@ var LEKTIONEN = [
             "<b>Im Freien:</b> je nach Alter und Bogen 30 bis 70 m, meist eine große 122-cm-Scheibe und 6 Pfeile pro Passe."
           ] },
           "Für Kinder gibt es kürzere Entfernungen und größere Scheiben.",
-          { zeichnung: "freien", text: "Ringscheibe im Freien" }
+          { bild: "freien" }
         ] },
       { titel: "Feldbogen",
-        text: [{ zeichnung: "feld", text: "Feldbogen-Scheibe im Gelände" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst."] },
+        text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst."] },
       { titel: "3D-Schießen und weitere Arten",
         text: [
-          { zeichnung: "tier", text: "3D-Tierfigur" },
+          { bild: "tier" },
           "Hier sind die Ziele lebensgroße Tierfiguren aus Kunststoff, die irgendwo im Gelände stehen. Wie weit sie entfernt sind, weißt du nicht. Weil das mit jedem Bogen geht, ist 3D bei Familien und Freundesgruppen sehr beliebt.",
           { liste: [
             "<b>Bogenschießen vom Pferd:</b> Schießen aus dem Sattel",
@@ -135,16 +135,17 @@ var LEKTIONEN = [
       { titel: "Finde den Fehler",
         text: ["In jedem Bild macht jemand etwas falsch. Findest du alle vier Fehler?"],
         uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Fehler.", bilder: [
-          { zeichnung: "fehlerRichtung", beschreibung: "Eine Person zielt mit gespanntem Bogen auf zwei andere Personen. Die Scheibe steht auf der anderen Seite.",
+          // Mit dem Foto ergänzen: flaechen = wo man tippen kann, je Teil [links, oben, Breite, Höhe] in Prozent, z. B. flaechen: { bogen: [40, 20, 15, 50] }
+          { bild: "fehlerRichtung",
             richtig: "bogen", erklaerung: "Der Bogen zeigt auf Menschen. Richte ihn nur auf das Ziel.",
             andere: { scheibe: "Die Scheibe steht sicher. Schau, wohin der Pfeil zeigt.", personen: "Die beiden stehen nur da. Schau, wer sie in Gefahr bringt." } },
-          { zeichnung: "fehlerZiehen", beschreibung: "Eine Person zieht einen Pfeil und steht dabei direkt vor der Scheibe.",
+          { bild: "fehlerZiehen",
             richtig: "person", erklaerung: "Die Person steht direkt vor der Scheibe. Stell dich seitlich daneben und halte die Scheibe fest.",
             andere: { scheibe: "Mit der Scheibe ist alles in Ordnung. Schau, wo die Person steht." } },
-          { zeichnung: "fehlerGehen", beschreibung: "Eine Person geht zur Schießlinie. Der Pfeil liegt schon auf der Sehne.",
+          { bild: "fehlerGehen",
             richtig: "bogen", erklaerung: "Der Pfeil liegt schon beim Gehen auf der Sehne. Nocke ihn erst an der Schießlinie ein.",
             andere: { linie: "Die Schießlinie ist richtig. Schau, was die Person trägt.", person: "Gehen ist in Ordnung. Schau, was die Person trägt." } },
-          { zeichnung: "fehlerKoecher", beschreibung: "Ein Köcher mit drei Pfeilen. Ein Schaft ist gesplittert.",
+          { bild: "fehlerKoecher",
             richtig: "splitter", erklaerung: "Dieser Schaft ist gesplittert. Sortiere kaputte Pfeile sofort aus.",
             andere: { koecher: "Der Köcher ist in Ordnung. Schau dir die Pfeile genau an.", pfeile: "Dieser Pfeil ist heil. Schau dir die anderen an." } }
         ] } }
@@ -155,7 +156,7 @@ var LEKTIONEN = [
     abschnitte: [
       { titel: "Auf dem Schießplatz",
         text: ["Jeder Schießplatz hat eine Schießlinie, auf der alle stehen, während sie schießen. Niemand steht davor oder dahinter. So bleibt der Bereich vor der Linie frei, und jeder weiß, wo gerade Pfeile fliegen.",
-          { zeichnung: "schiessplatz", text: "Schießplatz von oben" }] },
+          { bild: "schiessplatz" }] },
       { titel: "Regeln an der Schießlinie",
         text: [{ liste: [
           "Schieße nur direkt von der Linie aus.",
@@ -216,7 +217,7 @@ var LEKTIONEN = [
           "<b>Ankerpunkt:</b> die feste Stelle im Gesicht, an der die Zughand stoppt",
           "<b>Lösen:</b> die Sehne loslassen",
           "<b>Nachhalten:</b> nach dem Schuss die Haltung noch kurz halten"
-        ] }, { zeichnung: "vollauszug", text: "Im vollen Auszug" }] },
+        ] }, { bild: "vollauszug" }] },
       { titel: "Was gehört zusammen?",
         text: ["Kennst du die Begriffe noch?"],
         uebung: { art: "Zuordnung", aufgabe: "Verbinde jeden Begriff mit der passenden Erklärung. Tippe beide nacheinander an oder zieh den Begriff hinüber.",
@@ -238,17 +239,17 @@ var LEKTIONEN = [
       { titel: "Drei Grundtypen",
         text: ["Es gibt unzählige Bögen und noch mehr Namen dafür. Fast alle lassen sich aber auf drei Grundtypen zurückführen, die du an ihrer Form und an der Sehne erkennst. Wer diese drei kennt, findet sich auf jedem Schießplatz schnell zurecht.",
           { zwischentitel: "Langbogen" },
-          { zeichnung: "langbogen", text: "Langbogen" },
+          { bild: "langbogen" },
           "Er ist einfach gebaut und etwa so groß wie du. Die Sehne berührt den Bogen nur an den beiden Enden. Ein Langbogen schießt angenehm leise, braucht aber viel Übung."] },
       { titel: "Recurvebogen",
-        text: [{ zeichnung: "recurve", text: "Einfacher Recurvebogen" },
+        text: [{ bild: "recurve" },
           "Bei ihm sind die Enden der Wurfarme nach vorne gebogen, und die Sehne liegt dort ein Stück auf. Dadurch gibt der Bogen seine Kraft besser an den Pfeil ab. Ein moderner Recurve verzeiht viele Fehler und eignet sich deshalb gut für den Einstieg.",
           { liste: [
             "<b>Olympischer Recurve:</b> mit Mittelteil aus Metall, Visier und langen Stangen (Stabilisatoren). Nur dieser Bogen ist bei Olympia erlaubt.",
             "<b>Take-Down (TD):</b> ein Bogen aus drei Teilen. Wirst du stärker, tauschst du einfach die Wurfarme aus."
           ] }] },
       { titel: "Compoundbogen",
-        text: [{ zeichnung: "compound", text: "Compoundbogen mit Rollen (Cams)" },
+        text: [{ bild: "compound" },
           "Du erkennst ihn an den Rollen an den kurzen Wurfarmen. Sie wirken wie ein Flaschenzug: Im vollen Auszug musst du nur noch wenig Kraft halten. Der Pfeil fliegt dadurch sehr schnell. Gelöst wird meist mit einem mechanischen Lösegerät, dem Release.",
           { zwischentitel: "Weitere Bögen" },
           { liste: [
@@ -291,7 +292,7 @@ var LEKTIONEN = [
             "<b>Bogenrücken und Bogenbauch:</b> Der Rücken zeigt zum Ziel, der Bauch zu dir."
           ] }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf das Schussfenster.", bilder: [
-          { zeichnung: "recurveTeile", ausschnitt: "110 130 170 260", beschreibung: "Mittelteil eines Recurvebogens von der Seite, das Ziel ist rechts.",
+          { bild: "recurveMitte",
             richtig: "schussfenster", erklaerung: "Genau, das ist das Schussfenster. Es liegt direkt über dem Griff.", andere: RECURVE_TEILE }] } },
       { titel: "Wurfarme",
         text: [{ liste: [
@@ -299,9 +300,9 @@ var LEKTIONEN = [
             "<b>Tips (Bogennocken):</b> die Enden der Wurfarme. Beim Recurve sind sie nach vorne gebogen. Dort hängt die Sehne in einer Kerbe.",
             "<b>Beschriftung:</b> Unten am Bogen steht z. B. 60\" und 35# @ 28\". Das heißt: 60 Zoll lang, 35 Pfund Zuggewicht, gemessen bei 28 Zoll Auszug. Ziehst du weiter, wird der Bogen schwerer."
           ] },
-          { zeichnung: "beschriftung", text: "Beschriftung am unteren Wurfarm" }],
+          { bild: "beschriftung" }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf ein Tip.", bilder: [
-          { zeichnung: "recurveTeile", beschreibung: "Recurvebogen von der Seite, das Ziel ist rechts.",
+          { bild: "recurveGanz",
             richtig: "tip", erklaerung: "Genau, das ist ein Tip. Hier hängt die Sehne in der Kerbe.", andere: RECURVE_TEILE }] } },
       { titel: "Sehne",
         text: [{ liste: [
@@ -311,7 +312,7 @@ var LEKTIONEN = [
             "<b>Standhöhe:</b> der Abstand zwischen Griff und Sehne am gespannten Bogen"
           ] }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Nockpunkt.", bilder: [
-          { zeichnung: "recurveTeile", ausschnitt: "60 175 170 150", beschreibung: "Mitte der Sehne und Griff eines Recurvebogens.",
+          { bild: "recurveSehne",
             richtig: "nockpunkt", erklaerung: "Genau, das ist der Nockpunkt. Hier kommt der Pfeil immer an dieselbe Stelle.", andere: RECURVE_TEILE }] } },
       { titel: "Pfeilauflage, Button und Klicker",
         text: [{ liste: [
@@ -320,7 +321,7 @@ var LEKTIONEN = [
             "<b>Klicker:</b> ein kleines Plättchen vor dem Pfeil, das klickt, sobald du weit genug gezogen hast"
           ] }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Klicker.", bilder: [
-          { zeichnung: "recurveTeile", ausschnitt: "165 190 100 90", beschreibung: "Nahaufnahme: Mittelteil mit Pfeilauflage, Button und Klicker. Ein Pfeil liegt auf.",
+          { bild: "recurveAuflage",
             richtig: "klicker", erklaerung: "Genau, das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist.", andere: RECURVE_TEILE }] } },
       { titel: "Visier und Stabilisatoren",
         text: [{ liste: [
@@ -329,15 +330,10 @@ var LEKTIONEN = [
           ] },
           "Beim Blankbogen sind Visier und Stabilisatoren nicht erlaubt."],
         uebung: { art: "Bild beschriften", aufgabe: "Setze jeden Begriff an die richtige Stelle. Zieh ihn ins Bild oder tippe erst den Begriff und dann die Stelle an.",
-          zeichnung: "recurveTeile", beschreibung: "Recurvebogen von der Seite mit sieben leeren Markierungen, das Ziel ist rechts.",
-          stellen: [ // x und y im Koordinatensystem der Zeichnung
-            { name: "Tip", x: 100, y: 30 },
-            { name: "Wurfarm", x: 178, y: 102 },
-            { name: "Visier", x: 262, y: 204 },
-            { name: "Nockpunkt", x: 99, y: 247 },
-            { name: "Griff", x: 190, y: 290 },
-            { name: "Mittelstabilisator", x: 300, y: 322 },
-            { name: "Sehne", x: 99, y: 400 }
+          bild: "recurveGanz",
+          stellen: [ // Mit dem Foto ergänzen: x und y = Mitte der Stelle in Prozent vom linken und oberen Bildrand, z. B. x: 30, y: 12
+            { name: "Tip" }, { name: "Wurfarm" }, { name: "Visier" }, { name: "Nockpunkt" },
+            { name: "Griff" }, { name: "Mittelstabilisator" }, { name: "Sehne" }
           ] } }
     ]
   },
@@ -364,25 +360,25 @@ var LEKTIONEN = [
           ], dauer: 24 } },
       { titel: "Schritte 1 bis 3: Vorbereiten",
         text: [
-          { zwischentitel: "1. Stand finden" }, { zeichnung: "schritt1" },
+          { zwischentitel: "1. Stand finden" }, { bild: "schritt1" },
           "Stell dich seitlich zum Ziel an die Schießlinie, die Füße etwa schulterbreit. Der Körper ist aufrecht und locker, die Schultern hängen entspannt.",
-          { zwischentitel: "2. Pfeil einnocken und Sehne greifen" }, { zeichnung: "schritt2" },
+          { zwischentitel: "2. Pfeil einnocken und Sehne greifen" }, { bild: "schritt2" },
           "Leg den Pfeil auf und steck ihn an die Sehne. Dann greifst du die Sehne mit drei Fingern: den Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter. Die Finger bilden einen Haken, während die Bogenhand den Griff nur locker hält.",
-          { zwischentitel: "3. Ziel anschauen" }, { zeichnung: "schritt3" },
+          { zwischentitel: "3. Ziel anschauen" }, { bild: "schritt3" },
           "Dreh nur den Kopf zum Ziel und prüf, ob Ziel und Umgebung frei sind. Dann suchst du dir im Ziel einen Punkt aus."] },
       { titel: "Schritte 4 bis 6: Ausziehen",
         text: [
-          { zwischentitel: "4. Vorspannen" }, { zeichnung: "schritt4" },
+          { zwischentitel: "4. Vorspannen" }, { bild: "schritt4" },
           "Zieh die Sehne ein kleines Stück, indem du die Schultern leicht nach hinten nimmst. Jetzt spürst du den Bogen deutlich in der Hand.",
-          { zwischentitel: "5. Bogen heben und ausziehen" }, { zeichnung: "schritt5" },
+          { zwischentitel: "5. Bogen heben und ausziehen" }, { bild: "schritt5" },
           "Heb den Bogen, ohne die Schultern mitzunehmen. Die Sehne ziehst du aus dem Rücken heraus und nicht nur mit dem Arm. Ein Merksatz hilft: „Schultern weg von den Ohren!“",
-          { zwischentitel: "6. Ankern und Zielen" }, { zeichnung: "schritt6" },
+          { zwischentitel: "6. Ankern und Zielen" }, { bild: "schritt6" },
           "Die Zughand stoppt immer an derselben Stelle im Gesicht, zum Beispiel mit dem Zeigefinger im Mundwinkel. Diese Stelle heißt Ankerpunkt. Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
       { titel: "Schritte 7 und 8: Lösen",
         text: [
-          { zwischentitel: "7. Lösen" }, { zeichnung: "schritt7" },
+          { zwischentitel: "7. Lösen" }, { bild: "schritt7" },
           "Entspann die Finger der Zughand, sodass die Sehne sie zur Seite schiebt. Du reißt also nicht und öffnest die Hand nicht aktiv. Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden.",
-          { zwischentitel: "8. Nachhalten" }, { zeichnung: "schritt8" },
+          { zwischentitel: "8. Nachhalten" }, { bild: "schritt8" },
           "Bleib nach dem Schuss in deiner Haltung, bis der Pfeil im Ziel steckt. Spür dabei nach: Wie hat sich der Schuss angefühlt?",
           { zwischentitel: "Hinweis" },
           "Die App erklärt dir den Ablauf. Ob du ihn richtig ausführst, kann aber nur jemand sehen, der dir zuschaut. Frag deshalb im Training nach."] },
@@ -422,7 +418,7 @@ var LEKTIONEN = [
       { titel: "Sehnenschatten",
         text: ["Wenn du mit Visier schießt, siehst du im vollen Auszug die Sehne als hellen, unscharfen Strich vor dem Bogen. Die Sehne selbst bewegt sich dabei nicht. Sie scheint nur zu wandern, wenn dein Auge an einer anderen Stelle ist, etwa weil du den Kopf neigst.",
           "Steht der Strich also immer an derselben Stelle, ist auch deine Kopfhaltung gleich, und deine Schüsse werden gleichmäßiger."],
-        uebung: { art: "Simulation", aufgabe: "Neige den Kopf mit dem Regler und beobachte den hellen Strich. Bring ihn vor jedem Schuss an die gestrichelte Stelle.",
+        uebung: { art: "Simulation", aufgabe: "Neige den Kopf mit dem Regler und beobachte den unscharfen Strich. Bring ihn vor jedem Schuss an die gestrichelte Stelle.",
           schuesse: 3, erklaerung: "Dreimal dieselbe Stelle heißt: dreimal dieselbe Kopfhaltung." } }
     ]
   },
@@ -454,7 +450,7 @@ var LEKTIONEN = [
           "Das ist der Abstand von der Vorderkante des Bogens bis zur Sehne im vollen Auszug. Bei den meisten Menschen liegt er zwischen 26 und 28 Zoll. Wer groß ist, braucht entsprechend einen längeren Bogen."] },
       { titel: "Preis und Bogenart",
         text: ["Ordentliche Bögen gibt es ab etwa 200 Euro. Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an.",
-          { zeichnung: "takedown", text: "Take-Down-Recurve: Mittelteil und zwei Wurfarme" }],
+          { bild: "takedown" }],
         uebung: { art: "Checkliste", aufgabe: "Beantworte sechs kurze Fragen. Aus deinen Antworten entsteht deine persönliche Checkliste für den Ladenbesuch." } }
     ]
   },
