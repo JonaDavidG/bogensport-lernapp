@@ -4,7 +4,8 @@
   - Geschwungener Pfad von unten (Lektion 1) nach oben (letzte Lektion), abwechselnd links und rechts,
     aber unterschiedlich weit vom Rand entfernt (siehe EINZUG)
   - Jede Lektion als Zielscheibe mit Fortschritt
-  - Antippen wählt eine Lektion aus und scrollt sie in die Mitte; der Knopf unten startet sie
+  - Erstes Antippen wählt eine Lektion aus und scrollt sie in die Mitte,
+    zweites Antippen startet sie (genau wie der Knopf unten)
   - Tiefenwirkung: Die Lektion in der Bildschirmmitte ist am größten,
     nach oben und unten werden Scheibe und Schrift kleiner.
     Bei "Bewegung reduzieren" im Gerät bleibt alles gleich groß.
@@ -20,6 +21,8 @@ var AnsichtLernpfad = (function () {
   var EINZUG = [5, 13, 16, 8, 11, 14, 16, 9, 5, 16, 18, 8, 6, 13, 15, 5, 2, 14, 11, 1, 4, 13, 11, 2, 5, 13];
   var bewegungReduziert = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var zuletztGewaehlt = 0;      // Zeitpunkt der letzten Auswahl (für schnelles Doppeltippen)
+
   function zeige() {
     var empfohlen = App.empfohlen();
     var auswahl = App.lektion(App.auswahl) || empfohlen || LEKTIONEN[0];
@@ -29,15 +32,23 @@ var AnsichtLernpfad = (function () {
     App.inhalt.innerHTML =
       '<div class="lernpfad-kopf">' + App.titel("Lernpfad") + App.gesamtfortschritt() + "</div>" +
       '<div class="pfad" id="pfad"><svg class="linien" id="linien" aria-hidden="true"></svg>' +
-      '<div class="pfad-ende"><span>Ende des Lernpfads</span></div>' +
       vonOben.map(function (l) { return station(l, l === auswahl, l === empfohlen); }).join("") +
       '<div class="pfad-auslauf"></div></div>';
     App.setzeFuss(startKnopf(auswahl, empfohlen));
 
-    // Antippen einer Lektion (Scheibe, Text oder Fläche daneben) = auswählen und in die Mitte scrollen, nicht sofort öffnen
+    // Antippen einer Lektion (Scheibe, Text oder Fläche daneben):
+    // 1. Mal = auswählen und in die Mitte scrollen, 2. Mal = starten
     App.inhalt.querySelectorAll(".station").forEach(function (el) {
       el.addEventListener("click", function (ereignis) {
+        // Schon ausgewählt? Dann dasselbe tun wie der Knopf unten.
+        // Schnelles Doppeltippen (unter 0,4 s): Der Pfad scrollt dann noch, unter dem Finger kann schon die Nachbarlektion liegen.
+        // Gemeint ist trotzdem die gerade ausgewählte Lektion.
+        if (el.classList.contains("ausgewaehlt") || Date.now() - zuletztGewaehlt < 400) {
+          document.querySelector("#naechste-lektion + .knopf").click();
+          return;
+        }
         App.auswahl = el.dataset.id;
+        zuletztGewaehlt = Date.now();
         var scroll = App.inhalt.scrollTop;
         zeige();
         App.inhalt.scrollTop = scroll; // erst dort bleiben, wo man war ...
@@ -60,7 +71,7 @@ var AnsichtLernpfad = (function () {
     var n = App.nummer(l);
     var erledigt = Speicher.erledigt(l.id);
     var beschreibung = "Lektion " + n + ": " + l.titel + ", " + erledigt + " von 5 Abschnitten" +
-      (empfohlen ? ", empfohlen" : "") + (ausgewaehlt ? ", ausgewählt" : "");
+      (empfohlen ? ", empfohlen" : "") + (ausgewaehlt ? ", ausgewählt, noch einmal antippen zum Starten" : "");
     return '<div class="station ' + (n % 2 === 0 ? "links" : "rechts") + (ausgewaehlt ? " ausgewaehlt" : "") + '" data-id="' + l.id + '" style="--einzug: ' + EINZUG[(n - 1) % EINZUG.length] + '%">' +
       '<button class="knoten" aria-label="' + beschreibung + '" aria-pressed="' + ausgewaehlt + '">' + zielscheibe(erledigt, 64, "") + "</button>" +
       '<span class="etikett" aria-hidden="true">' +

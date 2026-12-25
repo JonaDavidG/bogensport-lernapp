@@ -287,8 +287,6 @@ p, li, dd { text-wrap: pretty; }
 }
 /* Scheiben auf der linken Seite gespiegelt: Der Pfeil einer fertigen Lektion zeigt nach außen und nicht in den Pfad */
 .station.rechts .knoten svg { transform: scaleX(-1); transform-origin: 49.24% 50%; } /* Drehpunkt = Mitte der Scheibe */
-.pfad-ende { text-align: center; color: var(--grau); font-size: var(--fs-meta); position: relative; z-index: 1; }
-.pfad-ende span { display: inline-block; background: var(--hintergrund); padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: 999px; }
 /* Platz unter Lektion 1: Hier kommt der Pfad von unten aus der Mitte.
    Der negative Rand hebt den Innenabstand von main auf, damit die Linie bis zur Knopfleiste reicht. */
 .pfad-auslauf { height: 4.5rem; }
