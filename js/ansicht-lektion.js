@@ -11,10 +11,10 @@ var AnsichtLektion = (function () {
   var startplatz = null; // Position der kleinen Scheibe oben, von dort startet die Animation im Abschluss
 
   /* Einen Schritt zurück: zum vorherigen Abschnitt, von Abschnitt 1 aus der Lektion hinaus */
-  function zurueck() {
+  function zurueckAdresse() {
     var teile = location.hash.split("/");   // z. B. ["#lektion", "arten", "2"]
     var nr = teile[2] === "fertig" ? 6 : parseInt(teile[2], 10) || 1;
-    App.zurueckZu(nr > 1 ? "#lektion/" + teile[1] + "/" + (nr - 1) : "#" + App.letzterTab);
+    return nr > 1 ? "#lektion/" + teile[1] + "/" + (nr - 1) : "#" + App.letzterTab;
   }
 
   /* schritt: "1" bis "5" oder "fertig" (aus der Adresse) */
@@ -47,7 +47,7 @@ var AnsichtLektion = (function () {
         : '<button class="knopf sekundaer" disabled>' + ICON.links + "Zurück</button>") +
       '<button class="knopf primaer" id="weiter">' + (nr === 5 ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
 
-    if (nr > 1) document.getElementById("zurueck").addEventListener("click", zurueck);
+    if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.zurueckZu(zurueckAdresse()); });
     document.getElementById("weiter").addEventListener("click", function () {
       Speicher.abschnittErledigt(l.id, nr);
       if (nr === 5) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
@@ -140,5 +140,5 @@ var AnsichtLektion = (function () {
       '<div class="uebung-feld"></div></div>';
   }
 
-  return { zurueck: zurueck, zeige: zeige };
+  return { zurueckAdresse: zurueckAdresse, zeige: zeige };
 })();

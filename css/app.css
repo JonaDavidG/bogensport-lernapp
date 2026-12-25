@@ -85,10 +85,10 @@ html[data-modus="dunkel"] {
 }
 
 /* Farbe des aktiven Tabs: Lernpfad Grün, Fortschritt Rot, Tools Blau */
-.app { --tabfarbe: var(--text); }
-.app[data-tab="lernpfad"] { --tabfarbe: var(--gruen); }
-.app[data-tab="fortschritt"] { --tabfarbe: var(--rot); }
-.app[data-tab="tools"] { --tabfarbe: var(--blau); }
+.blatt { --tabfarbe: var(--text); }
+.blatt[data-tab="lernpfad"] { --tabfarbe: var(--gruen); }
+.blatt[data-tab="fortschritt"] { --tabfarbe: var(--rot); }
+.blatt[data-tab="tools"] { --tabfarbe: var(--blau); }
 
 /* ---------- Grundlagen ---------- */
 * { box-sizing: border-box; min-width: 0; }
@@ -127,6 +127,12 @@ header.kopf {
 header.kopf .platz { flex: 1; }
 header.kopf.lektion { border-bottom-color: var(--linie); }
 header.kopf .titel { flex: 1; margin: 0; } /* Titel der drei Tabs steht auf Höhe des Zahnrads */
+/* Blatt: Kopfzeile, Inhalt und Knopfleiste. Beim Wischen liegen kurz zwei übereinander (js/wischen.js) */
+.blatt { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; z-index: 0; background: var(--hintergrund); }
+.blatt.alt { position: absolute; top: 0; left: 0; }                                  /* Größe setzt js/wischen.js */
+.blatt.oben { z-index: 4; box-shadow: 0 0 24px rgba(0, 0, 0, .2); pointer-events: none; }
+.blatt.unten::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #000; opacity: var(--dunkel); }
+.ausrollen, .blatt.ausrollen::after { transition: transform .25s ease-out, opacity .25s ease-out; }
 main {
   flex: 1; min-height: 0; overflow-y: auto;
   position: relative; /* Bezugspunkt für die Positionen im Lernpfad */
@@ -141,7 +147,7 @@ main {
   background: var(--hintergrund);
 }
 /* Ohne Tab-Leiste (in der Lektion) liegt die Knopfleiste ganz unten: Platz für die Home-Leiste */
-.app.ohne-tabs .fuss { padding-bottom: calc(1rem + var(--sicher-unten)); }
+.ohne-tabs .fuss { padding-bottom: calc(1rem + var(--sicher-unten)); }
 
 /* Symbol-Knopf (Zahnrad, Zurück) – mindestens 44 × 44 px */
 .symbolknopf { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius); flex: none; }

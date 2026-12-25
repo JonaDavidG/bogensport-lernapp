@@ -18,7 +18,8 @@
 
 var App = {
   /* Elemente der Seite */
-  kopf: null, inhalt: null, fuss: null, tabs: null, rahmen: null,
+  rahmen: null, tabs: null,
+  blatt: null, kopf: null, inhalt: null, fuss: null,   // das Blatt über den Tabs und seine drei Teile
 
   /* Zustand, der nur während der Sitzung gilt (nicht gespeichert) */
   auswahl: null,          // auf dem Lernpfad ausgewählte Lektion (id)
@@ -27,7 +28,23 @@ var App = {
   suchbegriff: "",
   aktuelleAnsicht: null,  // gerade gezeigte Ansicht (erster Teil der Adresse)
   adresse: "",            // gerade gezeigte Adresse, z. B. "#lektion/arten/2"
-  gleitetZurueck: false   // true = nächste Ansicht gleitet von links herein (nach dem Zurückwischen)
+  schonGezeigt: ""        // Adresse, die beim Wischen schon gezeichnet wurde (siehe js/wischen.js)
+};
+
+/* ---------- Blatt: Kopfzeile, Inhalt und Knopfleiste ---------- */
+
+App.neuesBlatt = function () {
+  var blatt = document.createElement("div");
+  blatt.className = "blatt";
+  blatt.innerHTML = '<header class="kopf"></header><main></main><div class="fuss" hidden></div>';
+  return blatt;
+};
+/* Ab jetzt zeichnen alle Ansichten in dieses Blatt */
+App.nimmBlatt = function (blatt) {
+  App.blatt = blatt;
+  App.kopf = blatt.querySelector(".kopf");
+  App.inhalt = blatt.querySelector("main");
+  App.fuss = blatt.querySelector(".fuss");
 };
 
 /* ---------- Hilfen zum Lernstand ---------- */
@@ -121,11 +138,6 @@ App.schiebePille = function (sofort) {
 App.tabUebergang = function (von, zu) {
   var reihenfolge = ["lernpfad", "fortschritt", "tools"];
   var richtung = reihenfolge.indexOf(zu) > reihenfolge.indexOf(von) ? 1 : -1;
-  App.gleite(richtung);
-};
-
-/* Inhalt hereingleiten lassen: richtung 1 = von rechts, -1 = von links */
-App.gleite = function (richtung) {
   if (!App.inhalt.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   [App.inhalt, App.fuss].forEach(function (el) {
     el.animate(
@@ -158,21 +170,33 @@ App.zurueckZu = function (ziel) {
 /* ---------- Router: zeigt die Ansicht passend zur Adresse ---------- */
 
 App.zeige = function () {
-  var teile = (location.hash.replace("#", "") || "lernpfad").split("/");
-  var ziel = teile[0];
-  var istTab = ["lernpfad", "fortschritt", "tools"].indexOf(ziel) >= 0;
+  var schonGezeigt = App.schonGezeigt === location.hash;
+  App.schonGezeigt = "";
+  if (schonGezeigt) return;           // nach dem Wischen steht die Ansicht schon da
+  Wischen.abbrechen();
 
   var vorher = App.aktuelleAnsicht;   // für den Übergang beim Tab-Wechsel
   var tabsWarenWeg = App.tabs.hidden;
+  App.zeichne(location.hash);
+  App.zeigeAktivenTab(!vorher || tabsWarenWeg);
+
+  var tabs = ["lernpfad", "fortschritt", "tools"], jetzt = App.aktuelleAnsicht;
+  if (tabs.indexOf(vorher) >= 0 && tabs.indexOf(jetzt) >= 0 && vorher !== jetzt) App.tabUebergang(vorher, jetzt);
+};
+
+/* Zeichnet die Ansicht zu einer Adresse in das aktuelle Blatt */
+App.zeichne = function (adresse) {
+  var teile = (adresse.replace("#", "") || "lernpfad").split("/");
+  var ziel = teile[0];
+  var istTab = ["lernpfad", "fortschritt", "tools"].indexOf(ziel) >= 0;
+
   App.aktuelleAnsicht = ziel;
   if (istTab) App.letzterTab = ziel;
   if (ziel === "werkzeug") App.letzterTab = "tools";   // auch wenn die Seite dort neu geladen wird
   // Tab-Farbe: Unterseiten erben die Farbe ihres Tabs, Einstellungen bleiben neutral
-  App.rahmen.dataset.tab = ziel === "einstellungen" ? "" : (ziel === "lektion" ? "lernpfad" : (istTab ? ziel : App.letzterTab));
+  App.blatt.dataset.tab = ziel === "einstellungen" ? "" : (ziel === "lektion" ? "lernpfad" : App.letzterTab);
   App.tabs.hidden = ziel === "lektion";
-  App.rahmen.classList.toggle("ohne-tabs", ziel === "lektion");
-  App.zeichneTabs(istTab ? ziel : App.letzterTab);
-  App.schiebePille(!vorher || tabsWarenWeg);
+  App.blatt.classList.toggle("ohne-tabs", ziel === "lektion");
   var offenerDialog = App.rahmen.querySelector(".dialog");
   if (offenerDialog) offenerDialog.remove();
   App.inhalt.className = "";
@@ -186,11 +210,12 @@ App.zeige = function () {
   else if (ziel === "einstellungen") AnsichtEinstellungen.zeige();
   else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), teile[2]);
   else location.replace("#lernpfad");
+};
 
-  var warTab = ["lernpfad", "fortschritt", "tools"].indexOf(vorher) >= 0;
-  if (istTab && warTab && vorher !== ziel) App.tabUebergang(vorher, ziel);
-  else if (App.gleitetZurueck) App.gleite(-1);
-  App.gleitetZurueck = false;
+/* Aktiven Tab markieren und die Pille dorthin schieben (sofort = ohne Bewegung) */
+App.zeigeAktivenTab = function (sofort) {
+  App.zeichneTabs(App.letzterTab);
+  App.schiebePille(sofort);
 };
 
 /*
@@ -215,10 +240,9 @@ App.haltWoerterZusammen = function () {
 
 document.addEventListener("DOMContentLoaded", function () {
   App.rahmen = document.getElementById("app");
-  App.kopf = document.getElementById("kopf");
-  App.inhalt = document.getElementById("inhalt");
-  App.fuss = document.getElementById("fuss");
   App.tabs = document.getElementById("tabs");
+  App.nimmBlatt(App.neuesBlatt());
+  App.rahmen.insertBefore(App.blatt, App.tabs);
 
   document.documentElement.dataset.modus = Speicher.einstellung("modus");
   // Beim Öffnen steht die App auf der empfohlenen Lektion

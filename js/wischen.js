@@ -1,56 +1,162 @@
 /*
-  Wischen (Wunsch J, 25.12.2026)
-  ------------------------------
-  - Lernpfad, Fortschritt, Tools: nach links oder rechts wischen wechselt den Tab.
-  - Lektion: von links nach rechts wischen führt einen Schritt zurück,
-    bei Abschnitt 1 aus der Lektion hinaus.
-  Alles geht weiterhin auch mit den Knöpfen. Mit der Maus passiert nichts.
+  Wischen vom Bildschirmrand (Wunsch J, 25.12.2026, Vorbild: Google Chrome auf dem iPhone)
+  ---------------------------------------------------------------------------------------
+  Die Geste beginnt immer ganz außen am Rand, die Seiten folgen dem Finger:
+  - vom rechten Rand zur Mitte: Der nächste Tab legt sich über den aktuellen.
+  - vom linken Rand zur Mitte:  Die aktuelle Seite gleitet nach rechts weg, darunter liegt die vorherige
+    (Tabs: der Tab links daneben, Lektion: ein Abschnitt zurück, bei Abschnitt 1 aus der Lektion hinaus).
+  Lässt man zu früh los, gleitet alles zurück und nichts ändert sich.
+  Alles geht weiterhin auch mit den Knöpfen.
+
+  So funktioniert es: Eine Seite ist ein "Blatt" (Kopfzeile, Inhalt, Knopfleiste). Beim Wischen gibt es kurz zwei:
+  das alte Blatt bleibt unverändert liegen, die neue Ansicht wird in ein zweites Blatt gezeichnet.
+  Am Ende wird eines der beiden entfernt.
 */
 var Wischen = (function () {
 
-  var MINDESTWEG = 60;  // so viele Pixel muss der Finger waagerecht zurücklegen
-  var RAND = 24;        // am linken Rand hat das iPhone eine eigene Zurück-Geste
+  var RAND = 24;        // so nah am Rand (in Pixeln) muss der Finger aufsetzen
+  var DAUER = 250;      // Millisekunden, bis die Seite nach dem Loslassen an ihrem Platz ist
   var TABS = ["lernpfad", "fortschritt", "tools"];
 
-  // Hier zieht oder schiebt man selbst etwas, deshalb zählt die Bewegung nicht als Wischen
-  var AUSNAHMEN = "input, select, .griff-ziehen, .begriff, .wort, .dialog";
+  var finger = null;    // Finger, der am Rand aufgesetzt hat: Startpunkt, Seite und Art der Bewegung
+  var geste = null;     // laufendes Wischen mit den zwei Blättern
 
-  var istIPhone = /iPhone|iPod/.test(navigator.userAgent);
-  var start = null;     // Startpunkt des Fingers, null = es wird nicht gewischt
+  /* Wohin führt das Wischen? richtung 1 = weiter (rechter Rand), -1 = zurück (linker Rand). "" = nirgendwohin */
+  function zielAdresse(richtung) {
+    var tab = TABS.indexOf(App.aktuelleAnsicht);
+    if (tab >= 0) return TABS[tab + richtung] ? "#" + TABS[tab + richtung] : "";
+    return richtung === -1 ? AnsichtLektion.zurueckAdresse() : "";
+  }
+
+  /* ---------- Finger ---------- */
 
   function beginn(e) {
-    var finger = e.touches[0];
-    start = null;
-    if (e.touches.length > 1) return;                      // zwei Finger = vergrößern
-    if (e.target.closest(AUSNAHMEN)) return;
-    if (istIPhone && finger.clientX < RAND) return;        // sonst ginge es zwei Schritte zurück
-    start = { x: finger.clientX, y: finger.clientY, adresse: location.hash };
+    if (geste && geste.rolltAus) { e.preventDefault(); return; }
+    if (e.touches.length > 1) { abbrechen(); finger = null; return; }   // zwei Finger = vergrößern
+    var t = e.touches[0], app = App.rahmen.getBoundingClientRect();
+    var istTab = TABS.indexOf(App.aktuelleAnsicht) >= 0;
+    var links = t.clientX - app.left < RAND, rechts = app.right - t.clientX < RAND;
+    finger = null;
+    if (e.target.closest(".dialog, input")) return;
+    if (!(links && (istTab || App.aktuelleAnsicht === "lektion")) && !(rechts && istTab)) return;
+
+    // Am Rand hat der iPhone-Browser eine eigene Zurück-Geste. preventDefault schaltet sie für diese Berührung ab,
+    // leider auch das Antippen und Scrollen. Beides machen wir deshalb unten selbst.
+    e.preventDefault();
+    finger = { x: t.clientX, y: t.clientY, letztesX: t.clientX, letztesY: t.clientY, zeit: e.timeStamp, tempo: 0,
+      richtung: links ? -1 : 1, art: "", element: e.target };
+  }
+
+  function bewegung(e) {
+    if (!finger) return;
+    var t = e.touches[0];
+    var x = (t.clientX - finger.x) * -finger.richtung;   // Weg vom Rand zur Mitte, immer positiv
+    if (!finger.art) {
+      if (Math.hypot(t.clientX - finger.x, t.clientY - finger.y) < 8) return;
+      finger.art = Math.abs(t.clientY - finger.y) > Math.abs(x) ? "scrollen" : "wischen";
+      if (finger.art === "wischen") starteGeste(finger.richtung);
+    }
+    if (finger.art === "scrollen") App.inhalt.scrollTop -= t.clientY - finger.letztesY;
+    if (finger.art === "wischen" && geste) schiebe(x / geste.breite);
+    // Tempo in Pixeln je Millisekunde, positiv = zur Mitte
+    if (e.timeStamp > finger.zeit) finger.tempo = (t.clientX - finger.letztesX) * -finger.richtung / (e.timeStamp - finger.zeit);
+    finger.letztesX = t.clientX; finger.letztesY = t.clientY; finger.zeit = e.timeStamp;
   }
 
   function ende(e) {
-    if (!start) return;
-    var x = e.changedTouches[0].clientX - start.x;         // größer als 0 = nach rechts gewischt
-    var y = e.changedTouches[0].clientY - start.y;
-    var adresse = start.adresse;
-    start = null;
-    if (adresse !== location.hash) return;                 // das Handy ist schon selbst zurückgegangen
-    if (Math.abs(x) < MINDESTWEG || Math.abs(x) < 2 * Math.abs(y)) return; // zu kurz oder eher gescrollt
+    if (!finger) return;
+    var f = finger;
+    finger = null;
+    if (!f.art) f.element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 })); // nur angetippt
+    if (!geste) return;
+    var schnell = e.timeStamp - f.zeit < 100 && Math.abs(f.tempo) > 0.2;
+    rolleAus(schnell ? f.tempo > 0 : geste.anteil > 0.4);  // kurzer Schwung oder fast bis zur Mitte
+  }
 
-    var tab = TABS.indexOf(App.aktuelleAnsicht);
-    if (tab >= 0) {
-      var naechster = TABS[tab + (x < 0 ? 1 : -1)];        // am ersten und letzten Tab: undefined
-      if (naechster) location.hash = naechster;
-    } else if (App.aktuelleAnsicht === "lektion" && x > 0) {
-      App.gleitetZurueck = true;
-      AnsichtLektion.zurueck();
-    }
+  /* ---------- Die zwei Blätter ---------- */
+
+  function starteGeste(richtung) {
+    var ziel = zielAdresse(richtung);
+    if (!ziel) return;
+    var alt = App.blatt;
+    geste = { ziel: ziel, richtung: richtung, alt: alt, breite: alt.offsetWidth, anteil: 0, rolltAus: false,
+      vorher: { ansicht: App.aktuelleAnsicht, letzterTab: App.letzterTab, auswahl: App.auswahl, tabsWeg: App.tabs.hidden } };
+
+    // Altes Blatt in seiner Größe festhalten, das neue nimmt seinen Platz ein
+    alt.style.width = alt.offsetWidth + "px";
+    alt.style.height = alt.offsetHeight + "px";
+    alt.classList.add("alt");
+    var neu = geste.neu = App.neuesBlatt();
+    App.rahmen.insertBefore(neu, alt);   // vor dem alten, damit getElementById die neuen Knöpfe findet
+    App.nimmBlatt(neu);
+    App.zeichne(ziel);
+    if (geste.vorher.tabsWeg) App.zeigeAktivenTab(true);
+
+    geste.oben = richtung === 1 ? neu : alt;
+    geste.unten = richtung === 1 ? alt : neu;
+    geste.oben.classList.add("oben");
+    geste.unten.classList.add("unten");
+    schiebe(0);
+  }
+
+  /* anteil: 0 = Geste beginnt, 1 = neue Seite ist ganz da */
+  function schiebe(anteil) {
+    geste.anteil = Math.min(1, Math.max(0, anteil));
+    var weg = geste.richtung === 1 ? 1 - geste.anteil : geste.anteil;   // so weit ist das obere Blatt nach rechts gerückt
+    geste.oben.style.transform = "translateX(" + weg * 100 + "%)";
+    geste.unten.style.transform = "translateX(" + (weg - 1) * 25 + "%)"; // das untere rückt nur ein Stück mit
+    geste.unten.style.setProperty("--dunkel", (1 - weg) * 0.15);
+  }
+
+  /* Nach dem Loslassen: fertig = zur neuen Seite, sonst zurück zur alten */
+  function rolleAus(fertig) {
+    var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    geste.rolltAus = true;
+    geste.oben.classList.add("ausrollen");
+    geste.unten.classList.add("ausrollen");
+    schiebe(fertig ? 1 : 0);
+    if (fertig) App.zeigeAktivenTab(geste.vorher.tabsWeg);
+    geste.uhr = setTimeout(fertig ? uebernehmen : abbrechen, ruhig ? 0 : DAUER);
+  }
+
+  function uebernehmen() {
+    var g = geste;
+    geste = null;
+    g.alt.remove();
+    raeumeAuf(g.neu);
+    App.schonGezeigt = g.ziel;            // die Ansicht steht schon, der Router soll sie nicht noch einmal zeichnen
+    if (g.vorher.ansicht === "lektion") App.zurueckZu(g.ziel);
+    else location.hash = g.ziel;
+  }
+
+  /* Altes Blatt wieder einsetzen, so wie es war (auch mit angefangener Übung) */
+  function abbrechen() {
+    if (!geste) return;
+    var g = geste;
+    geste = null;
+    clearTimeout(g.uhr);
+    g.neu.remove();
+    raeumeAuf(g.alt);
+    App.nimmBlatt(g.alt);
+    App.aktuelleAnsicht = g.vorher.ansicht;
+    App.letzterTab = g.vorher.letzterTab;
+    App.auswahl = g.vorher.auswahl;
+    App.tabs.hidden = g.vorher.tabsWeg;
+    App.zeigeAktivenTab(true);
+  }
+
+  function raeumeAuf(blatt) {
+    blatt.classList.remove("alt", "oben", "unten", "ausrollen");
+    blatt.removeAttribute("style");
   }
 
   function starte() {
-    App.rahmen.addEventListener("touchstart", beginn, { passive: true });
+    // passive: false, sonst ignoriert der Browser preventDefault
+    App.rahmen.addEventListener("touchstart", beginn, { passive: false });
+    App.rahmen.addEventListener("touchmove", bewegung, { passive: true });
     App.rahmen.addEventListener("touchend", ende);
-    App.rahmen.addEventListener("touchcancel", function () { start = null; }); // das Handy hat die Geste übernommen
+    App.rahmen.addEventListener("touchcancel", function () { finger = null; abbrechen(); }); // das Handy hat die Geste übernommen
   }
 
-  return { starte: starte };
+  return { starte: starte, abbrechen: abbrechen };
 })();
