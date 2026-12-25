@@ -29,6 +29,10 @@ var AnsichtLektion = (function () {
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
       (abschnitt.uebung ? uebung(abschnitt.uebung) : "");
+    if (abschnitt.uebung) Uebungen.starte(App.inhalt.querySelector(".uebung-feld"), abschnitt.uebung);
+    App.inhalt.querySelectorAll("[data-pfiffe]").forEach(function (k) {
+      k.addEventListener("click", function () { Feedback.pfiffe(Number(k.dataset.pfiffe)); });
+    });
 
     App.setzeFuss('<div class="lektion-nav">' +
       (nr > 1
@@ -110,16 +114,22 @@ var AnsichtLektion = (function () {
     });
   }
 
-  /* Ein Absatz: Text oder Aufzählung */
+  /* Ein Baustein des Textes, die Arten sind in js/daten-lektionen.js erklärt */
   function absatz(a) {
+    if (a.zwischentitel) return "<h3>" + a.zwischentitel + "</h3>";
+    if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
+    if (a.zeichnung) return '<figure class="bild">' + ZEICHNUNG[a.zeichnung]() + (a.text ? "<figcaption>" + a.text + "</figcaption>" : "") + "</figure>";
+    if (a.pfiffe) return '<div class="pfiffe">' + a.pfiffe.map(function (p) {
+      return '<button data-pfiffe="' + p.anzahl + '">' + ICON.tonAn + "<span><b>" + p.name + ":</b> " + p.text + "</span></button>";
+    }).join("") + "</div>";
     if (a.liste) return '<ul class="aufzaehlung">' + a.liste.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
     return "<p>" + a + "</p>";
   }
 
-  /* Übung: noch Platzhalter, wird je Format als echte Übung gebaut */
+  /* Rahmen der Übung. Das Feld darin füllt js/uebungen.js. */
   function uebung(u) {
     return '<div class="uebung-kasten"><p class="art">Übung: ' + u.art + "</p><p>" + u.aufgabe + "</p>" +
-      '<div class="platzhalter" style="margin:0">Übung folgt</div></div>';
+      '<div class="uebung-feld"></div></div>';
   }
 
   return { zeige: zeige };

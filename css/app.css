@@ -40,6 +40,7 @@
   --aus: #E6E1D6;       /* leere Ringe der Zielscheibe */
   --aus-linie: #B4AEA2;
   --platzhalter: #ECE7DC;
+  --z-dunkel: #2B2B2B;  /* dunkle Linien in Zeichnungen */
   --pfad: #B0A99B;
   --pfeil: #1C1C1C;
   --auf-farbe: #FFFFFF; /* Schrift auf farbigen Flächen */
@@ -75,6 +76,7 @@ html[data-modus="dunkel"] {
   --aus: #2C2A26;
   --aus-linie: #6A655D;
   --platzhalter: #24221F;
+  --z-dunkel: #D8D3CA;
   --pfad: #5E5A53;
   --pfeil: #ECE8E1;
   --auf-farbe: #10213A;
@@ -190,8 +192,10 @@ h2:first-child { margin-top: 0; }
 .kicker { font-size: var(--fs-meta); font-weight: 700; color: var(--grau); margin: 0 0 .25rem; }
 .hinweis { color: var(--grau); font-size: var(--fs-meta); margin: 1rem 0 0; }
 p { margin: 0 0 1rem; }
-ul.aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
-ul.aufzaehlung li + li { margin-top: .5rem; }
+.aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
+.aufzaehlung li + li { margin-top: .5rem; }
+ol.aufzaehlung { padding-left: 1.75rem; }
+main h3 { margin: 1.5rem 0 .5rem; font-size: var(--fs-3); line-height: 1.25; }
 
 /* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
    balance = kurze Texte werden auf etwa gleich lange Zeilen verteilt, pretty = kein einzelnes Wort in der letzten Zeile */
@@ -399,6 +403,156 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 }
 .uebung-kasten { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: 1rem; margin: 0 0 1rem; }
 .uebung-kasten .art { font-size: var(--fs-meta); font-weight: 700; color: var(--blau); margin: 0 0 .5rem; }
+
+/* ---------- Übungen (js/uebungen.js) ---------- */
+.uebung-feld > :last-child { margin-bottom: 0; }
+.uebung-feld button { user-select: none; -webkit-user-select: none; }
+.zaehler, .klein { margin: 0 0 .5rem; color: var(--grau); font-size: var(--fs-meta); }
+.uebung-knopf:not(:empty) { margin-top: 1rem; }
+/* Rückmeldung: Farbe, Symbol und Text */
+.meldung:not(:empty) { display: flex; gap: .5rem; margin-top: 1rem; padding: .75rem; border: 1px solid; border-radius: var(--radius); scroll-margin: 1rem; }
+.meldung span { color: var(--text); }
+.meldung.richtig { color: var(--gruen); } .meldung.falsch { color: var(--rot); } .meldung.hinweis { color: var(--blau); }
+/* Gemeinsame Zustände der antippbaren Teile */
+.bildwahl button, .zuordnung button, .wort, .reihenfolge li { border: 2px solid var(--aus-linie); border-radius: var(--radius); background: var(--flaeche); }
+.uebung-feld [aria-pressed="true"]:not(.knopf):not(.zeitlupe), .reihenfolge .gewaehlt, .ziel-aktiv { border-color: var(--blau) !important; background: var(--blau-hauch) !important; }
+.uebung-feld .ist-richtig { border-color: var(--gruen); } .uebung-feld .ist-falsch { border-color: var(--rot); }
+
+/* Bildauswahl */
+.bildwahl { display: grid; gap: .75rem; }
+.bildwahl button { position: relative; overflow: hidden; display: block; width: 100%; }
+.bildwahl .zeichnung { height: 9.5rem; }
+.bildwahl .ist-falsch .zeichnung { opacity: .45; }
+.marke:not(:empty) { position: absolute; top: .5rem; right: .5rem; display: flex; border-radius: 50%; background: var(--flaeche); color: var(--rot); }
+.marke svg.ic { width: 2.25rem; height: 2.25rem; }
+.ist-richtig .marke { color: var(--gruen); }
+
+/* Hotspot im Bild */
+.tippbild { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; background: var(--hintergrund); cursor: pointer; }
+.tippbild .zeichnung { max-height: 25rem; }
+.tippbild [data-teil]:focus { outline: none; }
+.tippbild [data-teil]:focus-visible { outline: 3px solid var(--blau); }
+.tippbild.geloest { cursor: default; }
+.gefunden { filter: drop-shadow(0 0 3px var(--gruen)) drop-shadow(0 0 3px var(--gruen)); }
+.z-tippflaeche.gefunden { stroke: var(--gruen); stroke-width: 5; rx: 12px; filter: none; }
+
+/* Reihenfolge bilden */
+.reihenfolge { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: nr; }
+.reihenfolge li { display: flex; align-items: stretch; counter-increment: nr; }
+.reihenfolge .schritt { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem 0 .25rem .75rem; text-align: left; line-height: 1.25; }
+.reihenfolge .schritt::before { content: counter(nr); flex: none; width: 2.25rem; white-space: nowrap; color: var(--grau); font-weight: 700; }
+.reihenfolge .griff-ziehen { display: grid; place-items: center; width: 44px; color: var(--grau); touch-action: none; cursor: grab; }
+.reihenfolge .ist-richtig .schritt::before { content: counter(nr) " ✓"; color: var(--gruen); }   /* nicht nur Farbe (G-06) */
+.reihenfolge .ist-falsch .schritt::before { content: counter(nr) " ✗"; color: var(--rot); }
+.reihenfolge.geloest .griff-ziehen { visibility: hidden; }
+
+/* Zuordnung und Bild beschriften */
+.zuordnung { display: grid; grid-template-columns: minmax(max-content, 2fr) 3fr; gap: .75rem; }
+.zuordnung .spalte { display: grid; gap: .5rem; grid-auto-rows: 1fr; }
+.zuordnung button { display: flex; align-items: center; min-height: 64px; padding: .5rem .625rem; text-align: left; line-height: 1.25; }
+.zuordnung .begriff { font-weight: 700; }
+.zuordnung .begriff, .wort { touch-action: none; }
+/* Nummer auf der Ecke, damit sich der Text nicht verschiebt */
+.zuordnung button, .wort { position: relative; }
+.paar-nr { position: absolute; top: -.625rem; left: -.625rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--gruen); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1; }
+.zieh-kopie { position: fixed; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font-weight: 700; line-height: 1.25; }
+.wird-gezogen { opacity: .35; }
+.beschriften { position: relative; width: min(100%, 17rem); margin: 0 auto 1rem; }
+.stelle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; }
+.stelle span { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); color: var(--blau); font-weight: 700; line-height: 1; }
+.stelle.ziel-aktiv { background: none !important; } .stelle.ziel-aktiv span { background: var(--blau); color: var(--auf-farbe); }
+.stelle.ist-falsch span { border-color: var(--rot); color: var(--rot); }
+.stelle.ist-richtig span { border-color: var(--gruen); background: var(--gruen); color: var(--auf-farbe); }
+.woerter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.wort { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem .75rem; font-weight: 700; }
+
+/* Lernkarten: Vorder- und Rückseite liegen übereinander, beim Antippen dreht sich die Karte */
+.lernkarte { display: block; width: 100%; height: 20rem; perspective: 1000px; }
+.lernkarte .innen { position: relative; display: block; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.lernkarte.umgedreht .innen { transform: rotateY(180deg); }
+.lernkarte .vorn, .lernkarte .hinten { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--hintergrund); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lernkarte .hinten { transform: rotateY(180deg); background: var(--blau-hauch); text-wrap: balance; }
+.lernkarte .hinten b { font-size: var(--fs-2); }
+.lernkarte .zeichnung { flex: 1; min-height: 0; }
+.lernkarte .tipp { color: var(--grau); font-size: var(--fs-meta); }
+.karten-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
+.karten-knoepfe[hidden] { display: none; }
+
+/* Regler (Video, Simulation, Checkliste) */
+.regler { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.regler::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--blau) var(--anteil, 0%), var(--aus-linie) var(--anteil, 0%)); }
+.regler::-moz-range-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--blau) var(--anteil, 0%), var(--aus-linie) var(--anteil, 0%)); }
+.regler::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); }
+.regler::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); }
+.regler:disabled { opacity: .5; }
+
+/* Video steuern */
+.film { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; background: var(--hintergrund); }
+.film video { display: block; width: 100%; }
+.kapitel { margin: .75rem 0 0; min-height: 3em; }
+.film-knoepfe { display: grid; grid-template-columns: 44px 56px 44px 1fr; align-items: center; gap: .5rem; }
+.film-knoepfe .symbolknopf { width: 44px; height: 44px; }
+.film-knoepfe .abspielen { width: 56px; height: 56px; border-radius: 50%; background: var(--blau); color: var(--auf-farbe); }
+.zeitlupe { justify-self: end; min-height: 44px; padding: 0 1rem; border: 1px solid var(--blau); border-radius: 999px; color: var(--blau); font-weight: 700; }
+.zeitlupe[aria-pressed="true"] { background: var(--blau); color: var(--auf-farbe); }
+/* Sehr schmale Handys: Knöpfe enger, damit sich nichts überlappt */
+@media (max-width: 350px) {
+  .film-knoepfe { grid-template-columns: 44px 48px 44px 1fr; gap: 0; }
+  .film-knoepfe .abspielen { width: 48px; height: 48px; }
+  .zeitlupe { padding: 0 .625rem; }
+}
+
+/* Simulation Sehnenschatten */
+.sehnenbild { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; margin-bottom: .75rem; }
+.regler-name { display: block; font-weight: 700; }
+.regler-enden { display: flex; justify-content: space-between; color: var(--grau); font-size: var(--fs-meta); }
+
+/* Checkliste */
+.antworten { display: grid; gap: .5rem; }
+.antworten [aria-pressed="true"] { background: var(--blau-hauch); }
+.textknopf { display: flex; align-items: center; gap: .25rem; min-height: 44px; margin-top: .5rem; color: var(--blau); font-weight: 700; }
+.zahlfeld { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.zahlfeld input { width: 5rem; min-height: 48px; border: 1px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font: inherit; font-weight: 700; text-align: center; }
+.zahlfeld .knopf { width: auto; min-height: 48px; margin-left: auto; }
+.uebung-feld .fehler { color: var(--rot); font-size: var(--fs-meta); }
+.geldwert { margin: 0; font-size: var(--fs-2); font-weight: 700; text-align: center; }
+.geldhinweis { min-height: 3em; }
+.kaufliste { list-style: none; margin: 0 0 1rem; padding: 0; }
+.kaufliste li + li { border-top: 1px solid var(--linie); }
+.kaufliste label { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem 0; cursor: pointer; }
+.kaufliste input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--blau); }
+.kaufliste input:checked + span { color: var(--grau); text-decoration: line-through; }
+
+/* Pfiffsignale */
+.pfiffe { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.pfiffe button { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); text-align: left; }
+.pfiffe svg.ic { color: var(--blau); }
+.pfiffe button:active { background: var(--gedrueckt); }
+
+/* ---------- Zeichnungen (js/zeichnungen.js) ---------- */
+.zeichnung { display: block; width: 100%; height: auto; }
+.bild { margin: 0 0 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.bild .zeichnung { max-height: 17rem; }
+.bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
+.zeichnung path, .zeichnung line { stroke-linecap: round; stroke-linejoin: round; }
+.z-wand { fill: #E4DED1; } .z-boden { fill: #C9A97C; } .z-himmel { fill: #DCEAF6; } .z-huegel { fill: #B9D0A9; } .z-wiese { fill: #9DBF88; }
+.z-baum { fill: #3F7A46; } .z-linie { stroke: #B4AEA2; fill: none; } .z-stange { stroke: #8A6A45; stroke-width: 6; fill: none; }
+.z-holz { fill: #D9B88A; stroke: #A98557; } .z-holz-linie { stroke: #B0824D; fill: none; }
+.z-bogen { stroke: #8A5A34; fill: none; } .z-ast { stroke: #A9794A; } .z-astloch { fill: #6B4226; } .z-wicklung { stroke: #5A3A22; stroke-width: 4; }
+.z-karbon { stroke: var(--z-dunkel); fill: none; } .z-metall { stroke: #1F5FA8; fill: none; } .z-griff { stroke: #C62828; fill: none; }
+.z-rolle { fill: #1F5FA8; } .z-visier { stroke: #C62828; stroke-width: 3; fill: none; }
+.z-sehne { stroke: var(--z-dunkel); stroke-width: 2; fill: none; }
+.z-schrift { font-weight: 700; font-size: 17px; fill: #3A2715; }
+.z-wort { font-size: 14px; font-weight: 700; fill: var(--text); }
+.z-hinweislinie { stroke: var(--grau); stroke-width: 1.5; fill: none; }
+.z-mittelwicklung { stroke: #C62828; stroke-width: 4; } .z-tip { stroke: #B98A00; } .z-nockpunkt { fill: #F5C518; stroke: #1C1C1C; stroke-width: 1.5; }
+.z-pfeil { stroke: var(--z-dunkel); stroke-width: 3; fill: none; } .z-pfeilspitze { fill: var(--z-dunkel); } .z-feder { fill: #F5C518; stroke: #8A6A00; }
+.z-auflage { stroke: #1C1C1C; stroke-width: 2.5; fill: none; } .z-button { fill: #F5C518; stroke: #1C1C1C; } .z-klicker { stroke: #C62828; stroke-width: 3; }
+.z-kopf { fill: #E0AC82; stroke: #8A5A34; } .z-gesicht { stroke: #8A5A34; stroke-width: 4; }
+.z-rumpf { fill: #1F5FA8; stroke: #1F5FA8; stroke-width: 8; } .z-arm { stroke: #E0AC82; stroke-width: 10; fill: none; } .z-bein { stroke: #4A5160; stroke-width: 14; fill: none; }
+.z-schiesslinie { stroke: #fff; stroke-width: 4; } .z-koecher { fill: #7A5230; } .z-koecherrand { stroke: #5A3A22; stroke-width: 10; }
+.z-schaft { stroke: #B0824D; stroke-width: 6; } .z-splitter { stroke: #B0824D; stroke-width: 2.5; }
+.z-tippflaeche { fill: transparent; }
 
 /* ---------- Einstellungen ---------- */
 .gruppe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: .5rem; }

@@ -16,6 +16,8 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/daten-lektionen.js` | **Inhalte**: Wissensbereiche und Lektionen mit je 5 Abschnitten |
 | `js/daten-glossar.js` | Glossar |
 | `js/daten-entfernungen.js` | Tabelle Entfernungen und Auflagen je Verband, Bogenart und Alter |
+| `js/uebungen.js`, `js/uebungen-spezial.js` | die 9 Übungsformate |
+| `js/zeichnungen.js` | einfache Zeichnungen (SVG) für Lektionen und Übungen |
 | `js/speicher.js` | Lernstand und Einstellungen im Browser (localStorage) |
 | `js/suche.js` | Fehlertolerante Suche im Glossar |
 | `js/zielscheibe.js` | Fortschritts-Zielscheibe |

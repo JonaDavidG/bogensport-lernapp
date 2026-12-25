@@ -7,6 +7,7 @@
     ton          true/false
     vibration    true/false
     modus        "hell" oder "dunkel"
+    checkliste   { antworten, haken } der Checkliste Bogenkauf (fehlt, solange sie niemand ausgefüllt hat)
 */
 var Speicher = (function () {
   var SCHLUESSEL = "bogensport-lernapp";

@@ -5,7 +5,7 @@ Folgende fremde Bausteine sind eingebunden:
 
 | Baustein | Wo | Lizenz |
 |---|---|---|
-| Phosphor Icons 2.1.1, Stil „Regular“ (phosphoricons.com) | `js/icons.js` | MIT-Lizenz, Copyright (c) 2023 Phosphor Icons |
+| Phosphor Icons 2.1.1, Stil „Regular“, Abspielen/Pause „Fill“ (phosphoricons.com) | `js/icons.js` | MIT-Lizenz, Copyright (c) 2023 Phosphor Icons |
 | Atkinson Hyperlegible Next (Braille Institute) | `schrift/` | SIL Open Font License 1.1, Text in `schrift/OFL.txt` |
 
 ## MIT-Lizenz (Phosphor Icons)

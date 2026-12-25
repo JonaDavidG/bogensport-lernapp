@@ -12,7 +12,11 @@ var AnsichtTools = (function () {
       adresse: "werkzeuge/spinewert/index.html" },
     { id: "entfernungen", name: "Distanz und Scheibe", unter: "Finde die richtige Entfernung und Scheibengröße für dich", icon: ICON.auflage,
       zeige: function () { AnsichtEntfernungen.zeige(); } },
-    { id: "checkliste", name: "Checkliste Bogenkauf", unter: "Worauf du beim Kauf achtest", icon: ICON.checkliste },
+    { id: "checkliste", name: "Checkliste Bogenkauf", unter: "Worauf du beim Kauf achtest", icon: ICON.checkliste,
+      zeige: function () {
+        App.inhalt.innerHTML = App.titel("Checkliste Bogenkauf") + '<div class="uebung-kasten"><div class="uebung-feld"></div></div>';
+        Uebungen.starte(App.inhalt.querySelector(".uebung-feld"), { art: "Checkliste" }); // dieselbe wie in der Lektion "Den Bogen auswählen"
+      } },
     { id: "glossar", name: "Glossar", unter: "Fachbegriffe suchen und nachlesen", icon: ICON.buch,
       zeige: function () { AnsichtGlossar.zeige(); } }
   ];
