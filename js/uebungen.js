@@ -1,13 +1,16 @@
 /*
   Übungen in den Lektionen
   ------------------------
-  Es gibt 9 Formate (Auswahl im Miro-Board). Die Inhalte stehen in js/daten-lektionen.js, hier steht nur der Ablauf.
+  Es gibt 9 Formate (Auswahl im Miro-Board) und "Fragen zum Bild" (Wunsch J, 25.12.2026). Die Inhalte stehen in js/daten-lektionen.js, hier steht nur der Ablauf.
   Uebungen.starte(feld, u) baut die Übung u in das Element "feld".
 
   In dieser Datei:                      In js/uebungen-spezial.js:
     Bildauswahl      Hotspot im Bild      Video steuern
     Reihenfolge      Bild beschriften     Simulation (Sehnenschatten)
     Zuordnung        Lernkarten           Checkliste (Bogenkauf)
+    Fragen zum Bild
+
+  "Bildauswahl" nutzt im Moment keine Lektion. Sie bleibt für die Lektionen, die später dazukommen.
 
   Alle Übungen sind freiwillig: "Weiter" geht immer. Falsche Antworten kosten nichts.
   Ergebnis immer mit Farbe, Symbol und Text (G-06), dazu Ton und Vibration (js/feedback.js).
@@ -143,6 +146,33 @@ var Uebungen = (function () {
       knopf.disabled = true;
       if (!richtig) { melde(feld, false, "Nicht ganz. Schau dir die anderen Bilder an."); return; }
       feld.querySelectorAll("[data-bild]").forEach(function (k) { k.disabled = true; });
+      melde(feld, true, "Richtig. " + f.erklaerung);
+      var letzte = nr === u.fragen.length - 1;
+      zeigeKnopf(feld, letzte ? "Nochmal üben" : "Nächste Frage", function () { nr = letzte ? 0 : nr + 1; zeichne(); });
+    }
+    zeichne();
+  };
+
+  /* ---------- Fragen zum Bild: ein Bild, eine Frage, drei Antworten ---------- */
+
+  FORMATE["Fragen zum Bild"] = function (feld, u) {
+    var nr = 0;
+    function zeichne() {
+      var f = u.fragen[nr];
+      feld.innerHTML = '<p class="zaehler">Frage ' + (nr + 1) + " von " + u.fragen.length + '</p><div class="fragebild">' + bild(f.bild) + "</div>" +
+        "<p><b>" + f.frage + '</b></p><div class="antworten">' + f.antworten.map(function (a) {
+          return '<button class="knopf sekundaer">' + a + "</button>";
+        }).join("") + "</div>" + MELDUNG + KNOPF;
+      feld.querySelectorAll(".antworten button").forEach(function (knopf, i) {
+        knopf.addEventListener("click", function () { antwort(knopf, f.antworten[i] === f.richtig, f); });
+      });
+    }
+    function antwort(knopf, richtig, f) {
+      knopf.classList.add(richtig ? "ist-richtig" : "ist-falsch");
+      knopf.innerHTML += richtig ? ICON.richtig : ICON.falsch;
+      knopf.disabled = true;
+      if (!richtig) { melde(feld, false, "Nicht ganz. " + f.tipp); return; }
+      feld.querySelectorAll(".antworten button").forEach(function (k) { k.disabled = true; });
       melde(feld, true, "Richtig. " + f.erklaerung);
       var letzte = nr === u.fragen.length - 1;
       zeigeKnopf(feld, letzte ? "Nochmal üben" : "Nächste Frage", function () { nr = letzte ? 0 : nr + 1; zeichne(); });

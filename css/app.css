@@ -430,6 +430,13 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .bildwahl img { display: block; width: 100%; height: 9.5rem; object-fit: cover; }
 .bildwahl .platzhalter { min-height: 6rem; margin: 0; border: 0; }
 .bildwahl .ist-falsch > :first-child { opacity: .45; }
+/* Fragen zum Bild */
+.fragebild { margin-bottom: 1rem; }
+.fragebild .platzhalter { margin: 0; }
+.fragebild img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.antworten .ist-richtig, .antworten .ist-falsch { opacity: 1; border-width: 2px; }
+.antworten .ist-richtig { color: var(--gruen); } .antworten .ist-falsch { color: var(--rot); }
+
 .marke:not(:empty) { position: absolute; top: .5rem; right: .5rem; display: flex; border-radius: 50%; background: var(--flaeche); color: var(--rot); }
 .marke svg.ic { width: 2.25rem; height: 2.25rem; }
 .ist-richtig .marke { color: var(--gruen); }
@@ -551,6 +558,11 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .bild { margin: 0 0 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
 .bild img { display: block; width: 100%; height: auto; }
 .bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
+
+/* Knopf zu einer anderen Webseite */
+.weblink { margin-bottom: 1rem; }
+.weblink .knopf { text-decoration: none; }
+.weblink .klein { margin: .25rem 0 0; text-align: center; }
 
 /* Mehrere kleine Bilder, je zwei nebeneinander */
 .bilderreihe { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }

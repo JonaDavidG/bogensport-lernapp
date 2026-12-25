@@ -12,6 +12,7 @@ var BILDER = {
   halle:  { text: "Ringscheibe in der Halle", datei: "" },
   freien: { text: "Ringscheibe im Freien", datei: "" },
   feld:   { text: "Feldbogen-Scheibe im Gelände", datei: "" },
+  feldBergauf: { text: "Schuss bergauf im Gelände auf eine Feldbogen-Scheibe", datei: "" },
   tier:   { text: "3D-Tierfigur", datei: "" },
 
   /* Sicher schießen: Finde den Fehler */

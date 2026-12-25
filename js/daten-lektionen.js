@@ -18,6 +18,7 @@
                            {zwischentitel: "..."}     kleine Überschrift
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: [["name", "Titel"], ...]}  mehrere kleine Bilder nebeneinander
+                           {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -68,13 +69,13 @@ var LEKTIONEN = [
           "Im Verein schießt du meist auf Ringscheiben: im Winter in der Halle, im Sommer draußen.",
           { liste: [
             "<b>Halle:</b> meist 18 m, eine kleine Scheibe (z. B. 40 cm) und 3 Pfeile pro Durchgang. Einen Durchgang nennt man <b>Passe</b>.",
-            "<b>Im Freien:</b> Je nach Alter und Bogen schießt man aus einer Entfernung von 30 bis 70 m, mit jeweils 6 Pfeilen pro Passe. Die Scheibe ist meist 122 cm groß."
+            "<b>Im Freien:</b> Je nach Alter und Bogen schießt man aus einer Entfernung von 30 bis 70 m, mit jeweils 6 Pfeilen pro Passe."
           ] },
           "Für Kinder gibt es kürzere Entfernungen und größere Scheiben."
         ] },
       { titel: "Feldbogen",
         text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst.",
-          "Im Gelände kommt die Steigung dazu: Du schießt mal mehr, mal weniger steil nach oben oder nach unten. Das musst du auch beim Zielen beachten."] },
+          "Im Gelände kommt die Steigung dazu: Du schießt mal mehr, mal weniger steil nach oben oder nach unten. Das musst du auch beim Zielen beachten: Bergauf und bergab zielst du etwas tiefer als auf der Ebene, weil der waagerechte Weg zum Ziel kürzer ist."] },
       { titel: "3D-Schießen",
         text: [
           { bild: "tier" },
@@ -89,17 +90,21 @@ var LEKTIONEN = [
         ] },
       { titel: "Wie fange ich an?",
         text: ["Am besten mit einem Schnupperkurs. Danach findest du in einem Verein in deiner Nähe Leute, die dich beraten können.",
+          { webseite: "https://www.bogensportwelt.de/vereinsliste", name: "Verein in deiner Nähe finden", hinweis: "Öffnet die Vereinsliste von Bogensportwelt" },
           "Kauf dir am Anfang nicht voreilig einen Bogen. Viele Schützenvereine haben Vereinsbögen, die du dir am Anfang ausleihen kannst. So findest du heraus, welcher Bogen zu dir passt."],
-        uebung: { art: "Bildauswahl", aufgabe: "Tippe auf das passende Bild.", fragen: [
-          { frage: "Du schießt auf Tierfiguren im Wald. Welches Bild passt?",
-            bilder: ["halle", "feld", "tier"], richtig: "tier",
-            erklaerung: "Beim 3D-Schießen sind die Ziele lebensgroße Tierfiguren aus Kunststoff." },
-          { frage: "Du läufst eine Strecke durch die Natur und schießt auf Scheiben. Manche Entfernungen musst du schätzen. Welches Bild passt?",
-            bilder: ["feld", "halle", "tier"], richtig: "feld",
-            erklaerung: "Beim Feldbogen gehst du mit einer Gruppe durchs Gelände und schießt unterwegs auf Scheiben." },
-          { frage: "Welche Art siehst du bei den Olympischen Spielen?",
-            bilder: ["tier", "freien", "feld"], richtig: "freien",
-            erklaerung: "Bei Olympia wird im Freien auf Scheiben mit farbigen Ringen geschossen." }
+        uebung: { art: "Fragen zum Bild", aufgabe: "Schau dir das Bild an und beantworte die Frage.", fragen: [
+          { bild: "halle", frage: "Wie viele Pfeile schießt du hier pro Passe?",
+            antworten: ["3 Pfeile", "6 Pfeile", "9 Pfeile"], richtig: "3 Pfeile",
+            tipp: "Achte darauf, ob hier drinnen oder draußen geschossen wird.",
+            erklaerung: "In der Halle sind es 3 Pfeile pro Passe, im Freien 6 Pfeile." },
+          { bild: "feldBergauf", frage: "Du schießt bergauf. Wohin zielst du im Vergleich zur Ebene?",
+            antworten: ["Höher", "Tiefer", "Genauso"], richtig: "Tiefer",
+            tipp: "Denk an den waagerechten Weg zum Ziel. Ist er am Hang länger oder kürzer?",
+            erklaerung: "Der waagerechte Weg zum Ziel ist am Hang kürzer. Deshalb zielst du etwas tiefer, bergauf und auch bergab." },
+          { bild: "tier", frage: "Was ist hier unbekannt?",
+            antworten: ["Wie viele Punkte das Ziel gibt", "Wie viele Pfeile du schießen darfst", "Wie weit das Ziel weg ist"], richtig: "Wie weit das Ziel weg ist",
+            tipp: "Beim Feldbogen musst du das manchmal auch selbst schätzen.",
+            erklaerung: "Beim 3D-Schießen ist die Entfernung nicht angegeben. Du musst sie selbst schätzen." }
         ] } }
     ]
   },
