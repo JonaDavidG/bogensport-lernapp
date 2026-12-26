@@ -184,7 +184,7 @@ var LEKTIONEN = [
           "Zieh den Bogen nie über dem Kopf aus. Sonst kann sich ein Pfeil lösen und weit über den Platz fliegen.",
           "Tritt nach deinem letzten Pfeil hinter die Linie zurück.",
           "Stell deinen Bogen nach dem Schießen mit genug Abstand hinter der Schießlinie ab.",
-          "Geh nie allein zur Scheibe. Warte auf das Zeichen, dass alle gehen.",
+          "Geh nie allein zur Scheibe. Warte auf das Signal, dass alle gehen.",
           "Wenn du gerade Pause machst, bleib hinter der Schießlinie und störe die anderen nicht beim Schießen."
         ] }] },
       { titel: "Signale",
@@ -214,7 +214,7 @@ var LEKTIONEN = [
       { titel: "Der Ablauf an der Schießlinie",
         text: [],
         uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge.",
-          schritte: ["Bogen aufnehmen", "Zur Schießlinie gehen", "Pfeil einlegen", "Passe schießen", "Hinter die Linie zurücktreten", "Bogen abstellen", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
+          schritte: ["Bogen aufnehmen", "Zur Schießlinie gehen", "Pfeil einlegen", "Passe schießen", "Hinter die Linie zurücktreten", "Bogen abstellen", "Auf das Signal warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
           erklaerung: "So ist niemand vor der Schießlinie, solange noch jemand schießt." } }
     ]
   },
