@@ -58,6 +58,7 @@ var RECURVE_TEILE = {
 var LEKTIONEN = [
   {
     id: "arten", titel: "Arten des Bogensports", untertitel: "Arten des Bogenschießens im Überblick", bereich: "umg",
+    grosserText: true, // Probe, siehe Lektion "Sicher schießen"
     abschnitte: [
       { titel: "Viele Wege zum Bogensport",
         text: [{ bilder: [["halle", "Halle"], ["freien", "Im Freien"], ["feld", "Feldbogen"], ["tier", "3D"]] },
@@ -110,10 +111,10 @@ var LEKTIONEN = [
   },
   {
     id: "sicherheit", titel: "Sicher schießen", untertitel: "Sicherer Umgang mit Pfeil und Bogen", bereich: "sic",
-    grosserText: true, // Probe (Wunsch J, 26.12.2026): Text so groß wie die Zwischenüberschrift, bisher nur in dieser Lektion
+    grosserText: true, // Probe (Wunsch J, 26.12.2026): Text so groß wie die Zwischenüberschrift, bisher nur in den Lektionen 1 und 2
     abschnitte: [
       { titel: "Ist Bogenschießen gefährlich?",
-        text: ["Ein ganz klares <b class='betont'>Nein.</b><br>Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
+        text: ["Ein ganz klares <b>NEIN.</b><br>Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
       { titel: "Die wichtigsten Regeln",
         text: [{ bild: "sicherStehen" }, { liste: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
