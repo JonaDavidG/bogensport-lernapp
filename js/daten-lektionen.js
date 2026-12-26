@@ -314,13 +314,7 @@ var LEKTIONEN = [
           "Der Compoundbogen ist eine recht moderne Bogenart. Er wurde in den 1960er-Jahren in den USA erfunden.",
           "Du erkennst ihn an den Rollen an den kurzen Wurfarmen. Sie nehmen dir Arbeit ab: Im vollen Auszug musst du nur noch wenig Kraft halten. So kannst du in Ruhe zielen.",
           "Kein anderer Bogen schießt so schnelle Pfeile. Die Sehne löst man meist mit einem kleinen Gerät, dem Release.",
-          "2028 ist der Compoundbogen zum ersten Mal bei den Olympischen Spielen dabei.",
-          { zwischentitel: "Zwei Varianten" },
-          // Quelle für "blank": DBSV-Wettkampfordnung 2026-1, Teil 2, Punkt 2.3 (S. 6-7)
-          { begriffe: [
-            ["Compound mit Visier", "Er hat ein Visier und meist lange Stabilisatoren. Diese Variante siehst du am häufigsten."],
-            ["Compound blank", "Er hat kein Visier und höchstens einen kurzen Stabilisator. Die Sehne löst du mit den Fingern."]
-          ] }] },
+          "2028 ist der Compoundbogen zum ersten Mal bei den Olympischen Spielen dabei."] },
       { titel: "Kennst du die Bögen?",
         text: [],
         // Die Fragen nennen den Bogen nicht: Man muss ihn im Bild erkennen, um die Antwort zu wissen (Wunsch J, 26.12.2026)
