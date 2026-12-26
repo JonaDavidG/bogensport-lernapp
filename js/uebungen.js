@@ -314,7 +314,7 @@ var Uebungen = (function () {
       }).length;
       if (falsch) {
         var schonRichtig = zeilen.length - falsch;
-        if (schonRichtig) melde(feld, false, "Die Reihenfolge stimmt noch nicht. " + schonRichtig + " von " + zeilen.length + " Schritten sind schon richtig. Bleib dran!");
+        if (schonRichtig) melde(feld, false, "Die Reihenfolge stimmt noch nicht. Schon richtig: " + schonRichtig + " von " + zeilen.length + ". Bleib dran!");
         else ermutige(feld);
         return;
       }
