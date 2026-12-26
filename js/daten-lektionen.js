@@ -110,9 +110,10 @@ var LEKTIONEN = [
   },
   {
     id: "sicherheit", titel: "Sicher schießen", untertitel: "Sicherer Umgang mit Pfeil und Bogen", bereich: "sic",
+    grosserText: true, // Probe (Wunsch J, 26.12.2026): Text so groß wie die Zwischenüberschrift, bisher nur in dieser Lektion
     abschnitte: [
       { titel: "Ist Bogenschießen gefährlich?",
-        text: ["Ein ganz klares <b class='doppelt'>Nein.</b> Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
+        text: ["Ein ganz klares <b class='betont'>Nein.</b><br>Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
       { titel: "Die wichtigsten Regeln",
         text: [{ bild: "sicherStehen" }, { liste: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",

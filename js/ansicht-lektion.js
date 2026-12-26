@@ -22,6 +22,7 @@ var AnsichtLektion = (function () {
       "<span>Abschnitt " + nr + " von 5</span></div>");
     App.kopf.classList.add("lektion");
 
+    if (l.grosserText) App.inhalt.classList.add("grosser-text");
     App.inhalt.innerHTML =
       '<p class="kicker">' + App.bereichName(l.bereich) + "</p>" +
       App.titel(l.titel) +
