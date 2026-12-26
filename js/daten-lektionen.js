@@ -214,7 +214,7 @@ var LEKTIONEN = [
       { titel: "Der Ablauf an der Schießlinie",
         text: [],
         uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge.",
-          schritte: ["Bogen aufnehmen", "Zur Schießlinie gehen", "Pfeil einlegen", "Alle Pfeile schießen", "Hinter die Linie zurücktreten", "Bogen abstellen", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
+          schritte: ["Bogen aufnehmen", "Zur Schießlinie gehen", "Pfeil einlegen", "Passe schießen", "Hinter die Linie zurücktreten", "Bogen abstellen", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
           erklaerung: "So ist niemand vor der Schießlinie, solange noch jemand schießt." } }
     ]
   },
