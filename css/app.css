@@ -469,7 +469,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .reihenfolge li { display: flex; align-items: stretch; counter-increment: nr; }
 .reihenfolge .schritt { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem 0 .25rem .75rem; text-align: left; line-height: 1.25; }
 .reihenfolge .schritt::before { content: counter(nr); }   /* Kreis: siehe Nummerierungen oben */
-.reihenfolge .griff-ziehen { display: grid; place-items: center; width: 44px; color: var(--grau); touch-action: none; cursor: grab; }
+.reihenfolge .griff-ziehen { display: grid; place-items: center; width: 44px; color: var(--grau); cursor: grab; user-select: none; -webkit-user-select: none; }
 .reihenfolge .ist-richtig .schritt::before { background: var(--gruen); }
 .reihenfolge .ist-falsch .schritt::before { background: var(--rot); }
 .reihenfolge .ist-richtig .schritt::after { content: "✓"; margin-left: auto; color: var(--gruen); font-weight: 700; }   /* nicht nur Farbe (G-06) */

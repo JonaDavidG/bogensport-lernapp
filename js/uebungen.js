@@ -158,10 +158,11 @@ var Uebungen = (function () {
     1. Aufnehmen: Die Karte hebt sich sofort sichtbar ab (größer, leicht schräg, Schatten, kurze Vibration).
     2. Ziehen: Sie folgt genau dem Finger. Die anderen Karten rücken schon beim Ziehen zur Seite, nichts springt.
     3. Ablegen: Sie gleitet in die Lücke und leuchtet kurz blau, damit man sieht, wo sie gelandet ist.
-    Am Griff startet das Ziehen sofort. Auf dem Rest der Karte muss man kurz gedrückt halten, sonst könnte man nicht mehr scrollen.
+    Man muss die Karte kurz gedrückt halten, am Griff noch kürzer. Wer sofort wischt, scrollt (Wunsch J, 26.12.2026).
   */
   function sortierbar(liste, geaendert) {
-    var HALTEN = 180;      // Millisekunden gedrückt halten, bis die Karte aufgenommen wird
+    var HALTEN = 200;      // Millisekunden gedrückt halten, bis die Karte aufgenommen wird
+    var HALTEN_GRIFF = 100; // dasselbe am Griff mit den Punkten
     var RAND = 72;         // so nah am oberen oder unteren Rand (in Pixeln) scrollt die Seite mit
     var karte = null;      // Karte, die gerade gezogen wird
     var warten = null;     // Zeitgeber beim Gedrückthalten
@@ -175,8 +176,8 @@ var Uebungen = (function () {
       document.addEventListener("pointermove", bewegen);
       document.addEventListener("pointerup", ende);
       document.addEventListener("pointercancel", ende);
-      if (e.target.closest(".griff-ziehen")) { e.preventDefault(); nimmAuf(zeile); return; }
-      warten = setTimeout(function () { nimmAuf(zeile); }, HALTEN);
+      var amGriff = e.target.closest(".griff-ziehen");
+      warten = setTimeout(function () { nimmAuf(zeile); }, amGriff ? HALTEN_GRIFF : HALTEN);
     }
 
     function nimmAuf(zeile) {
