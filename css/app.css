@@ -487,11 +487,12 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .zuordnung .spalte { display: grid; gap: .5rem; grid-auto-rows: 1fr; }
 .zuordnung button { display: flex; align-items: center; min-height: 64px; padding: .5rem .625rem; text-align: left; line-height: 1.25; }
 .zuordnung .begriff { font-weight: 700; }
-.zuordnung .begriff, .wort { touch-action: none; }
+.zuordnung .begriff { touch-action: pan-y; }   /* zur Seite ziehen = verbinden, nach oben oder unten = scrollen */
+.wort { touch-action: none; }
 /* Nummer auf der Ecke, damit sich der Text nicht verschiebt */
 .zuordnung button, .wort { position: relative; }
 .paar-nr { position: absolute; top: -.625rem; left: -.625rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--gruen); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1; }
-.zieh-kopie { position: fixed; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font-weight: 700; line-height: 1.25; }
+.zieh-kopie { position: fixed; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font-weight: 700; line-height: 1.25; rotate: -2.5deg; box-shadow: 0 12px 24px rgba(0, 0, 0, .28); }
 .wird-gezogen { opacity: .35; }
 .beschriften { position: relative; margin: 0 auto 1rem; }
 .stelle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; }
@@ -572,6 +573,12 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .kaufliste label { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem 0; cursor: pointer; }
 .kaufliste input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--blau); }
 .kaufliste input:checked + span { color: var(--grau); text-decoration: line-through; }
+
+/* Fachbegriffe: Wort fett, Erklärung darunter */
+.begriffe { margin: 0 0 1rem; }
+.begriffe div + div { margin-top: .75rem; }
+.begriffe dt { font-weight: 700; }
+.begriffe dd { margin: 0; }
 
 /* Ampel (Lektion Regeln am Schießplatz, Wunsch J, 26.12.2026) */
 .ampel { list-style: none; width: fit-content; margin: 0 0 1rem; padding: 0; }

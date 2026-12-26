@@ -124,6 +124,8 @@ var Uebungen = (function () {
           kopie = element.cloneNode(true);              // Kopie folgt dem Finger, das Original bleibt stehen
           kopie.classList.add("zieh-kopie");
           kopie.style.width = element.offsetWidth + "px";
+          kopie.style.minHeight = element.offsetHeight + "px";
+          kopie.style.fontSize = getComputedStyle(element).fontSize;   // sonst wäre die Schrift außerhalb der Lektion kleiner
           document.body.appendChild(kopie);
           element.classList.add("wird-gezogen");
         }

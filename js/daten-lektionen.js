@@ -19,6 +19,7 @@
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
+                           {begriffe: [["Wort", "Erklärung"]]}  Fachbegriffe, das Wort fett, die Erklärung darunter
                            {ampel: [...]}             Ampel mit drei Lichtern, daneben steht die Bedeutung
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -222,47 +223,48 @@ var LEKTIONEN = [
     id: "fachbegriffe", titel: "Wichtige Fachbegriffe", untertitel: "Wörter, die du im Training oft hörst", bereich: "pfl",
     abschnitte: [
       { titel: "Warum Fachbegriffe?",
-        text: ["Im Training fallen viele neue Wörter, und am Anfang klingt manches wie eine Geheimsprache.",
-          "Wenn du die wichtigsten Begriffe kennst, verstehst du deinen Trainer schneller und kannst gezielter nachfragen.",
-          "Alle Begriffe findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."] },
+        text: [
+          { bild: "training" },
+          "Im Training fallen viele neue Wörter. Am Anfang klingt manches wie eine Geheimsprache.",
+          "Mit den wichtigsten Begriffen verstehst du schneller, was gemeint ist, und kannst gezielter nachfragen.",
+          "Alle Begriffe findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."
+        ] },
       { titel: "Rund um den Bogen",
-        text: [{ liste: [
-          "<b>Bogenhand:</b> die Hand, die den Bogen hält",
-          "<b>Zughand:</b> die Hand, die die Sehne zieht",
-          "<b>Wurfarme:</b> die Teile, die sich beim Ziehen biegen und die Kraft speichern",
-          "<b>Sehne:</b> die Schnur, die den Pfeil antreibt",
-          "<b>Standhöhe:</b> der Abstand zwischen Griff und Sehne am gespannten Bogen",
-          "<b>Zuggewicht:</b> wie viel Kraft du zum Ausziehen brauchst, angegeben in Pfund (lbs)",
-          "<b>Aufspannen / Abspannen:</b> die Sehne auf den Bogen legen bzw. wieder abnehmen"
+        text: [{ bild: "bogenHalten" }, { begriffe: [
+          ["Bogenhand", "Sie hält den Bogen."],
+          ["Zughand", "Sie zieht die Sehne."],
+          ["Sehne", "Die Schnur, die den Pfeil antreibt."],
+          ["Wurfarme", "Sie biegen sich beim Ziehen und speichern die Kraft."],
+          ["Zuggewicht", "So viel Kraft brauchst du zum Ziehen. Es wird in Pfund (lbs) angegeben."]
         ] }] },
       { titel: "Rund um den Pfeil",
-        text: [{ liste: [
-          "<b>Nocke:</b> das hintere Ende des Pfeils, das auf der Sehne einrastet",
-          "<b>Nockpunkt:</b> die Stelle auf der Sehne, an die der Pfeil immer kommt",
-          "<b>Einnocken:</b> den Pfeil auf die Sehne stecken",
-          "<b>Leitfeder:</b> die andersfarbige Feder, an der du erkennst, wie herum der Pfeil auf die Sehne gehört",
-          "<b>Spine:</b> wie stark sich ein Pfeil biegt"
+        text: [{ bild: "pfeilNocke" }, { begriffe: [
+          ["Nocke", "Das hintere Ende des Pfeils. Es rastet auf der Sehne ein."],
+          ["Nockpunkt", "Die Stelle auf der Sehne, an die der Pfeil immer kommt."],
+          ["Einnocken", "Den Pfeil auf die Sehne stecken. Man sagt auch „einlegen“."],
+          ["Leitfeder", "Sie hat eine andere Farbe und zeigt dir, wie herum der Pfeil auf die Sehne gehört."],
+          ["Spine", "Er gibt an, wie stark sich ein Pfeil biegt."]
         ] }] },
       { titel: "Rund um den Schuss",
-        text: [{ liste: [
-          "<b>Auszug:</b> die Sehne nach hinten ziehen",
-          "<b>Auszugslänge:</b> wie weit du die Sehne ziehst",
-          "<b>Ankerpunkt:</b> die feste Stelle im Gesicht, an der die Zughand stoppt",
-          "<b>Lösen:</b> die Sehne loslassen",
-          "<b>Nachhalten:</b> nach dem Schuss die Haltung noch kurz halten"
-        ] }, { bild: "vollauszug" }] },
+        text: [{ bild: "vollauszug" }, { begriffe: [
+          ["Auszug", "Du ziehst die Sehne nach hinten."],
+          ["Ankerpunkt", "Die feste Stelle im Gesicht, an der deine Zughand stoppt."],
+          ["Lösen", "Du lässt die Sehne los."],
+          ["Nachhalten", "Du bleibst nach dem Schuss noch kurz in deiner Haltung."],
+          ["Passe", "Eine Runde mit 3 oder 6 Pfeilen. Danach holen alle ihre Pfeile."]
+        ] }] },
       { titel: "Was gehört zusammen?",
-        text: ["Kennst du die Begriffe noch?"],
-        uebung: { art: "Zuordnung", aufgabe: "Verbinde jeden Begriff mit der passenden Erklärung. Tippe beide nacheinander an oder zieh den Begriff hinüber.",
-          paare: [
-            ["Bogenhand", "Hand, die den Bogen hält"],
-            ["Ankerpunkt", "feste Stelle im Gesicht beim Ziehen"],
-            ["Nocke", "hinteres Ende des Pfeils"],
-            ["Leitfeder", "Feder mit anderer Farbe"],
-            ["Lösen", "die Sehne loslassen"],
-            ["Wurfarme", "Teile des Bogens, die sich biegen"],
-            ["Zuggewicht", "Kraft zum Ausziehen des Bogens"],
-            ["Nachhalten", "Haltung nach dem Schuss kurz halten"]
+        text: [],
+        uebung: { art: "Zuordnung", aufgabe: "Verbinde jeden Begriff mit der passenden Erklärung.",
+          paare: [   // Die Erklärung verrät den Begriff nicht schon durch ein gleiches Wort
+            ["Ankerpunkt", "Hier stoppt deine Hand im Gesicht"],
+            ["Nocke", "Rastet auf der Sehne ein"],
+            ["Nockpunkt", "Hier sitzt der Pfeil immer auf der Sehne"],
+            ["Leitfeder", "Hat eine andere Farbe als die übrigen"],
+            ["Spine", "Wie stark sich ein Pfeil biegt"],
+            ["Wurfarme", "Speichern die Kraft beim Ziehen"],
+            ["Zuggewicht", "So viel Kraft brauchst du beim Ziehen"],
+            ["Nachhalten", "Nach dem Schuss kurz so stehen bleiben"]
           ] } }
     ]
   },

@@ -126,6 +126,9 @@ var AnsichtLektion = (function () {
     if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
     if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
+    if (a.begriffe) return '<dl class="begriffe">' + a.begriffe.map(function (b) {
+      return "<div><dt>" + b[0] + "</dt><dd>" + b[1] + "</dd></div>";
+    }).join("") + "</dl>";
     if (a.ampel) return '<ul class="ampel">' + a.ampel.map(function (l) {
       return '<li><span class="licht ' + l.farbe + '"></span><span><b>' + l.name + ":</b> " + l.text + "</span></li>";
     }).join("") + "</ul>";
