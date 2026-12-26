@@ -19,6 +19,7 @@ var AnsichtEinstellungen = (function () {
 
     App.setzeKopf(true);
     App.setzeFuss("");
+    App.inhalt.classList.add("grosser-text");   // gleiche Schriftgröße wie in den Lektionen (Wunsch J, 26.12.2026)
     App.inhalt.innerHTML = App.titel("Einstellungen") +
       "<h2>Rückmeldung bei Übungen</h2>" +
       '<div class="gruppe">' +
@@ -109,7 +110,7 @@ var AnsichtEinstellungen = (function () {
   /* Sicherheitsabfrage vor dem Zurücksetzen */
   function dialog() {
     var d = document.createElement("div");
-    d.className = "dialog";
+    d.className = "dialog grosser-text";
     d.setAttribute("role", "dialog");
     d.setAttribute("aria-modal", "true");
     d.setAttribute("aria-labelledby", "dialog-titel");

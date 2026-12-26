@@ -118,7 +118,7 @@ var LEKTIONEN = [
         text: [{ bild: "sicherStehen" }, { schritte: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
           "Lege den Pfeil erst auf die Sehne, wenn du sicher an deinem Platz stehst, niemals im Gehen.",
-          "Wenn du mit anderen schießt, lege erst einen Pfeil ein, wenn alle an oder hinter der Schießlinie stehen. Schieße auch erst dann.",
+          "Wenn du mit anderen schießt, warte, bis alle vom Pfeileholen zurück sind.",
           "Schieße nie senkrecht in die Luft, denn du weißt nicht, wo der Pfeil landet.",
           "Neben und hinter dem Ziel muss alles frei und sicher sein.",
           "Renne nie, schon gar nicht mit Pfeilen in der Hand.",
@@ -173,37 +173,47 @@ var LEKTIONEN = [
     id: "verhalten", titel: "Regeln am Schießplatz", untertitel: "Verhalten auf dem Schießplatz", bereich: "umg",
     abschnitte: [
       { titel: "Auf dem Schießplatz",
-        text: ["Jeder Schießplatz hat eine Schießlinie, auf der alle stehen, während sie schießen. Niemand steht davor oder dahinter.",
-          "So bleibt der Bereich vor der Linie frei, und jeder weiß, wo gerade Pfeile fliegen.",
-          { bild: "schiessplatz" }] },
+        text: [
+          { bild: "schiessplatz" },
+          "Alle schießen von derselben Linie aus, der <b>Schießlinie</b>. So bleibt der Bereich davor frei, und jeder weiß, wo gerade Pfeile fliegen.",
+          "Dahinter liegt oft noch eine <b>Wartelinie</b>. Hinter ihr wartest du, bis du an der Reihe bist."
+        ] },
       { titel: "Regeln an der Schießlinie",
-        text: [{ liste: [
-          "Schieße nur direkt von der Linie aus.",
+        text: [{ bild: "anDerLinie" }, { schritte: [
+          "Schieße nur direkt von der Schießlinie aus, nicht davor und nicht dahinter.",
           "Zieh den Bogen nie über dem Kopf aus. Sonst kann sich ein Pfeil lösen und weit über den Platz fliegen.",
-          "Nach deinem letzten Pfeil trittst du hinter die Linie zurück.",
-          "Geh nie allein zur Scheibe, sondern warte, bis alle fertig sind und das Zeichen kommt.",
-          "Hinter einem Pfeilfang hat niemand etwas zu suchen. Auch ein Netz hält nicht jeden Pfeil auf."
+          "Tritt nach deinem letzten Pfeil hinter die Linie zurück.",
+          "Geh nie allein zur Scheibe. Warte auf das Zeichen, dass alle gehen.",
+          "Stell dich nie hinter ein Pfeilfangnetz, denn es hält nicht jeden Pfeil auf."
         ] }] },
       { titel: "Warnruf",
-        text: ["Ruft jemand „Halt“ oder „Stopp“, hört sofort jeder auf zu schießen, auch wenn nur noch ein Pfeil übrig ist.",
-          "Nimm den Pfeil von der Sehne und senke den Bogen."] },
-      { titel: "Signale an der Schießlinie",
         text: [
-          "Bei Turnieren regelt die Schießleitung das Schießen mit Pfiffen, und viele Vereine nutzen die gleichen Zeichen. Tippe auf ein Signal, um es anzuhören.",
-          { pfiffe: [
-            { anzahl: 2, name: "2 Pfiffe", text: "Die erste Gruppe geht an die Schießlinie." },
-            { anzahl: 1, name: "1 Pfiff", text: "Er kommt nach 10 Sekunden. Die Ampel wird grün, du darfst schießen." },
-            { anzahl: 2, name: "2 Pfiffe", text: "Die Schießzeit ist vorbei. Die erste Gruppe geht zurück, die zweite kommt nach vorn." },
-            { anzahl: 3, name: "3 Pfiffe", text: "Alle dürfen zu den Scheiben und ihre Pfeile holen." },
-            { anzahl: 7, name: "Viele Pfiffe", text: "Gefahr! Sofort aufhören zu schießen." }
-          ] },
-          "Gelb bedeutet „noch 30 Sekunden“, Rot bedeutet „nicht schießen“. Frag in deinem Verein, welche Zeichen dort gelten."
+          { bild: "warnruf" },
+          "Ruft jemand „Halt“ oder „Stopp“, besteht Gefahr. Dann schießt niemand mehr, auch nicht schnell den letzten Pfeil.",
+          "Senke den Bogen und stecke den Pfeil zurück in den Köcher. Warte, bis das Schießen wieder freigegeben wird."
         ] },
-      { titel: "Vom Einnocken bis zum Pfeileholen",
-        text: ["Wie läuft es an der Schießlinie ab?"],
+      { titel: "Pfiffe und Ampel",
+        text: [
+          "Bei Turnieren gibt die Schießleitung Zeichen mit der Pfeife. Tippe auf ein Signal, um es anzuhören.",
+          { pfiffe: [   // vereinfacht nach DSB-Sportordnung 2027, Teil 6, Nr. 6.3.1.1
+            { anzahl: 2, name: "2 Pfiffe", text: "Die nächste Gruppe geht an die Schießlinie." },
+            { anzahl: 1, name: "1 Pfiff", text: "Du darfst schießen." },
+            { anzahl: 3, name: "3 Pfiffe", text: "Alle holen ihre Pfeile." },
+            { anzahl: 7, name: "Viele Pfiffe", text: "Gefahr! Hör sofort auf zu schießen." }
+          ] },
+          { zwischentitel: "Die Ampel" },
+          { liste: [
+            "<b>Grün:</b> Du darfst schießen.",
+            "<b>Gelb:</b> Du hast noch 30 Sekunden.",
+            "<b>Rot:</b> Niemand schießt."
+          ] },
+          "Frag in deinem Verein, welche Zeichen dort gelten."
+        ] },
+      { titel: "Der Ablauf an der Schießlinie",
+        text: [],
         uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge. Zieh sie am Griff oder tippe zwei Schritte an, um sie zu tauschen.",
-          schritte: ["Zur Schießlinie gehen", "Pfeil einnocken", "Pfeile schießen", "Hinter die Linie zurücktreten", "Warten, bis alle fertig sind", "Gemeinsam zur Scheibe gehen", "Treffer ansehen, Pfeile seitlich herausziehen", "Zurück zum Wartebereich"],
-          erklaerung: "So bleibt der Bereich vor der Linie frei, solange noch jemand schießt." } }
+          schritte: ["Zur Schießlinie gehen", "Pfeil auf die Sehne legen", "Alle Pfeile schießen", "Hinter die Linie zurücktreten", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
+          erklaerung: "So ist niemand vor der Schießlinie, solange noch jemand schießt." } }
     ]
   },
   {

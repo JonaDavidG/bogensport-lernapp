@@ -27,7 +27,9 @@ var BILDER = {
   fehlerSplitter: { text: "Pfeil mit gesplittertem Schaft, im Bogen eingelegt", datei: "" },
 
   /* Regeln am Schießplatz, Fachbegriffe */
-  schiessplatz: { text: "Schießplatz mit Schießlinie und Scheiben", datei: "" },
+  schiessplatz: { text: "Schießplatz von hinten: Wartelinie, Schießlinie und Scheiben", datei: "" },
+  anDerLinie:   { text: "Mehrere Personen schießen von der Schießlinie, andere warten dahinter", datei: "" },
+  warnruf:      { text: "Person hat den Bogen gesenkt und steckt den Pfeil in den Köcher", datei: "" },
   vollauszug:   { text: "Person im vollen Auszug von der Seite", datei: "" },
 
   /* Bogenarten */
