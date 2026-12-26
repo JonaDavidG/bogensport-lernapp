@@ -19,7 +19,7 @@
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: [["name", "Titel"], ...]}  mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
-                           {vergleich: "Titel", symbole: [["Icon", "Name"], ...], mitte: 1}  Icons nebeneinander, "mitte" ist hervorgehoben
+                           {gross: "Nein,", zusatz: "..."}  großes Wort, der Zusatz steht darunter
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
@@ -114,9 +114,7 @@ var LEKTIONEN = [
     abschnitte: [
       { titel: "Ist Bogenschießen gefährlich?",
         text: [
-          { vergleich: "Verletzungsrisiko im Vergleich", symbole: [["gehen", "Spazieren"], ["zielscheibe", "Bogenschießen"], ["fisch", "Angeln"]], mitte: 1 },
-          "Nein. Beim Bogenschießen verletzt man sich nur selten: Das Risiko liegt zwischen Spazierengehen und Angeln.",
-          "Damit es so bleibt, gibt es ein paar einfache Regeln, die alle auf dem Platz kennen und immer einhalten. Sie sind schnell gelernt und werden bald zur Gewohnheit."] },
+          { gross: "Nein,", zusatz: "sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden." }] },
       { titel: "Die wichtigsten Regeln",
         text: [{ bild: "sicherStehen" }, { liste: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
