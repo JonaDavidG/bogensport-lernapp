@@ -514,7 +514,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .lernkarte .merkmal { flex: 1; display: grid; place-items: center; font-size: var(--fs-2); line-height: 1.35; font-weight: 700; text-wrap: balance; }
 .lernkarte .platzhalter { width: 100%; margin: 0; }
 .lernkarte .tipp { display: grid; justify-items: center; gap: .25rem; color: var(--grau); font-size: var(--fs-meta); }
-.lernkarte .tipp svg.ic { width: 2rem; height: 2rem; color: var(--blau); }
+.lernkarte .tipp svg.ic { width: 2rem; height: 2rem; }
 /* Lernkarte als eigener Abschnitt: größer, die Erklärung hat die Größe des Textes */
 .lernkarte.gross { height: 24rem; margin-bottom: 1rem; }
 .lernkarte.gross .merkmal { font-size: var(--fs-1); font-style: italic; line-height: 1.25; }
