@@ -509,7 +509,7 @@ var Uebungen = (function () {
       feld.innerHTML = '<p class="zaehler">' + gewusst + " von " + u.karten.length + " gewusst</p>" +
         '<button class="lernkarte" aria-label="Karte umdrehen"><span class="innen">' +
           // Ohne Foto steht vorn das Merkmal, sonst wäre der Name schon verraten
-          '<span class="vorn">' + (hatBild(k.bild) ? bild(k.bild) : '<span class="merkmal">' + k.merkmal + "</span>") + '<span class="tipp">Zum Umdrehen antippen</span></span>' +
+          '<span class="vorn">' + (hatBild(k.bild) ? bild(k.bild) : '<span class="merkmal">' + k.merkmal + "</span>") + '<span class="tipp">' + ICON.antippen + 'Zum Umdrehen antippen</span></span>' +
           '<span class="hinten" aria-hidden="true"><b>' + k.name + "</b>" + (hatBild(k.bild) ? "<span>" + k.merkmal + "</span>" : bild(k.bild)) + "</span>" +
         "</span></button>" +
         '<div class="karten-knoepfe" hidden><button class="knopf sekundaer" data-gewusst="nein">Noch mal zeigen</button>' +

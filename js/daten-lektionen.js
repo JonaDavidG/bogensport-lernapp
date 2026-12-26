@@ -223,14 +223,14 @@ var LEKTIONEN = [
   },
   {
     id: "fachbegriffe", titel: "Wichtige Fachbegriffe", untertitel: "Wörter, die du im Training oft hörst", bereich: "pfl",
-    ringe: [1, 4, 7, 10, 11],   // Einleitung, dann je 3 Lernkarten, dann die Übung (Wunsch J, 26.12.2026)
+    ringe: [1, 4, 8, 11, 12],   // Einleitung, dann 3, 4 und 3 Lernkarten, dann die Übung (Wunsch J, 26.12.2026)
     abschnitte: [
       { titel: "Warum Fachbegriffe?",
         text: [
           { bild: "training" },
           "Im Training fallen viele neue Wörter. Diese Fachsprache kann am Anfang verwirren, und man kann sich nicht alles gleich merken.",
-          "Lass uns deshalb die wichtigsten Fachbegriffe durchgehen.",
-          "Diese und viele weitere findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools.",
+          "Lass uns deshalb ein paar Fachbegriffe durchgehen.",
+          "Diese und viele weitere findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> bei den Tools.",
           "In den weiteren Lektionen lernst du nach und nach noch mehr Fachbegriffe kennen."
         ] },
       { titel: "Deine Ausrüstung", text: [],
@@ -243,8 +243,11 @@ var LEKTIONEN = [
         karte: { begriff: "Leitfeder", bild: "pfeilNocke",
           erklaerung: ["Diese Feder hat eine andere Farbe. Sie zeigt dir, wie herum der Pfeil auf die Sehne gehört."] } },
       { titel: "Dein Schuss", text: [],
-        karte: { begriff: "Ankern", bild: "schritt6",
+        karte: { begriff: "Ankern",
           erklaerung: ["Du ziehst die Hand immer bis zur gleichen Stelle im Gesicht, zum Beispiel zum Mundwinkel.", "Diese Stelle heißt Ankerpunkt."] } },
+      { titel: "Dein Schuss", text: [],
+        karte: { begriff: "Absetzen",
+          erklaerung: ["Du hast den Bogen schon ausgezogen, brichst den Schuss aber ab.", "Dafür führst du die Sehne langsam zurück, ohne den Pfeil abzuschießen."] } },
       { titel: "Dein Schuss", text: [],
         karte: { begriff: "Ablassen", bild: "schritt7",
           erklaerung: ["Du lässt die Sehne los, und der Pfeil fliegt.", "Man sagt auch „Lösen“."] } },
@@ -269,6 +272,7 @@ var LEKTIONEN = [
             ["Standhöhe", "Abstand vom Griff zur Sehne"],
             ["Leitfeder", "Zeigt, wie herum du den Pfeil einlegst"],
             ["Ankern", "Die Hand an dieselbe Stelle im Gesicht ziehen"],
+            ["Absetzen", "Den Schuss langsam abbrechen"],
             ["Ablassen", "Die Finger entspannen, der Pfeil fliegt los"],
             ["Nachhalten", "Nach dem Schuss kurz so stehen bleiben"],
             ["Verreißen", "Ein Ruck, und der Schuss geht daneben"],

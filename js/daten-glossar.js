@@ -1,7 +1,7 @@
 /*
   Inhalte: Glossar
   ----------------
-  214 Begriffe in 11 Kategorien, übernommen aus der Begriffsliste vom 22.12.2026.
+  215 Begriffe in 11 Kategorien, übernommen aus der Begriffsliste vom 22.12.2026, „Absetzen“ ergänzt am 26.12.2026.
   Je Zeile: begriff, erklaerung, quelle (Fundstelle, wird in der App nicht angezeigt).
 
   Kürzel der Fundstellen:
@@ -185,6 +185,7 @@ var GLOSSAR = [
     { begriff: "Ankerpunkt (Anker)", erklaerung: "Immer gleicher Punkt im Gesicht, an dem die Zughand im Vollauszug liegt.", quelle: "F&A S. 97, 140; WA S. 25" },
     { begriff: "Mundwinkelanker, Seitenanker", erklaerung: "Mundwinkelanker: Zeige- oder Mittelfinger liegt im Mundwinkel, reicht für den Anfang. Seitenanker: zusätzliche Kontaktpunkte an Wangen- und Kieferknochen.", quelle: "F&A S. 97–98" },
     { begriff: "Lösen (Abzug, Ablass)", erklaerung: "Loslassen der Sehne für den Schuss. Die Finger entspannen sich, die Sehne drückt sie zur Seite.", quelle: "F&A S. 99, 140; WA S. 28" },
+    { begriff: "Absetzen", erklaerung: "Den Schuss bei ausgezogenem Bogen kontrolliert abbrechen: Die Sehne langsam zurückführen, ohne den Pfeil abzuschießen.", quelle: "WA S. 28 (Let down)" },
     { begriff: "Nachhalten", erklaerung: "Die Haltung nach dem Lösen beibehalten, bis der Pfeil im Ziel steckt.", quelle: "F&A S. 100, 104; WA S. 27" },
     { begriff: "Rückenspannung", erklaerung: "Den Bogen vor allem mit den Rückenmuskeln ausziehen, Schulterblätter zusammen, nicht mit den Armen.", quelle: "F&A S. 95, 104" },
     { begriff: "T-Stellung", erklaerung: "Im Vollauszug bildet die Linie von der Bogenhand bis zum Ellbogen des Zugarms mit der Wirbelsäule ein T.", quelle: "F&A S. 96" },

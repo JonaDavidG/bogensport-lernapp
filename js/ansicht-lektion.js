@@ -156,7 +156,7 @@ var AnsichtLektion = (function () {
   /* Eine Lernkarte als eigener Abschnitt: vorn der Begriff, hinten die Erklärung. Antippen dreht sie um. */
   function lernkarte(k) {
     return '<button class="lernkarte gross"><span class="innen">' +
-      '<span class="vorn"><span class="merkmal">' + k.begriff + '</span><span class="tipp">Zum Umdrehen antippen</span></span>' +
+      '<span class="vorn"><span class="merkmal">' + k.begriff + '</span><span class="tipp">' + ICON.antippen + 'Zum Umdrehen antippen</span></span>' +
       '<span class="hinten" aria-hidden="true">' + (k.bild ? bild(k.bild) : "") + "<b>" + k.begriff + "</b>" +
         k.erklaerung.map(function (satz) { return "<span>" + satz + "</span>"; }).join("") + "</span>" +
       "</span></button>";
