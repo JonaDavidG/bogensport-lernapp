@@ -291,8 +291,8 @@ var LEKTIONEN = [
           { liste: ["Langbogen", "Recurvebogen", "Compoundbogen"] },
           "Es gibt natürlich noch viele weitere Bögen. Die Reiterbögen der Mongolen sind zum Beispiel sehr kurz. Der Bogen für das japanische Kyudo ist dagegen meist länger als 2&nbsp;m.",
           { zwischentitel: "Bögen im Wettkampf" },
-          "Bei Turnieren treten nur ähnliche Bögen gegeneinander an. Der Deutsche Schützenbund (DSB) hat dafür drei Klassen: Recurve, Compound und Blankbogen.",
-          "Bei 3D-Turnieren kommen noch Langbogen und Traditioneller Bogen dazu."] },
+          "Bei Turnieren treten nur ähnliche Bögen gegeneinander an. So bleibt der Wettkampf fair, und die Ergebnisse lassen sich vergleichen.",
+          "Deshalb sind die Bögen in verschiedene Kategorien eingeteilt."] },
       { titel: "Langbogen",
         text: [{ bild: "langbogen" },
           "Der Langbogen ist einfach gebaut und oft etwa so groß wie du. Die Sehne berührt ihn nur an den beiden Enden.",
@@ -319,21 +319,18 @@ var LEKTIONEN = [
         text: [],
         // Die Fragen nennen den Bogen nicht: Man muss ihn im Bild erkennen, um die Antwort zu wissen (Wunsch J, 26.12.2026)
         uebung: { art: "Fragen zum Bild", aufgabe: "Schau dir den Bogen an und beantworte die Frage.", fragen: [
-          { bild: "langbogen", frage: "Wo wurde dieser Bogen berühmt?",
-            antworten: ["In den 1960er-Jahren in den USA", "Im Mittelalter in England", "Bei den Reitern der Mongolen"], richtig: "Im Mittelalter in England",
+          { bild: "langbogen", frage: "Wann und wo wurde dieser Bogen berühmt?",
+            antworten: ["In der Steinzeit in Dänemark", "Im Mittelalter in England", "Bei den Reitern der Mongolen"], richtig: "Im Mittelalter in England",
             erklaerung: "Das ist ein Langbogen. In England war er meist aus Eibenholz." },
           { bild: "recurve", frage: "Was bedeutet der Name dieses Bogens?",
             antworten: ["Zusammengesetzt", "Lang und gerade", "Zurückgebogen"], richtig: "Zurückgebogen",
             erklaerung: "Das ist ein Recurvebogen. Seine Enden biegen sich nach vorne, zum Ziel hin." },
           { bild: "compound", frage: "Was ist an diesem Bogen besonders?",
-            antworten: ["Im vollen Auszug hältst du nur noch wenig Kraft", "Die Sehne berührt ihn nur an den beiden Enden", "Er wird schon seit dem Mittelalter gebaut"], richtig: "Im vollen Auszug hältst du nur noch wenig Kraft",
+            antworten: ["Im vollen Auszug hältst du nur noch wenig Kraft", "Sein Name bedeutet „zurückgebogen“", "Er wird schon seit dem Mittelalter gebaut"], richtig: "Im vollen Auszug hältst du nur noch wenig Kraft",
             erklaerung: "Das ist ein Compoundbogen. Die Rollen nehmen dir Arbeit ab." },
           { bild: "olympisch", frage: "Was hat dieser Bogen, das ein Blankbogen nicht hat?",
             antworten: ["Rollen an den Wurfarmen", "Gebogene Enden", "Visier und lange Stabilisatoren"], richtig: "Visier und lange Stabilisatoren",
-            erklaerung: "Das ist ein olympischer Recurve. Die Stabilisatoren halten ihn ruhig." },
-          { bild: "blankbogen", frage: "In welcher Klasse startet dieser Bogen beim DSB?",
-            antworten: ["Recurve", "Blankbogen", "Compound"], richtig: "Blankbogen",
-            erklaerung: "Er hat gebogene Enden, aber kein Visier und keine langen Stabilisatoren." }
+            erklaerung: "Das ist ein olympischer Recurve. Die Stabilisatoren halten ihn ruhig." }
         ] } }
     ]
   },
