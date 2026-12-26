@@ -262,7 +262,7 @@ var LEKTIONEN = [
           erklaerung: ["Eine Runde mit 3 oder 6 Pfeilen. Danach holen alle ihre Pfeile."] } },
       { titel: "Treffer und Wertung", text: [],
         karte: { begriff: "M und X",
-          erklaerung: ["So schreibst du besondere Schüsse auf den Wertungszettel.", "<b>M:</b> Fehlschuss, 0 Punkte", "<b>X:</b> Treffer ganz in der Mitte, 10 Punkte"] } },
+          erklaerung: ["So schreibst du besondere Schüsse auf den Wertungszettel.", "<b>M:</b> Fehlschuss, 0&nbsp;Punkte", "<b>X:</b> Treffer ganz in der Mitte, 10&nbsp;Punkte"] } },
       { titel: "Was gehört zusammen?",
         text: [],
         uebung: { art: "Zuordnung", aufgabe: "Verbinde jeden Begriff mit der passenden Erklärung.",
@@ -277,8 +277,8 @@ var LEKTIONEN = [
             ["Nachhalten", "Nach dem Schuss kurz so stehen bleiben"],
             ["Verreißen", "Ein Ruck, und der Schuss geht daneben"],
             ["Passe", "Eine Runde mit 3 oder 6 Pfeilen"],
-            ["M", "Fehlschuss, 0 Punkte"],
-            ["X", "Ganz in der Mitte, 10 Punkte"]
+            ["M", "Fehlschuss, 0&nbsp;Punkte"],
+            ["X", "Ganz in der Mitte, 10&nbsp;Punkte"]
           ] } }
     ]
   },

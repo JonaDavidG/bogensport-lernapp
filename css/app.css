@@ -492,6 +492,8 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 /* Nummer auf der Ecke, damit sich der Text nicht verschiebt */
 .zuordnung button, .wort { position: relative; }
 .paar-nr { position: absolute; top: -.625rem; left: -.625rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--gruen); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1; }
+/* Falsches Paar: rotes ✗ auf der Ecke, damit es nicht nur an der Farbe zu erkennen ist */
+.zuordnung .ist-falsch::after { content: "✗"; position: absolute; top: -.625rem; left: -.625rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--rot); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1; }
 .zieh-kopie { position: fixed; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font-weight: 700; line-height: 1.25; rotate: -2.5deg; box-shadow: 0 12px 24px rgba(0, 0, 0, .28); }
 .wird-gezogen { opacity: .35; }
 .beschriften { position: relative; margin: 0 auto 1rem; }

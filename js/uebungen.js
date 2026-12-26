@@ -82,8 +82,9 @@ var Uebungen = (function () {
   }
   var KNOPF = '<div class="uebung-knopf"></div>';
 
-  /* So weit scrollen, dass das Element ganz zu sehen ist */
+  /* So weit scrollen, dass das Element ganz zu sehen ist (nicht beim Zuordnen, Wunsch J, 26.12.2026) */
   function zeigeGanz(element) {
+    if (element.closest(".ohne-scrollen")) return;
     var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     element.scrollIntoView({ block: "nearest", behavior: ruhig ? "auto" : "smooth" });
   }
@@ -441,6 +442,7 @@ var Uebungen = (function () {
   /* ---------- 4. Zuordnung ---------- */
 
   FORMATE["Zuordnung"] = function (feld, u) {
+    feld.classList.add("ohne-scrollen");   // beim Antippen bleibt die Seite stehen
     var JE_RUNDE = 4;      // mehr Paare passen nicht auf einen Blick auf das Handy
     var paare = gemischt(u.paare).slice(0, u.anzahl);   // "anzahl": nur so viele Paare, jedes Mal andere
     var runden = Math.ceil(paare.length / JE_RUNDE);
