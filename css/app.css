@@ -326,10 +326,11 @@ p, li, dd { text-wrap: pretty; }
 /* Großes Icon unten rechts, der Rand der Karte schneidet es ab */
 .werkzeug .hintergrund { position: absolute; right: -5.5rem; bottom: -5.5rem; color: var(--blau-hauch); pointer-events: none; }
 .werkzeug .hintergrund svg.ic { display: block; width: 14rem; height: 14rem; }
-.werkzeug .hintergrund.entfernungen { right: -7rem; bottom: -7.5rem; }                       /* nur das obere linke Viertel der Scheibe */
+.werkzeug .hintergrund.entfernungen { right: -7rem; bottom: -6.875rem; }                     /* Pfeil rechts steht frei zwischen Ring und Mitte */
 .werkzeug .hintergrund.entfernungen svg.ic { width: 16rem; height: 16rem; }
-.werkzeug .hintergrund.glossar { right: -3.5rem; }                                             /* Zeilen der rechten Seite bleiben sichtbar */
-.werkzeug .hintergrund.spinewert { right: -1.25rem; bottom: -5.125rem; }                          /* Spitze sichtbar, Federn angeschnitten */
+.werkzeug .hintergrund.checkliste { right: -6.125rem; }
+.werkzeug .hintergrund.glossar { right: -3.5rem; transform: scaleX(-1); }                       /* gespiegelt: leere Buchseite hinter dem Pfeil rechts */
+.werkzeug .hintergrund.spinewert { right: -1.25rem; bottom: -3.875rem; }                          /* Spitze endet über dem Pfeil rechts */
 .werkzeug .txt { flex: 1; }
 .werkzeug .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.25; display: block; margin-bottom: .25rem; }
 .werkzeug .unter { color: var(--grau); font-size: var(--fs-meta); }
@@ -384,7 +385,8 @@ h2.verband { margin: 1.5rem 0 .5rem; }
 .ergebnis dd { margin: 0; font-weight: 700; }
 
 /* Der Spinewert-Rechner ist eine eigene Seite und wird in den Inhaltsbereich eingebettet */
-main.eingebettet { padding: 0; overflow: hidden; }
+main.eingebettet { position: relative; padding: 0; overflow: hidden; }
+.wischrand { position: absolute; top: 0; bottom: 0; left: 0; width: 24px; } /* so breit wie RAND in js/wischen.js */
 main.eingebettet iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Lektion ---------- */

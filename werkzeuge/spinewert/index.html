@@ -10,6 +10,10 @@
     // eigener Zurück-Link entfällt, dunkler Modus wird übernommen.
     if (location.hash.indexOf("#in-app") === 0) document.documentElement.classList.add("in-app");
     if (location.hash === "#in-app-dunkel") document.documentElement.dataset.modus = "dunkel";
+    // Scrollt man ganz am linken Rand, meldet die App den Weg (js/wischen.js)
+    window.addEventListener("message", function (e) {
+      if (e.source === window.parent && e.data && typeof e.data.scrolle === "number") window.scrollBy({ top: e.data.scrolle, behavior: "instant" });
+    });
   </script>
 </head>
 <body>

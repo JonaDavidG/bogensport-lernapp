@@ -23,7 +23,7 @@ var App = {
 
   /* Zustand, der nur während der Sitzung gilt (nicht gespeichert) */
   auswahl: null,          // auf dem Lernpfad ausgewählte Lektion (id)
-  letzterTab: "lernpfad", // wohin "Zurück" aus Lektion/Einstellungen führt
+  letzterTab: "lernpfad", // wohin "Zurück" aus einer Lektion oder einem Tool führt
   offeneKlappen: {},      // aufgeklappte Bereiche im Tab Fortschritt / Einstellungen
   suchbegriff: "",
   aktuelleAnsicht: null,  // gerade gezeigte Ansicht (erster Teil der Adresse)
@@ -93,11 +93,16 @@ App.scheibeMitZahl = function (lektion, groesse) {
 
 /* Kopfzeile: optional Zurück-Knopf, in der Mitte z. B. der Titel eines Tabs, rechts immer das Zahnrad (außer in den Einstellungen) */
 App.setzeKopf = function (mitZurueck, mitte) {
+  var ziel = App.zurueckZiel();
   App.kopf.className = "kopf";
   App.kopf.innerHTML =
-    (mitZurueck ? '<a class="symbolknopf links" href="#' + App.letzterTab + '" aria-label="Zurück">' + ICON.links + "</a>" : "") +
+    (mitZurueck ? '<a class="symbolknopf links" href="' + ziel + '" aria-label="Zurück">' + ICON.links + "</a>" : "") +
     (mitte || '<span class="platz"></span>') +
-    (location.hash === "#einstellungen" ? "" : '<a class="symbolknopf" href="#einstellungen" aria-label="Einstellungen">' + ICON.zahnrad + "</a>");
+    (App.aktuelleAnsicht === "einstellungen" ? "" : '<a class="symbolknopf" href="#einstellungen" aria-label="Einstellungen">' + ICON.zahnrad + "</a>");
+  if (mitZurueck) App.kopf.querySelector(".links").addEventListener("click", function (e) {
+    e.preventDefault();
+    App.zurueckZu(ziel);
+  });
 };
 
 App.setzeFuss = function (html) {
@@ -164,6 +169,16 @@ App.ersetze = function (adresse) {
   history.replaceState(history.state, "", adresse);
   App.adresse = adresse;
   App.zeige();
+};
+
+/*
+  Wohin führen Zurück-Pfeil und Zurückwischen?
+  Einstellungen: dorthin, wo man das Zahnrad angetippt hat (auch mitten in eine Lektion oder ein Tool).
+  Lektion und Tool: zum Tab, von dem aus man sie geöffnet hat.
+*/
+App.zurueckZiel = function () {
+  var vorher = history.state && history.state.vorher;
+  return App.aktuelleAnsicht === "einstellungen" && vorher ? vorher : "#" + App.letzterTab;
 };
 
 /* Zurück zu einer Adresse. Liegt sie im Verlauf direkt davor, geht der Browser wirklich zurück. */

@@ -4,7 +4,7 @@
   Die Geste beginnt immer ganz außen am Rand, die Seiten folgen dem Finger:
   - vom rechten Rand zur Mitte: Der nächste Tab legt sich über den aktuellen.
   - vom linken Rand zur Mitte:  Die aktuelle Seite gleitet nach rechts weg, darunter liegt die vorherige
-    (Tabs: der Tab links daneben, Lektion: immer der Tab, von dem aus man sie geöffnet hat).
+    (Tabs: der Tab links daneben, Lektion, Tool und Einstellungen: dasselbe Ziel wie der Zurück-Pfeil oben links).
   Lässt man zu früh los, gleitet alles zurück und nichts ändert sich.
   Alles geht weiterhin auch mit den Knöpfen.
 
@@ -25,7 +25,7 @@ var Wischen = (function () {
   function zielAdresse(richtung) {
     var tab = TABS.indexOf(App.aktuelleAnsicht);
     if (tab >= 0) return TABS[tab + richtung] ? "#" + TABS[tab + richtung] : "";
-    return richtung === -1 ? "#" + App.letzterTab : "";   // aus der Lektion hinaus
+    return richtung === -1 ? App.zurueckZiel() : "";   // aus Lektion, Tool oder Einstellungen hinaus
   }
 
   /* ---------- Finger ---------- */
@@ -38,7 +38,7 @@ var Wischen = (function () {
     var links = t.clientX - app.left < RAND, rechts = app.right - t.clientX < RAND;
     finger = null;
     if (e.target.closest(".dialog, input")) return;
-    if (!(links && (istTab || App.aktuelleAnsicht === "lektion")) && !(rechts && istTab)) return;
+    if (!links && !(rechts && istTab)) return;
 
     // Am Rand hat der iPhone-Browser eine eigene Zurück-Geste. preventDefault schaltet sie für diese Berührung ab,
     // leider auch das Antippen und Scrollen. Beides machen wir deshalb unten selbst.
@@ -56,11 +56,17 @@ var Wischen = (function () {
       finger.art = Math.abs(t.clientY - finger.y) > Math.abs(x) ? "scrollen" : "wischen";
       if (finger.art === "wischen") starteGeste(finger.richtung);
     }
-    if (finger.art === "scrollen") App.inhalt.scrollTop -= t.clientY - finger.letztesY;
+    if (finger.art === "scrollen") scrolle(finger.letztesY - t.clientY);
     if (finger.art === "wischen" && geste) schiebe(x / geste.breite);
     // Tempo in Pixeln je Millisekunde, positiv = zur Mitte
     if (e.timeStamp > finger.zeit) finger.tempo = (t.clientX - finger.letztesX) * -finger.richtung / (e.timeStamp - finger.zeit);
     finger.letztesX = t.clientX; finger.letztesY = t.clientY; finger.zeit = e.timeStamp;
+  }
+
+  function scrolle(weg) {
+    App.inhalt.scrollTop += weg;
+    var seite = App.inhalt.querySelector("iframe");   // eingebettetes Tool: Es scrollt selbst, wir sagen ihm nur, wie weit
+    if (seite) seite.contentWindow.postMessage({ scrolle: weg }, "*");
   }
 
   function ende(e) {
@@ -125,7 +131,7 @@ var Wischen = (function () {
     g.alt.remove();
     raeumeAuf(g.neu);
     App.schonGezeigt = g.ziel;            // die Ansicht steht schon, der Router soll sie nicht noch einmal zeichnen
-    if (g.vorher.ansicht === "lektion") App.zurueckZu(g.ziel);
+    if (TABS.indexOf(g.vorher.ansicht) < 0) App.zurueckZu(g.ziel);
     else location.hash = g.ziel;
   }
 

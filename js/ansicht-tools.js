@@ -52,7 +52,8 @@ var AnsichtTools = (function () {
     if (w.adresse) {
       var dunkel = Speicher.einstellung("modus") === "dunkel" ? "-dunkel" : "";
       App.inhalt.className = "eingebettet";
-      App.inhalt.innerHTML = '<iframe src="' + w.adresse + "#in-app" + dunkel + '" title="' + w.name + '"></iframe>';
+      App.inhalt.innerHTML = '<iframe src="' + w.adresse + "#in-app" + dunkel + '" title="' + w.name + '"></iframe>' +
+        '<div class="wischrand"></div>'; // Berührungen im iframe bemerkt die App nicht, deshalb liegt am linken Rand ein Streifen darüber (js/wischen.js)
       return;
     }
     App.inhalt.innerHTML = App.titel(w.name) + '<div class="platzhalter">Werkzeug „' + w.name + "“<br>folgt</div>";
