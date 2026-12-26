@@ -22,7 +22,7 @@ var AnsichtLektion = (function () {
       "<span>Abschnitt " + nr + " von 5</span></div>");
     App.kopf.classList.add("lektion");
 
-    if (l.grosserText) App.inhalt.classList.add("grosser-text");
+    App.inhalt.classList.add("grosser-text");
     App.inhalt.innerHTML =
       '<p class="kicker">' + App.bereichName(l.bereich) + "</p>" +
       App.titel(l.titel) +
@@ -119,9 +119,7 @@ var AnsichtLektion = (function () {
   function absatz(a) {
     if (a.zwischentitel) return "<h3>" + a.zwischentitel + "</h3>";
     if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
-    if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (b) {
-      return "<figure>" + bild(b[0]) + "<figcaption>" + b[1] + "</figcaption></figure>";
-    }).join("") + "</div>";
+    if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
     if (a.pfiffe) return '<div class="pfiffe">' + a.pfiffe.map(function (p) {
       return '<button data-pfiffe="' + p.anzahl + '">' + ICON.tonAn + "<span><b>" + p.name + ":</b> " + p.text + "</span></button>";

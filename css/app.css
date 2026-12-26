@@ -223,7 +223,8 @@ p, li, dd { text-wrap: pretty; }
 .knopf:disabled { opacity: .4; cursor: default; }
 /* Lernpfad: Über dem Knopf steht die Lektion, im Knopf nur die Aktion.
    Die Zeile ist so groß wie die Lektionsnamen auf dem Pfad. */
-.naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-3); line-height: 1.25; text-wrap: balance; }
+.naechste-lektion { margin: 0 0 .75rem; text-align: center; font-size: var(--fs-2); line-height: 1.25; text-wrap: balance; }
+.naechste-lektion b { display: block; } /* Name immer in eigener Zeile, so bleibt die Knopfleiste gleich hoch */
 /* Pillenform wie der aktive Tab. Feste Breite, damit der Knopf bei allen vier Beschriftungen gleich groß bleibt. */
 .naechste-lektion + .knopf { font-size: var(--fs-2); width: 17rem; max-width: 100%; margin: 0 auto; border-radius: 999px; }
 /* Pfeil ➤ neben dem Text */
@@ -280,7 +281,7 @@ p, li, dd { text-wrap: pretty; }
 .station.links .etikett { align-items: flex-end; text-align: right; transform-origin: right center; }
 .station .etikett .name,
 .station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.station .etikett .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.2; }
+.station .etikett .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.2; }
 .station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
 /* Ausgewählte Lektion: blauer Glow nach außen, gleiche Farbe wie der Knopf unten.
    Der Name der Lektion steht zusätzlich im Knopf, die Farbe ist also nicht die einzige Information. */
@@ -391,6 +392,7 @@ main.eingebettet iframe { display: block; width: 100%; height: 100%; border: 0; 
 
 /* ---------- Lektion ---------- */
 .lektion-status { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: var(--fs-meta); color: var(--grau); font-weight: 700; }
+.lektion-nav .knopf, .abschluss-knoepfe .knopf { font-size: var(--fs-2); }
 .lektion-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
 /* Abschluss einer Lektion: große Zielscheibe, Lob und zwei Knöpfe untereinander */
@@ -561,7 +563,8 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .bild img { display: block; width: 100%; height: auto; }
 .bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
 
-/* Probe: Lektion mit größerem Text. Es bleiben drei Größen: Titel 32, Text und Überschriften 20, Nebentext 14 px */
+/* Lektionen (Wunsch J, 26.12.2026): Text so groß wie die Überschriften.
+   Es bleiben drei Größen: Titel 32, Text und Überschriften 20, Nebentext 14 px */
 .grosser-text { --fs-text: var(--fs-2); --fs-3: var(--fs-2); font-size: var(--fs-text); line-height: 1.4; }
 
 /* Knopf zu einer anderen Webseite */
@@ -571,10 +574,8 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 
 /* Mehrere kleine Bilder, je zwei nebeneinander */
 .bilderreihe { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
-.bilderreihe figure { margin: 0; }
 .bilderreihe .platzhalter, .bilderreihe img { width: 100%; aspect-ratio: 4 / 3; min-height: 0; margin: 0; padding: .5rem; font-size: var(--fs-meta); }
 .bilderreihe img { display: block; padding: 0; object-fit: cover; border-radius: var(--radius); }
-.bilderreihe figcaption { margin-top: .25rem; font-weight: 700; text-align: center; }
 
 /* ---------- Einstellungen ---------- */
 .gruppe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: .5rem; }
@@ -640,6 +641,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 
 /* Sehr schmale Handys: kleinere Titel und Abstände, damit auch lange Wörter ganz in eine Zeile passen */
 @media (max-width: 359px) {
-  :root { --fs-1: 1.625rem; }
+  :root { --fs-1: 1.625rem; --fs-2: 1.125rem; }
+  .station .etikett .name { font-size: var(--fs-3); }
   .klappe > button, .zeile, .werkzeug, .gruppe .eintrag { gap: .5rem; }
 }

@@ -13,11 +13,11 @@
     abschnitte genau 5 Abschnitte, jeder mit:
                  titel   Überschrift
                  text    Liste von Bausteinen:
-                           "Text"                     ein Absatz
+                           "Text"                     ein Absatz (lange Texte auf mehrere Absätze verteilen)
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
                            {zwischentitel: "..."}     kleine Überschrift
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
-                           {bilder: [["name", "Titel"], ...]}  mehrere kleine Bilder nebeneinander
+                           {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
                            {pfiffe: [...]}            Pfiffsignale zum Anhören
                  bild    (optional) Beschreibung eines Platzhalterbilds
@@ -58,15 +58,16 @@ var RECURVE_TEILE = {
 var LEKTIONEN = [
   {
     id: "arten", titel: "Arten des Bogensports", untertitel: "Arten des Bogenschießens im Überblick", bereich: "umg",
-    grosserText: true, // Probe, siehe Lektion "Sicher schießen"
     abschnitte: [
       { titel: "Viele Wege zum Bogensport",
-        text: [{ bilder: [["halle", "Halle"], ["freien", "Im Freien"], ["feld", "Feldbogen"], ["tier", "3D"]] },
-          "Bogenschießen ist viel abwechslungsreicher, als die meisten denken: Man kann drinnen oder draußen schießen, im Wettkampf oder einfach in der Freizeit, allein oder mit anderen. Du musst dich am Anfang nicht festlegen. Probier ruhig verschiedene Arten aus und finde heraus, was dir am meisten Spaß macht."] },
+        text: [{ bilder: ["halle", "freien", "feld", "tier"] },
+          "Bogenschießen ist viel abwechslungsreicher, als die meisten denken: Man kann drinnen oder draußen schießen, im Wettkampf oder einfach in der Freizeit, allein oder mit anderen.",
+          "Du musst dich am Anfang nicht festlegen. Probier ruhig verschiedene Arten aus und finde heraus, was dir am meisten Spaß macht."] },
       { titel: "Scheibenschießen",
         text: [
           { bild: "freien" },
-          "Diese Art kennst du vielleicht von den Olympischen Spielen. Du schießt auf eine Zielscheibe mit verschiedenfarbigen Ringen. Das Ziel steht in einer festen, bekannten Entfernung.",
+          "Diese Art kennst du vielleicht von den Olympischen Spielen. Du schießt auf eine Zielscheibe mit verschiedenfarbigen Ringen.",
+          "Das Ziel steht in einer festen, bekannten Entfernung.",
           "Im Verein schießt du meist auf Ringscheiben: im Winter in der Halle, im Sommer draußen.",
           { liste: [
             "<b>Halle:</b> meist 18 m, eine kleine Scheibe (z. B. 40 cm) und 3 Pfeile pro Durchgang. Einen Durchgang nennt man <b>Passe</b>.",
@@ -75,8 +76,10 @@ var LEKTIONEN = [
           "Für Kinder gibt es kürzere Entfernungen und größere Scheiben."
         ] },
       { titel: "Feldbogen",
-        text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben. Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst.",
-          "Im Gelände kommt die Steigung dazu: Du schießt mal mehr, mal weniger steil nach oben oder nach unten. Das musst du auch beim Zielen beachten: Bergauf und bergab zielst du etwas tiefer als auf der Ebene, weil der waagerechte Weg zum Ziel kürzer ist."] },
+        text: [{ bild: "feld" }, "Beim Feldbogen läufst du mit einer kleinen Gruppe eine Strecke durch die Natur und schießt unterwegs auf Scheiben.",
+          "Manche Entfernungen sind angegeben, andere musst du selbst schätzen. Gewertet wird, wie genau du triffst.",
+          "Im Gelände kommt die Steigung dazu: Du schießt mal mehr, mal weniger steil nach oben oder nach unten.",
+          "Das musst du auch beim Zielen beachten: Bergauf und bergab zielst du etwas tiefer als auf der Ebene, weil der waagerechte Weg zum Ziel kürzer ist."] },
       { titel: "3D-Schießen",
         text: [
           { bild: "tier" },
@@ -111,7 +114,6 @@ var LEKTIONEN = [
   },
   {
     id: "sicherheit", titel: "Sicher schießen", untertitel: "Sicherer Umgang mit Pfeil und Bogen", bereich: "sic",
-    grosserText: true, // Probe (Wunsch J, 26.12.2026): Text so groß wie die Zwischenüberschrift, bisher nur in den Lektionen 1 und 2
     abschnitte: [
       { titel: "Ist Bogenschießen gefährlich?",
         text: ["Ein ganz klares <b>NEIN.</b><br>Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
@@ -144,7 +146,8 @@ var LEKTIONEN = [
             "<b>Nie weiter ziehen als vorgesehen</b> und nicht lange im vollen Auszug bleiben. Sonst ermüdet vor allem ein Holzbogen und kann brechen."
           ] },
           { zwischentitel: "Versicherung" },
-          "In Deutschland gilt der Bogen als Sportgerät und nicht als Waffe. Eine private Haftpflichtversicherung ist keine gesetzliche Pflicht, aber sehr sinnvoll. Bei Turnieren und auf Parcours wird sie verlangt."
+          "In Deutschland gilt der Bogen als Sportgerät und nicht als Waffe.",
+          "Eine private Haftpflichtversicherung ist keine gesetzliche Pflicht, aber sehr sinnvoll. Bei Turnieren und auf Parcours wird sie verlangt."
         ] },
       { titel: "Finde den Fehler",
         text: ["In jedem Bild macht jemand etwas falsch. Findest du alle vier Fehler?"],
@@ -169,7 +172,8 @@ var LEKTIONEN = [
     id: "verhalten", titel: "Regeln am Schießplatz", untertitel: "Verhalten auf dem Schießplatz", bereich: "umg",
     abschnitte: [
       { titel: "Auf dem Schießplatz",
-        text: ["Jeder Schießplatz hat eine Schießlinie, auf der alle stehen, während sie schießen. Niemand steht davor oder dahinter. So bleibt der Bereich vor der Linie frei, und jeder weiß, wo gerade Pfeile fliegen.",
+        text: ["Jeder Schießplatz hat eine Schießlinie, auf der alle stehen, während sie schießen. Niemand steht davor oder dahinter.",
+          "So bleibt der Bereich vor der Linie frei, und jeder weiß, wo gerade Pfeile fliegen.",
           { bild: "schiessplatz" }] },
       { titel: "Regeln an der Schießlinie",
         text: [{ liste: [
@@ -180,7 +184,8 @@ var LEKTIONEN = [
           "Hinter einem Pfeilfang hat niemand etwas zu suchen. Auch ein Netz hält nicht jeden Pfeil auf."
         ] }] },
       { titel: "Warnruf",
-        text: ["Ruft jemand „Halt“ oder „Stopp“, hört sofort jeder auf zu schießen, auch wenn nur noch ein Pfeil übrig ist. Nimm den Pfeil von der Sehne und senke den Bogen."] },
+        text: ["Ruft jemand „Halt“ oder „Stopp“, hört sofort jeder auf zu schießen, auch wenn nur noch ein Pfeil übrig ist.",
+          "Nimm den Pfeil von der Sehne und senke den Bogen."] },
       { titel: "Signale an der Schießlinie",
         text: [
           "Bei Turnieren regelt die Schießleitung das Schießen mit Pfiffen, und viele Vereine nutzen die gleichen Zeichen. Tippe auf ein Signal, um es anzuhören.",
@@ -204,7 +209,8 @@ var LEKTIONEN = [
     id: "fachbegriffe", titel: "Wichtige Fachbegriffe", untertitel: "Wörter, die du im Training oft hörst", bereich: "pfl",
     abschnitte: [
       { titel: "Warum Fachbegriffe?",
-        text: ["Im Training fallen viele neue Wörter, und am Anfang klingt manches wie eine Geheimsprache. Wenn du die wichtigsten Begriffe kennst, verstehst du deinen Trainer schneller und kannst gezielter nachfragen.",
+        text: ["Im Training fallen viele neue Wörter, und am Anfang klingt manches wie eine Geheimsprache.",
+          "Wenn du die wichtigsten Begriffe kennst, verstehst du deinen Trainer schneller und kannst gezielter nachfragen.",
           "Alle Begriffe findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."] },
       { titel: "Rund um den Bogen",
         text: [{ liste: [
@@ -251,20 +257,24 @@ var LEKTIONEN = [
     id: "bogenarten", titel: "Bogenarten", untertitel: "Recurve, Compound, Blank- und Langbogen", bereich: "aus",
     abschnitte: [
       { titel: "Drei Grundtypen",
-        text: ["Es gibt unzählige Bögen und noch mehr Namen dafür. Fast alle lassen sich aber auf drei Grundtypen zurückführen, die du an ihrer Form und an der Sehne erkennst. Wer diese drei kennt, findet sich auf jedem Schießplatz schnell zurecht.",
+        text: ["Es gibt unzählige Bögen und noch mehr Namen dafür. Fast alle lassen sich aber auf drei Grundtypen zurückführen, die du an ihrer Form und an der Sehne erkennst.",
+          "Wer diese drei kennt, findet sich auf jedem Schießplatz schnell zurecht.",
           { zwischentitel: "Langbogen" },
           { bild: "langbogen" },
-          "Er ist einfach gebaut und etwa so groß wie du. Die Sehne berührt den Bogen nur an den beiden Enden. Ein Langbogen schießt angenehm leise, braucht aber viel Übung."] },
+          "Er ist einfach gebaut und etwa so groß wie du. Die Sehne berührt den Bogen nur an den beiden Enden.",
+          "Ein Langbogen schießt angenehm leise, braucht aber viel Übung."] },
       { titel: "Recurvebogen",
         text: [{ bild: "recurve" },
-          "Bei ihm sind die Enden der Wurfarme nach vorne gebogen, und die Sehne liegt dort ein Stück auf. Dadurch gibt der Bogen seine Kraft besser an den Pfeil ab. Ein moderner Recurve verzeiht viele Fehler und eignet sich deshalb gut für den Einstieg.",
+          "Bei ihm sind die Enden der Wurfarme nach vorne gebogen, und die Sehne liegt dort ein Stück auf. Dadurch gibt der Bogen seine Kraft besser an den Pfeil ab.",
+          "Ein moderner Recurve verzeiht viele Fehler und eignet sich deshalb gut für den Einstieg.",
           { liste: [
             "<b>Olympischer Recurve:</b> mit Mittelteil aus Metall, Visier und langen Stangen (Stabilisatoren). Nur dieser Bogen ist bei Olympia erlaubt.",
             "<b>Take-Down (TD):</b> ein Bogen aus drei Teilen. Wirst du stärker, tauschst du einfach die Wurfarme aus."
           ] }] },
       { titel: "Compoundbogen",
         text: [{ bild: "compound" },
-          "Du erkennst ihn an den Rollen an den kurzen Wurfarmen. Sie wirken wie ein Flaschenzug: Im vollen Auszug musst du nur noch wenig Kraft halten. Der Pfeil fliegt dadurch sehr schnell. Gelöst wird meist mit einem mechanischen Lösegerät, dem Release.",
+          "Du erkennst ihn an den Rollen an den kurzen Wurfarmen. Sie wirken wie ein Flaschenzug: Im vollen Auszug musst du nur noch wenig Kraft halten.",
+          "Der Pfeil fliegt dadurch sehr schnell. Gelöst wird meist mit einem mechanischen Lösegerät, dem Release.",
           { zwischentitel: "Weitere Bögen" },
           { liste: [
             "<b>Primitiv- oder Holzbogen:</b> aus einem Stück Holz oder anderem Naturmaterial",
@@ -359,7 +369,8 @@ var LEKTIONEN = [
     id: "schiessablauf", titel: "Der Schießablauf", untertitel: "Der Schuss Schritt für Schritt", bereich: "tec",
     abschnitte: [
       { titel: "Warum ein fester Ablauf?",
-        text: ["Ein guter Schuss gelingt dann, wenn du jedes Mal genau das Gleiche machst. Diesen immer gleichen Ablauf nennt man Schusstechnik. Hier lernst du die einzelnen Schritte kennen. Die Bewegung selbst übst du aber im Training, denn dein Trainer sieht Fehler, die du selbst nicht bemerkst."],
+        text: ["Ein guter Schuss gelingt dann, wenn du jedes Mal genau das Gleiche machst. Diesen immer gleichen Ablauf nennt man Schusstechnik.",
+          "Hier lernst du die einzelnen Schritte kennen. Die Bewegung selbst übst du aber im Training, denn dein Trainer sieht Fehler, die du selbst nicht bemerkst."],
         uebung: { art: "Video steuern", aufgabe: "Sieh dir den ganzen Ablauf an. Halte an, wo du möchtest, oder schau in Zeitlupe.",
           film: "", // Hier später den Pfad zum eigenen Video eintragen, z. B. "medien/schiessablauf.mp4"
           kapitel: [ // start = Sekunde im Video, an der der Schritt beginnt
@@ -377,7 +388,8 @@ var LEKTIONEN = [
           { zwischentitel: "1. Stand finden" }, { bild: "schritt1" },
           "Stell dich seitlich zum Ziel an die Schießlinie, die Füße etwa schulterbreit. Der Körper ist aufrecht und locker, die Schultern hängen entspannt.",
           { zwischentitel: "2. Pfeil einnocken und Sehne greifen" }, { bild: "schritt2" },
-          "Leg den Pfeil auf und steck ihn an die Sehne. Dann greifst du die Sehne mit drei Fingern: den Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter. Die Finger bilden einen Haken, während die Bogenhand den Griff nur locker hält.",
+          "Leg den Pfeil auf und steck ihn an die Sehne. Dann greifst du die Sehne mit drei Fingern: den Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter.",
+          "Die Finger bilden einen Haken, während die Bogenhand den Griff nur locker hält.",
           { zwischentitel: "3. Ziel anschauen" }, { bild: "schritt3" },
           "Dreh nur den Kopf zum Ziel und prüf, ob Ziel und Umgebung frei sind. Dann suchst du dir im Ziel einen Punkt aus."] },
       { titel: "Schritte 4 bis 6: Ausziehen",
@@ -387,11 +399,13 @@ var LEKTIONEN = [
           { zwischentitel: "5. Bogen heben und ausziehen" }, { bild: "schritt5" },
           "Heb den Bogen, ohne die Schultern mitzunehmen. Die Sehne ziehst du aus dem Rücken heraus und nicht nur mit dem Arm. Ein Merksatz hilft: „Schultern weg von den Ohren!“",
           { zwischentitel: "6. Ankern und Zielen" }, { bild: "schritt6" },
-          "Die Zughand stoppt immer an derselben Stelle im Gesicht, zum Beispiel mit dem Zeigefinger im Mundwinkel. Diese Stelle heißt Ankerpunkt. Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
+          "Die Zughand stoppt immer an derselben Stelle im Gesicht, zum Beispiel mit dem Zeigefinger im Mundwinkel. Diese Stelle heißt Ankerpunkt.",
+          "Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
       { titel: "Schritte 7 und 8: Lösen",
         text: [
           { zwischentitel: "7. Lösen" }, { bild: "schritt7" },
-          "Entspann die Finger der Zughand, sodass die Sehne sie zur Seite schiebt. Du reißt also nicht und öffnest die Hand nicht aktiv. Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden.",
+          "Entspann die Finger der Zughand, sodass die Sehne sie zur Seite schiebt. Du reißt also nicht und öffnest die Hand nicht aktiv.",
+          "Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden.",
           { zwischentitel: "8. Nachhalten" }, { bild: "schritt8" },
           "Bleib nach dem Schuss in deiner Haltung, bis der Pfeil im Ziel steckt. Spür dabei nach: Wie hat sich der Schuss angefühlt?",
           { zwischentitel: "Hinweis" },
@@ -410,9 +424,11 @@ var LEKTIONEN = [
     id: "zielen", titel: "Richtig zielen", untertitel: "Zielmethoden im Überblick", bereich: "tec",
     abschnitte: [
       { titel: "Was heißt Zielen?",
-        text: ["Zielen heißt, den Pfeil so loszuschicken, dass er das Ziel trifft. Er fliegt dabei nicht gerade, sondern in einem leichten Bogen. Wie hoch du halten musst, hängt also von der Entfernung ab. Die wichtigste Grundlage für jeden Treffer bleibt aber ein immer gleicher Schussablauf.",
+        text: ["Zielen heißt, den Pfeil so loszuschicken, dass er das Ziel trifft. Er fliegt dabei nicht gerade, sondern in einem leichten Bogen.",
+          "Wie hoch du halten musst, hängt also von der Entfernung ab. Die wichtigste Grundlage für jeden Treffer bleibt aber ein immer gleicher Schussablauf.",
           { zwischentitel: "Zielen und Visieren" },
-          "Zielen kannst du allein mit Kopf und Körper. Zum Visieren brauchst du dagegen ein Hilfsmittel, zum Beispiel ein Visier am Bogen. Welchen Weg du nutzt, hängt vor allem von deinem Bogen ab."] },
+          "Zielen kannst du allein mit Kopf und Körper. Zum Visieren brauchst du dagegen ein Hilfsmittel, zum Beispiel ein Visier am Bogen.",
+          "Welchen Weg du nutzt, hängt vor allem von deinem Bogen ab."] },
       { titel: "Bewusst zielen",
         text: ["Dabei nutzt du einen festen Bezugspunkt, zum Beispiel die Pfeilspitze oder ein Visier.",
           { liste: [
@@ -422,7 +438,8 @@ var LEKTIONEN = [
           "Das klappt nur mit einem sehr gleichmäßigen Ablauf und wenn du Entfernungen gut schätzen kannst."],
         bild: "Blick über die Pfeilspitze auf das Ziel (nah und weit)" },
       { titel: "Intuitiv zielen",
-        text: ["Hier schaust du nur auf den Punkt, den du treffen willst, mit beiden Augen offen. An Pfeil und Bogen denkst du nicht. Dein Körper lernt aus vielen Schüssen, wohin er zielen muss, ähnlich wie beim Werfen eines Balls. Das klappt oft schon bei Anfängern erstaunlich gut."] },
+        text: ["Hier schaust du nur auf den Punkt, den du treffen willst, mit beiden Augen offen. An Pfeil und Bogen denkst du nicht.",
+          "Dein Körper lernt aus vielen Schüssen, wohin er zielen muss, ähnlich wie beim Werfen eines Balls. Das klappt oft schon bei Anfängern erstaunlich gut."] },
       { titel: "Tipps für den Anfang",
         text: [{ liste: [
           "Konzentrier dich zuerst auf den Ablauf, nicht auf das Treffen.",
@@ -430,7 +447,8 @@ var LEKTIONEN = [
           "Probier ruhig verschiedene Wege aus. Dein Trainer hilft dir, den passenden zu finden."
         ] }] },
       { titel: "Sehnenschatten",
-        text: ["Wenn du mit Visier schießt, siehst du im vollen Auszug die Sehne als hellen, unscharfen Strich vor dem Bogen. Die Sehne selbst bewegt sich dabei nicht. Sie scheint nur zu wandern, wenn dein Auge an einer anderen Stelle ist, etwa weil du den Kopf neigst.",
+        text: ["Wenn du mit Visier schießt, siehst du im vollen Auszug die Sehne als hellen, unscharfen Strich vor dem Bogen.",
+          "Die Sehne selbst bewegt sich dabei nicht. Sie scheint nur zu wandern, wenn dein Auge an einer anderen Stelle ist, etwa weil du den Kopf neigst.",
           "Steht der Strich also immer an derselben Stelle, ist auch deine Kopfhaltung gleich, und deine Schüsse werden gleichmäßiger."],
         uebung: { art: "Simulation", aufgabe: "Neige den Kopf mit dem Regler und beobachte den unscharfen Strich. Bring ihn vor jedem Schuss an die gestrichelte Stelle.",
           schuesse: 3, erklaerung: "Dreimal dieselbe Stelle heißt: dreimal dieselbe Kopfhaltung." } }
@@ -450,20 +468,25 @@ var LEKTIONEN = [
     id: "bogenauswahl", titel: "Den Bogen auswählen", untertitel: "Den passenden Bogen finden", bereich: "aus",
     abschnitte: [
       { titel: "Der erste Bogen ist nicht der letzte",
-        text: ["Welcher Bogen wirklich zu dir passt, merkst du erst beim Schießen, also mach dir nicht zu viel Druck. Der beste Bogen ist der, mit dem du gut zurechtkommst und den du gern in die Hand nimmst. Die besten technischen Werte muss er dafür nicht haben."] },
+        text: ["Welcher Bogen wirklich zu dir passt, merkst du erst beim Schießen, also mach dir nicht zu viel Druck.",
+          "Der beste Bogen ist der, mit dem du gut zurechtkommst und den du gern in die Hand nimmst. Die besten technischen Werte muss er dafür nicht haben."] },
       { titel: "Fehler Nr. 1: Ein zu starker Bogen",
-        text: ["Bogenschießen ist ein Gefühls- und Koordinationssport. Mit zu viel Zuggewicht kämpfst du gegen den Bogen und lernst keine saubere Technik. Auch der hundertste Pfeil sollte sich noch leicht ziehen lassen. Steigere das Zuggewicht erst später und langsam, denn Sehnen und Bänder brauchen Zeit.",
+        text: ["Bogenschießen ist ein Gefühls- und Koordinationssport. Mit zu viel Zuggewicht kämpfst du gegen den Bogen und lernst keine saubere Technik.",
+          "Auch der hundertste Pfeil sollte sich noch leicht ziehen lassen. Steigere das Zuggewicht erst später und langsam, denn Sehnen und Bänder brauchen Zeit.",
           "Richtwerte für den Anfang:",
           { liste: ["<b>Frauen:</b> bis ca. 15–20 lbs", "<b>Männer:</b> bis ca. 20–30 lbs"] },
           "25 lbs entsprechen etwa 11 kg auf der Zughand."] },
       { titel: "Fehler Nr. 2: Online kaufen, ohne zu testen",
-        text: ["Halte den Bogen vorher in der Hand und schieß ein paar Pfeile damit. Kauf ihn im Fachgeschäft, auf einer Messe oder beim Bogenbauer, am besten gleich mit passenden Pfeilen. Willst du erst testen, kannst du einen Bogen mieten. Oft wird die Miete später beim Kauf angerechnet."] },
+        text: ["Halte den Bogen vorher in der Hand und schieß ein paar Pfeile damit. Kauf ihn im Fachgeschäft, auf einer Messe oder beim Bogenbauer, am besten gleich mit passenden Pfeilen.",
+          "Willst du erst testen, kannst du einen Bogen mieten. Oft wird die Miete später beim Kauf angerechnet."] },
       { titel: "Rechts oder links?",
         text: ["Deine geschicktere Hand zieht die Sehne. Als Rechtshänder hältst du den Bogen also links und brauchst einen Rechtshandbogen.",
           { zwischentitel: "Auszugslänge" },
-          "Das ist der Abstand von der Vorderkante des Bogens bis zur Sehne im vollen Auszug. Bei den meisten Menschen liegt er zwischen 26 und 28 Zoll. Wer groß ist, braucht entsprechend einen längeren Bogen."] },
+          "Das ist der Abstand von der Vorderkante des Bogens bis zur Sehne im vollen Auszug. Bei den meisten Menschen liegt er zwischen 26 und 28 Zoll.",
+          "Wer groß ist, braucht entsprechend einen längeren Bogen."] },
       { titel: "Preis und Bogenart",
-        text: ["Ordentliche Bögen gibt es ab etwa 200 Euro. Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an.",
+        text: ["Ordentliche Bögen gibt es ab etwa 200 Euro.",
+          "Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an.",
           { bild: "takedown" }],
         uebung: { art: "Checkliste", aufgabe: "Beantworte sechs kurze Fragen. Aus deinen Antworten entsteht deine persönliche Checkliste für den Ladenbesuch." } }
     ]
