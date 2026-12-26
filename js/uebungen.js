@@ -10,7 +10,8 @@
     Zuordnung        Lernkarten           Checkliste (Bogenkauf)
     Fragen zum Bild
 
-  "Bildauswahl" nutzt im Moment keine Lektion. Sie bleibt für die Lektionen, die später dazukommen.
+  "Bildauswahl" und "Lernkarten" nutzt im Moment keine Lektion. Sie bleiben für die Lektionen, die später dazukommen.
+  Die Lernkarten bei "Wichtige Fachbegriffe" sind eigene Abschnitte (js/ansicht-lektion.js).
 
   Alle Übungen sind freiwillig: "Weiter" geht immer. Falsche Antworten kosten nichts.
   Ergebnis immer mit Farbe, Symbol und Text (G-06), dazu Ton und Vibration (js/feedback.js).
