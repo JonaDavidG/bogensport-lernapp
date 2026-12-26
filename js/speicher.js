@@ -1,0 +1,49 @@
+/*
+  Speicher: Lernstand und Einstellungen im Browser (localStorage)
+  ----------------------------------------------------------------
+  Es gibt keine Anmeldung und keinen Server. Alles bleibt auf dem Gerät.
+  Gespeichert wird ein einziges Objekt unter dem Schlüssel SCHLUESSEL:
+    fortschritt  { lektions-id: Anzahl erledigter Abschnitte (0–5) }
+    ton          true/false
+    vibration    true/false
+    modus        "hell" oder "dunkel"
+    checkliste   { antworten, haken } der Checkliste Bogenkauf (fehlt, solange sie niemand ausgefüllt hat)
+*/
+var Speicher = (function () {
+  var SCHLUESSEL = "bogensport-lernapp";
+  var STANDARD = { fortschritt: {}, ton: true, vibration: true, modus: "hell" };
+  var daten = laden();
+
+  function laden() {
+    try {
+      var gespeichert = JSON.parse(localStorage.getItem(SCHLUESSEL));
+      return Object.assign({}, STANDARD, gespeichert || {});
+    } catch (e) {
+      // localStorage gesperrt (z. B. privater Modus): App läuft trotzdem, merkt sich aber nichts
+      return Object.assign({}, STANDARD);
+    }
+  }
+
+  function sichern() {
+    try { localStorage.setItem(SCHLUESSEL, JSON.stringify(daten)); } catch (e) { /* siehe oben */ }
+  }
+
+  return {
+    /* Anzahl erledigter Abschnitte einer Lektion (0–5) */
+    erledigt: function (lektionId) { return daten.fortschritt[lektionId] || 0; },
+
+    /* Abschnitt als erledigt merken; der Wert wird nie kleiner */
+    abschnittErledigt: function (lektionId, anzahl) {
+      if (anzahl > (daten.fortschritt[lektionId] || 0)) {
+        daten.fortschritt[lektionId] = anzahl;
+        sichern();
+      }
+    },
+
+    einstellung: function (name) { return daten[name]; },
+    setzeEinstellung: function (name, wert) { daten[name] = wert; sichern(); },
+
+    /* Einstellungen > Fortschritt zurücksetzen */
+    fortschrittLoeschen: function () { daten.fortschritt = {}; sichern(); }
+  };
+})();

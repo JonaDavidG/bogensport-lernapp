@@ -1,0 +1,71 @@
+/*
+  Bilder der Lektionen und Übungen
+  --------------------------------
+  Alle Fotos und Grafiken der App stehen hier an einer Stelle.
+  Solange "datei" leer ist, zeigt die App einen Platzhalter mit der Beschreibung aus "text".
+
+  Eigenes Bild einsetzen: Datei in den Ordner medien/ legen und den Pfad eintragen, z. B.
+    halle: { text: "Ringscheibe in der Halle", datei: "medien/halle.jpg" }
+*/
+var BILDER = {
+  /* Arten des Bogensports */
+  halle:  { text: "Ringscheibe in der Halle", datei: "" },
+  freien: { text: "Ringscheibe im Freien", datei: "" },
+  feld:   { text: "Feldbogen-Scheibe im Gelände", datei: "" },
+  feldBergauf: { text: "Schuss bergauf im Gelände auf eine Feldbogen-Scheibe", datei: "" },
+  tier:   { text: "3D-Tierfigur", datei: "" },
+
+  /* Sicher schießen */
+  sicherStehen: { text: "Person an der Schießlinie, der Bogen zeigt zur Scheibe, davor ist alles frei", datei: "" },
+  pfeilZiehen:  { text: "Pfeil richtig ziehen: seitlich neben der Scheibe, eine Hand an der Scheibe", datei: "" },
+  pfeilKaputt:  { text: "Gesplitterter Pfeilschaft von Nahem", datei: "" },
+
+  /* Sicher schießen: Finde den Fehler */
+  fehlerRichtung: { text: "Person zielt mit gespanntem Bogen auf andere Personen, die Scheibe steht woanders", datei: "" },
+  fehlerZiehen:   { text: "Person zieht einen Pfeil und steht direkt vor der Scheibe", datei: "" },
+  fehlerGehen:    { text: "Person geht zur Schießlinie, der Pfeil liegt schon auf der Sehne", datei: "" },
+  fehlerKoecher:  { text: "Köcher mit drei Pfeilen, ein Schaft ist gesplittert", datei: "" },
+
+  /* Regeln am Schießplatz, Fachbegriffe */
+  schiessplatz: { text: "Schießplatz mit Schießlinie und Scheiben", datei: "" },
+  vollauszug:   { text: "Person im vollen Auszug von der Seite", datei: "" },
+
+  /* Bogenarten */
+  langbogen:     { text: "Langbogen", datei: "" },
+  recurve:       { text: "Einfacher Recurvebogen", datei: "" },
+  olympisch:     { text: "Olympischer Recurvebogen", datei: "" },
+  compound:      { text: "Compoundbogen mit Rollen (Cams)", datei: "" },
+  reiterbogen:   { text: "Reiterbogen", datei: "" },
+  primitivbogen: { text: "Primitivbogen", datei: "" },
+  takedown:      { text: "Take-Down-Recurve: Mittelteil und zwei Wurfarme", datei: "" },
+
+  /* Aufbau Recurvebogen */
+  recurveGanz:    { text: "Ganzer Recurvebogen von der Seite", datei: "" },
+  recurveMitte:   { text: "Mittelteil eines Recurvebogens von der Seite", datei: "" },
+  recurveSehne:   { text: "Mitte der Sehne mit Nockpunkt", datei: "" },
+  recurveAuflage: { text: "Pfeilauflage, Button und Klicker von Nahem", datei: "" },
+  beschriftung:   { text: "Beschriftung am unteren Wurfarm", datei: "" },
+
+  /* Schießablauf */
+  schritt1: { text: "Stand an der Schießlinie", datei: "" },
+  schritt2: { text: "Pfeil eingenockt, drei Finger an der Sehne", datei: "" },
+  schritt3: { text: "Kopf ist zum Ziel gedreht", datei: "" },
+  schritt4: { text: "Sehne leicht vorgespannt", datei: "" },
+  schritt5: { text: "Bogen gehoben, Sehne wird ausgezogen", datei: "" },
+  schritt6: { text: "Zughand am Ankerpunkt", datei: "" },
+  schritt7: { text: "Finger lösen die Sehne", datei: "" },
+  schritt8: { text: "Haltung direkt nach dem Schuss", datei: "" },
+
+  /* Richtig zielen */
+  sehnenschatten: { text: "Blick durch den Bogen auf die Scheibe", datei: "" }
+};
+
+function hatBild(name) { return BILDER[name].datei !== ""; }
+
+/* Das Bild selbst oder der Platzhalter. beschriften = true: mit Bildunterschrift */
+function bild(name, beschriften) {
+  var b = BILDER[name];
+  if (!hatBild(name)) return '<span class="platzhalter">Bild: ' + b.text + "</span>";
+  var foto = '<img src="' + b.datei + '" alt="' + b.text + '" draggable="false">';
+  return beschriften ? '<figure class="bild">' + foto + "<figcaption>" + b.text + "</figcaption></figure>" : foto;
+}

@@ -1,0 +1,657 @@
+/*
+  Bogensport-Lern-App – Gestaltung
+  Grundlage: Wireframes V2 hell (16.12.2026) + Stil-Mix (20.12.2026)
+  - Abstände in Vielfachen von 8 px (4 px nur als Halbschritt)
+  - Außenrand links/rechts 24 px
+  - Typo: 5 Stufen, nur 400 und 700
+*/
+
+/* ---------- Schrift (lokal eingebunden, damit die App auch offline läuft) ---------- */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../schrift/atkinson-hyperlegible-next-latin-700-italic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
+/* ---------- Farben und Maße ---------- */
+:root {
+  color-scheme: light;
+  /* Palette B "Zielscheibe" */
+  --blau: #1F5FA8;
+  --blau-hauch: #EAF1F9;     /* große Icons im Hintergrund der Tools */
+  --gold: #F5C518;      /* nur als Fläche, nie als Schrift */
+  --rot: #C62828;
+  --gruen: #2E7D32;
+  --text: #1C1C1C;
+  --grau: #5F6573;      /* Nebentext, Kontrast 5,5:1 auf dem Hintergrund */
+  --hintergrund: #FAF7F0; /* heller Naturton (vorher #F5F0E6, auf Wunsch aufgehellt) */
+  --flaeche: #FFFFFF;
+  --linie: #D9D4C7;
+  --aus: #E6E1D6;       /* leere Ringe der Zielscheibe */
+  --aus-linie: #B4AEA2;
+  --platzhalter: #ECE7DC;
+  --pfad: #B0A99B;
+  --pfeil: #1C1C1C;
+  --auf-farbe: #FFFFFF; /* Schrift auf farbigen Flächen */
+  --glow-innen: rgba(31, 95, 168, .75);  /* Scheibenblau, Glow der ausgewählten Lektion */
+  --glow-aussen: rgba(31, 95, 168, .4);
+  --schleier: rgba(28, 28, 28, .45);
+  --radius: 12px;
+  /* Sichere Bereiche (Notch/Dynamic Island oben, Home-Leiste unten) */
+  --sicher-oben: env(safe-area-inset-top, 0px);
+  --sicher-unten: env(safe-area-inset-bottom, 0px);
+  /* Rückmeldung beim Antippen: kurze Abdunklung, ändert keine Größen */
+  --gedrueckt: rgba(28, 28, 28, .08);
+  /* Typo-System */
+  --fs-1: 2rem;        /* Seitentitel 32 px, fett kursiv */
+  --fs-2: 1.25rem;     /* Abschnitt 20 px, fett kursiv */
+  --fs-3: 1.0625rem;   /* Elementtitel 17 px, fett */
+  --fs-text: 1rem;     /* Fließtext 16 px */
+  --fs-meta: .875rem;  /* Nebentext 14 px, nie kleiner */
+}
+
+/* Dunkler Modus (Schalter in den Einstellungen) */
+html[data-modus="dunkel"] {
+  color-scheme: dark;
+  --blau: #8DB8EE;
+  --blau-hauch: #262E38;
+  --rot: #F2897F;
+  --gruen: #81C784;
+  --text: #ECE8E1;
+  --grau: #ABA59B;
+  --hintergrund: #161513;
+  --flaeche: #1E1D1A;
+  --linie: #3A3732;
+  --aus: #2C2A26;
+  --aus-linie: #6A655D;
+  --platzhalter: #24221F;
+  --pfad: #5E5A53;
+  --pfeil: #ECE8E1;
+  --auf-farbe: #10213A;
+  --glow-innen: rgba(141, 184, 238, .75);
+  --glow-aussen: rgba(141, 184, 238, .4);
+  --schleier: rgba(0, 0, 0, .6);
+  --gedrueckt: rgba(255, 255, 255, .1);
+}
+
+/* Farbe des aktiven Tabs: Lernpfad Grün, Fortschritt Rot, Tools Blau */
+.blatt { --tabfarbe: var(--text); }
+.blatt[data-tab="lernpfad"] { --tabfarbe: var(--gruen); }
+.blatt[data-tab="fortschritt"] { --tabfarbe: var(--rot); }
+.blatt[data-tab="tools"] { --tabfarbe: var(--blau); }
+
+/* ---------- Grundlagen ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; overscroll-behavior-x: none; }
+.app, main { touch-action: pan-y pinch-zoom; } /* waagerechtes Wischen übernimmt js/wischen.js */
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font: var(--fs-text)/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  hyphens: none; -webkit-hyphens: none; /* keine Umbrüche mitten im Wort (Wunsch J, 22.12.2026) */
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* Touch: keine 300-ms-Verzögerung, kein grauer Standard-Blitz (eigene Rückmeldung siehe unten) */
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a { color: var(--blau); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* App-Rahmen: volle Höhe, Inhalt scrollt, Kopf und Tabs bleiben stehen */
+.app {
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh;
+  max-width: 30rem; margin: 0 auto;
+  background: var(--hintergrund);
+  position: relative;
+  overflow: hidden; /* beim Tab-Wechsel gleitet der Inhalt kurz seitlich herein */
+}
+header.kopf {
+  flex: none; display: flex; align-items: center; gap: .5rem;
+  height: calc(65px + var(--sicher-oben)); /* überall gleich hoch, damit das Zahnrad beim Wechseln nicht springt */
+  border-bottom: 1px solid transparent;
+  padding: calc(.5rem + var(--sicher-oben)) 1rem .5rem 1.5rem;
+}
+header.kopf .platz { flex: 1; }
+header.kopf.lektion { border-bottom-color: var(--linie); }
+header.kopf .titel { flex: 1; margin: 0; } /* Titel der drei Tabs steht auf Höhe des Zahnrads */
+/* Blatt: Kopfzeile, Inhalt und Knopfleiste. Beim Wischen liegen kurz zwei übereinander (js/wischen.js) */
+.blatt { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; z-index: 0; background: var(--hintergrund); }
+.blatt.alt { position: absolute; top: 0; left: 0; }                                  /* Größe setzt js/wischen.js */
+.blatt.oben { z-index: 4; box-shadow: 0 0 24px rgba(0, 0, 0, .2); pointer-events: none; }
+.blatt.unten::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #000; opacity: var(--dunkel); }
+.ausrollen, .blatt.ausrollen::after { transition: transform .25s ease-out, opacity .25s ease-out; }
+main {
+  flex: 1; min-height: 0; overflow-y: auto;
+  position: relative; /* Bezugspunkt für die Positionen im Lernpfad */
+  padding: .5rem 1.5rem 1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.fuss[hidden], nav.tabs[hidden] { display: none; }
+.fuss {
+  flex: none;
+  padding: 1rem 1.5rem 1rem;
+  border-top: 1px solid var(--linie);
+  background: var(--hintergrund);
+}
+/* Ohne Tab-Leiste (in der Lektion) liegt die Knopfleiste ganz unten: Platz für die Home-Leiste */
+.ohne-tabs .fuss { padding-bottom: calc(1rem + var(--sicher-unten)); }
+
+/* Symbol-Knopf (Zahnrad, Zurück) – mindestens 44 × 44 px */
+.symbolknopf { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius); flex: none; }
+.symbolknopf.links { margin-left: -.5rem; }
+
+/* ---------- Tab-Leiste (aktiver Tab als gefüllte Pille, Stil K) ---------- */
+nav.tabs {
+  flex: none; position: relative;
+  display: flex; gap: .25rem; align-items: center;
+  padding: .5rem 1rem calc(.5rem + var(--sicher-unten));
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+}
+nav.tabs a {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  min-height: 56px; padding: .25rem;
+  border-radius: 999px;
+  color: var(--grau); text-decoration: none;
+  font-size: var(--fs-meta); font-weight: 700; line-height: 1.15;
+  white-space: nowrap;
+}
+nav.tabs a[aria-current="page"] {
+  flex: 1.7; flex-direction: row; gap: .5rem;
+  color: var(--auf-farbe);
+}
+nav.tabs a { position: relative; z-index: 1; transition: color .2s; }
+/* Die farbige Pille liegt hinter den Tabs und gleitet zum aktiven Tab (Position setzt js/app.js).
+   Jeder Tab hat seine Farbe, auch wenn gerade die Einstellungen offen sind. */
+nav.tabs .pille {
+  position: absolute; top: .5rem; left: 0; height: 56px; border-radius: 999px;
+  background: var(--gruen);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), width .28s cubic-bezier(.2, .8, .2, 1), background-color .28s;
+}
+nav.tabs .pille[data-tab="fortschritt"] { background: var(--rot); }
+nav.tabs .pille[data-tab="tools"] { background: var(--blau); }
+nav.tabs .pille.sofort { transition: none; }
+nav.tabs a[aria-current="page"] svg.ic { width: 1.375rem; height: 1.375rem; }
+
+/* ---------- Typografie ---------- */
+.titel {
+  color: var(--tabfarbe);
+  font-size: var(--fs-1); line-height: 2.5rem; font-weight: 700; font-style: italic;
+  margin: 0 0 1rem; letter-spacing: -.01em;
+}
+h2 { font-size: var(--fs-2); line-height: 1.25; font-weight: 700; font-style: italic; margin: 1.5rem 0 .5rem; }
+h2:first-child { margin-top: 0; }
+.titel + h2 { margin-top: .5rem; }
+.kicker { font-size: var(--fs-meta); font-weight: 700; color: var(--grau); margin: 0 0 .25rem; }
+.hinweis { color: var(--grau); font-size: var(--fs-meta); margin: 1rem 0 0; }
+p { margin: 0 0 1rem; }
+.aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
+.aufzaehlung li + li { margin-top: .5rem; }
+/* Nummerierungen: weiße Zahl im blauen Kreis (Wunsch J, 26.12.2026) */
+ol.aufzaehlung { list-style: none; padding-left: 0; counter-reset: punkt; }
+ol.aufzaehlung li { position: relative; padding-left: 3.25rem; counter-increment: punkt; }
+ol.aufzaehlung li + li { margin-top: 1rem; }
+ol.aufzaehlung li::before { content: counter(punkt); position: absolute; left: 0; top: -.25rem; } /* Kreis ist 8 px höher als eine Textzeile */
+ol.aufzaehlung li::before, .nummer, .reihenfolge .schritt::before {
+  display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--blau); color: var(--auf-farbe); font-size: var(--fs-2); font-weight: 700; font-style: italic; line-height: 1;
+}
+.mit-nummer { display: flex; align-items: center; gap: 1rem; }
+main h3 { margin: 1.5rem 0 .5rem; font-size: var(--fs-3); line-height: 1.25; }
+
+/* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
+   balance = kurze Texte werden auf etwa gleich lange Zeilen verteilt, pretty = kein einzelnes Wort in der letzten Zeile */
+h1, h2, h3, .name, .unter, .platzhalter, .hinweis, .knopf { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.unter { display: block; } /* balance wirkt nur bei Blöcken */
+
+/* ---------- Buttons ---------- */
+.knopf {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; min-height: 56px; padding: .5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 700; text-align: center; line-height: 1.2; text-decoration: none;
+}
+.knopf.primaer { background: var(--blau); color: var(--auf-farbe); border: 1px solid var(--blau); }
+.knopf.sekundaer { background: var(--flaeche); color: var(--blau); border: 1px solid var(--blau); }
+.knopf.warnung { background: var(--rot); color: var(--auf-farbe); border: 1px solid var(--rot); }
+.knopf:disabled { opacity: .4; cursor: default; }
+/* Lernpfad: Über dem Knopf steht die Lektion, im Knopf nur die Aktion.
+   Die Zeile ist so groß wie die Lektionsnamen auf dem Pfad. */
+.naechste-lektion { margin: 0 0 .75rem; text-align: center; font-weight: 700; font-size: var(--fs-2); line-height: 1.25; text-wrap: balance; }
+/* Pillenform wie der aktive Tab. Feste Breite, damit der Knopf bei allen vier Beschriftungen gleich groß bleibt. */
+.naechste-lektion + .knopf { font-size: var(--fs-2); width: 17rem; max-width: 100%; margin: 0 auto; border-radius: 999px; }
+/* Pfeil ➤ neben dem Text */
+.knopf .weiter-pfeil { width: 1.5rem; height: 1.5rem; }
+
+/* ---------- Zielscheibe ---------- */
+.scheibe { display: block; flex: none; }
+.scheibe-mit-zahl { display: flex; flex-direction: column; align-items: center; gap: .25rem; flex: none; }
+.zahl { font-size: var(--fs-meta); color: var(--grau); font-weight: 700; line-height: 1; }
+
+/* ---------- Gesamtfortschritt (Balken, Idee aus Stil A) ---------- */
+.gesamt { margin: 0 0 .5rem; }
+.gesamt .leiste { height: 8px; border-radius: 999px; background: var(--aus); overflow: hidden; }
+.gesamt .leiste span { display: block; height: 100%; background: var(--gruen); border-radius: 999px; }
+.gesamt .text { font-size: var(--fs-meta); color: var(--grau); margin-top: .25rem; }
+
+/* ---------- Lernpfad ---------- */
+.lernpfad-kopf {
+  position: sticky; top: -.5rem; z-index: 3;
+  background: var(--hintergrund);
+  margin: -.5rem 0 0; padding: .5rem 0 .5rem;
+}
+.lernpfad-kopf::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .75rem;
+  background: linear-gradient(var(--hintergrund), transparent); pointer-events: none;
+}
+.pfad { position: relative; padding: 1rem 0 0; }
+.pfad svg.linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.station {
+  position: relative; display: flex; align-items: center; gap: 1rem;
+  margin: 2rem 0;
+  transform-origin: center;
+}
+/* Tippfläche: die ganze Zeile von Rand zu Rand, dazu je 1rem darüber und darunter (bis zur Nachbarlektion) */
+.station { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.station::before { content: ""; position: absolute; inset: -1rem 0; }
+.station:active .etikett { opacity: .7; }
+.station.links { flex-direction: row-reverse; }
+/* Leerer Platzhalter zwischen Rand und Scheibe (Wert --einzug aus ansicht-lernpfad.js).
+   Er schrumpft zuerst (großer flex-shrink-Wert), wenn der Name der Lektion sonst umbrechen würde. */
+.station::after { content: ""; order: -1; flex: 0 999999 var(--einzug, 0%); margin-right: -1rem; }
+.station.links::after { margin-right: 0; margin-left: -1rem; }
+.station .knoten {
+  position: relative; z-index: 1; flex: none;
+  border-radius: 50%; background: var(--hintergrund); padding: 4px;
+  transform-origin: center;
+}
+.station .etikett {
+  flex: 1 1 auto; position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: .25rem;
+  align-items: flex-start; text-align: left;
+  transform-origin: left center;
+}
+.station.links .etikett { align-items: flex-end; text-align: right; transform-origin: right center; }
+.station .etikett .name,
+.station .etikett .bereich { background: var(--hintergrund); padding: 0 .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.station .etikett .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.2; }
+.station .etikett .bereich { color: var(--grau); font-size: var(--fs-meta); line-height: 1.25; }
+/* Ausgewählte Lektion: blauer Glow nach außen, gleiche Farbe wie der Knopf unten.
+   Der Name der Lektion steht zusätzlich im Knopf, die Farbe ist also nicht die einzige Information. */
+.station.ausgewaehlt .knoten { background: none; z-index: 2; } /* über dem Text, damit der Glow nicht abgeschnitten wird */
+/* Blaue Fläche genau hinter der Scheibe: So beginnt der Glow ohne Abstand direkt am Scheibenrand */
+.station.ausgewaehlt .knoten::before {
+  content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: 50%;
+  background: var(--glow-innen);
+  box-shadow: 0 0 12px 4px var(--glow-innen), 0 0 28px 12px var(--glow-aussen);
+}
+/* Scheiben auf der linken Seite gespiegelt: Der Pfeil einer fertigen Lektion zeigt nach außen und nicht in den Pfad */
+.station.rechts .knoten svg { transform: scaleX(-1); transform-origin: 49.24% 50%; } /* Drehpunkt = Mitte der Scheibe */
+/* Platz unter Lektion 1: Hier kommt der Pfad von unten aus der Mitte.
+   Der negative Rand hebt den Innenabstand von main auf, damit die Linie bis zur Knopfleiste reicht. */
+.pfad-auslauf { height: 4.5rem; }
+.pfad { margin-bottom: -1.5rem; }
+
+/* ---------- Listen und Karten ---------- */
+.zeile { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .5rem .25rem; text-align: left; border-radius: var(--radius); text-decoration: none; color: inherit; }
+.zeile .txt { flex: 1; }
+.zeile .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; }
+.zeile .unter { color: var(--grau); font-size: var(--fs-meta); line-height: 1.3; }
+.klappe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: 1rem; overflow: hidden; }
+.klappe > button { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; text-align: left; }
+.klappe > button .txt { flex: 1; }
+.klappe > button .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; }
+.klappe > button .unter { color: var(--grau); font-size: var(--fs-meta); }
+.klappe .pfeil-runter { color: var(--grau); transition: transform .2s; }
+.klappe.offen .pfeil-runter { transform: rotate(180deg); }
+.klappe .inhalt { border-top: 1px solid var(--linie); padding: 0 1rem; }
+.klappe .inhalt .zeile { border-bottom: 1px solid var(--aus); border-radius: 0; padding: 1rem 0; }
+.klappe .inhalt .zeile:last-child, .klappe .inhalt dl.glossar div:last-child { border-bottom: 0; }
+
+/* ---------- Tools ---------- */
+.suche { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--aus-linie); border-radius: var(--radius); background: var(--flaeche); padding: 0 1rem; min-height: 52px; margin-bottom: 1rem; color: var(--grau); }
+.suche input { flex: 1; border: 0; background: none; font: inherit; padding: .5rem 0; color: var(--text); }
+.suche input:focus { outline: none; }
+.suche:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
+.werkzeug { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 7.5rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); text-align: left; margin-bottom: 1rem; color: inherit; text-decoration: none; }
+.werkzeug .symbol { display: flex; color: var(--blau); flex: none; }
+.werkzeug .symbol svg.ic { width: 2.5rem; height: 2.5rem; }
+.werkzeug > :not(.hintergrund) { position: relative; }   /* Inhalt liegt über dem großen Icon */
+/* Großes Icon unten rechts, der Rand der Karte schneidet es ab */
+.werkzeug .hintergrund { position: absolute; right: -5.5rem; bottom: -5.5rem; color: var(--blau-hauch); pointer-events: none; }
+.werkzeug .hintergrund svg.ic { display: block; width: 14rem; height: 14rem; }
+.werkzeug .hintergrund.entfernungen { right: -7rem; bottom: -6.875rem; }                     /* Pfeil rechts steht frei zwischen Ring und Mitte */
+.werkzeug .hintergrund.entfernungen svg.ic { width: 16rem; height: 16rem; }
+.werkzeug .hintergrund.checkliste { right: -6.125rem; }
+.werkzeug .hintergrund.glossar { right: -3.5rem; transform: scaleX(-1); }                       /* gespiegelt: leere Buchseite hinter dem Pfeil rechts */
+.werkzeug .hintergrund.spinewert { right: -1.25rem; bottom: -3.875rem; }                          /* Spitze endet über dem Pfeil rechts */
+.werkzeug .txt { flex: 1; }
+.werkzeug .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; display: block; margin-bottom: .25rem; }
+.werkzeug .unter { color: var(--grau); font-size: var(--fs-meta); }
+.werkzeug > svg.ic:last-child { color: var(--grau); }
+/* Glossar: Suche und Sortierung bleiben beim Scrollen oben stehen */
+.glossar-kopf {
+  position: sticky; top: -.5rem; z-index: 3;
+  display: flex; gap: .5rem; align-items: center;
+  margin: 0 -1.5rem; padding: .5rem 1.5rem;
+  background: var(--hintergrund);
+}
+.glossar-kopf .suche { flex: 1; margin: 0; padding: 0 .75rem; }
+.sortierknopf {
+  flex: none; width: 48px; height: 52px; display: grid; place-items: center;
+  border: 1px solid var(--blau); border-radius: var(--radius);
+  background: var(--flaeche); color: var(--blau); font-weight: 700; white-space: nowrap;
+}
+.sortierknopf[aria-pressed="true"] { background: var(--blau); color: var(--auf-farbe); }
+.glossar-status { margin: 0 0 1rem; color: var(--grau); font-size: var(--fs-meta); }
+dl.glossar { margin: 0; }
+dl.vorschlaege div:last-child { border-bottom: 0; }
+#treffer h2 { margin-top: 2.25rem; }        /* Buchstaben */
+#treffer .glossar-status + h2 { margin-top: 1.5rem; }
+dl.glossar div { padding: 1rem 0; border-bottom: 1px solid var(--linie); }
+dl.glossar dt { font-weight: 700; font-size: var(--fs-3); }
+dl.glossar dd { margin: 0; }
+
+/* Werkzeug "Distanz und Scheibe" */
+.eingaben { display: grid; gap: 1rem; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.eingaben label { display: block; font-weight: 700; font-size: var(--fs-3); margin-bottom: .5rem; }
+.eingaben input, .eingaben select {
+  width: 100%; min-height: 48px; padding: .5rem 1rem;
+  font: inherit; color: var(--text); background: var(--flaeche);
+  border: 1px solid var(--blau); border-radius: var(--radius);
+}
+.eingaben .mit-einheit { display: flex; align-items: center; gap: .5rem; color: var(--grau); }
+.eingaben .mit-einheit input { width: 7rem; font-weight: 700; font-size: var(--fs-2); text-align: center; }
+.eingaben .auswahl { position: relative; display: block; }
+.eingaben .auswahl select { appearance: none; -webkit-appearance: none; padding-right: 3rem; }
+.eingaben .auswahl svg { position: absolute; right: 1rem; top: 12px; color: var(--blau); pointer-events: none; }
+.eingaben select:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+.eingaben .hinweis { margin-top: .5rem; }
+.eingaben .fehler { display: flex; align-items: center; gap: .25rem; margin: .5rem 0 0; color: var(--rot); font-size: var(--fs-meta); }
+.eingaben .fehler[hidden] { display: none; }
+h2.verband { margin: 1.5rem 0 .5rem; }
+.verband small { display: block; font-style: normal; font-weight: 400; font-size: var(--fs-meta); color: var(--grau); }
+.ergebnis { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1rem; margin-bottom: .5rem; }
+.ergebnis h3 { margin: 0; font-size: var(--fs-3); line-height: 1.5; }
+.ergebnis .klasse { color: var(--grau); font-size: var(--fs-meta); margin: 0 0 .5rem; }
+.ergebnis dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; }
+.ergebnis dt { color: var(--grau); font-size: var(--fs-meta); line-height: 1.5rem; }
+.ergebnis dd { margin: 0; font-weight: 700; }
+
+/* Der Spinewert-Rechner ist eine eigene Seite und wird in den Inhaltsbereich eingebettet */
+main.eingebettet { position: relative; padding: 0; overflow: hidden; }
+.wischrand { position: absolute; top: 0; bottom: 0; left: 0; width: 24px; } /* so breit wie RAND in js/wischen.js */
+main.eingebettet iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Lektion ---------- */
+.lektion-status { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: var(--fs-meta); color: var(--grau); font-weight: 700; }
+.lektion-nav .knopf, .abschluss-knoepfe .knopf { font-size: var(--fs-2); }
+.lektion-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Abschluss einer Lektion: große Zielscheibe, Lob und zwei Knöpfe untereinander */
+main.abschluss { display: flex; }
+main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben in der Kopfzeile */
+.abschluss-mitte { margin: auto; text-align: center; }
+.abschluss-scheibe { width: 11rem; margin: 0 auto 2rem; transform-origin: 0 0; }
+.abschluss-scheibe .scheibe { width: 100%; height: auto; overflow: visible; }
+.abschluss-text .titel { margin-bottom: .5rem; }
+.abschluss-text p { margin-bottom: 0; font-size: var(--fs-2); line-height: 1.3; text-wrap: balance; }
+.abschluss-text .aufruf { color: var(--blau); margin-top: 1.5rem; font-weight: 700; } /* nur wenn alle Lektionen fertig sind */
+.abschluss-knoepfe { display: grid; gap: .5rem; }
+@media (max-height: 640px) { .abschluss-scheibe { width: 7rem; margin-bottom: 1rem; } }
+.platzhalter {
+  display: grid; place-items: center; text-align: center;
+  background: var(--platzhalter); border: 1px dashed var(--aus-linie); border-radius: var(--radius);
+  color: var(--grau); padding: 2rem 1rem; min-height: 180px; margin: 0 0 1rem;
+}
+.uebung-kasten { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: 1rem; margin: 0 0 1rem; }
+.uebung-kasten .art { font-size: var(--fs-meta); font-weight: 700; color: var(--blau); margin: 0 0 .5rem; }
+
+/* ---------- Übungen (js/uebungen.js) ---------- */
+.uebung-feld > :last-child { margin-bottom: 0; }
+.uebung-feld button { user-select: none; -webkit-user-select: none; }
+.zaehler, .klein { margin: 0 0 .5rem; color: var(--grau); font-size: var(--fs-meta); }
+.uebung-knopf:not(:empty) { margin-top: 1rem; }
+/* Rückmeldung: Farbe, Symbol und Text */
+.meldung:not(:empty) { display: flex; gap: .5rem; margin-top: 1rem; padding: .75rem; border: 1px solid; border-radius: var(--radius); scroll-margin: 1rem; }
+.meldung span { color: var(--text); }
+.meldung.richtig { color: var(--gruen); } .meldung.falsch { color: var(--rot); } .meldung.hinweis { color: var(--blau); }
+/* Gemeinsame Zustände der antippbaren Teile */
+.bildwahl button, .zuordnung button, .wort, .reihenfolge li { border: 2px solid var(--aus-linie); border-radius: var(--radius); background: var(--flaeche); }
+.uebung-feld [aria-pressed="true"]:not(.knopf):not(.zeitlupe), .reihenfolge .gewaehlt, .ziel-aktiv { border-color: var(--blau) !important; background: var(--blau-hauch) !important; }
+.uebung-feld .ist-richtig { border-color: var(--gruen); } .uebung-feld .ist-falsch { border-color: var(--rot); }
+
+/* Bildauswahl */
+.bildwahl { display: grid; gap: .75rem; }
+.bildwahl button { position: relative; overflow: hidden; display: block; width: 100%; }
+.bildwahl img { display: block; width: 100%; height: 9.5rem; object-fit: cover; }
+.bildwahl .platzhalter { min-height: 6rem; margin: 0; border: 0; }
+.bildwahl .ist-falsch > :first-child { opacity: .45; }
+/* Fragen zum Bild */
+.fragebild { margin-bottom: 1rem; }
+.fragebild .platzhalter { margin: 0; }
+.fragebild img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.antworten .ist-richtig, .antworten .ist-falsch { opacity: 1; border-width: 2px; }
+.antworten .ist-richtig { color: var(--gruen); } .antworten .ist-falsch { color: var(--rot); }
+
+.marke:not(:empty) { position: absolute; top: .5rem; right: .5rem; display: flex; border-radius: 50%; background: var(--flaeche); color: var(--rot); }
+.marke svg.ic { width: 2.25rem; height: 2.25rem; }
+.ist-richtig .marke { color: var(--gruen); }
+
+/* Hotspot im Bild */
+.tippbild { position: relative; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.tippbild img, .beschriften img { display: block; width: 100%; height: auto; }
+.tippflaeche { position: absolute; border-radius: var(--radius); }
+.tippflaeche:focus-visible { outline: 3px solid var(--blau); }
+.tippflaeche.gefunden { border: 4px solid var(--gruen); }
+
+/* Reihenfolge bilden */
+.reihenfolge { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: nr; }
+.reihenfolge li { display: flex; align-items: stretch; counter-increment: nr; }
+.reihenfolge .schritt { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem 0 .25rem .75rem; text-align: left; line-height: 1.25; }
+.reihenfolge .schritt::before { content: counter(nr); }   /* Kreis: siehe Nummerierungen oben */
+.reihenfolge .griff-ziehen { display: grid; place-items: center; width: 44px; color: var(--grau); touch-action: none; cursor: grab; }
+.reihenfolge .ist-richtig .schritt::before { background: var(--gruen); }
+.reihenfolge .ist-falsch .schritt::before { background: var(--rot); }
+.reihenfolge .ist-richtig .schritt::after { content: "✓"; margin-left: auto; color: var(--gruen); font-weight: 700; }   /* nicht nur Farbe (G-06) */
+.reihenfolge .ist-falsch .schritt::after { content: "✗"; margin-left: auto; color: var(--rot); font-weight: 700; }
+.reihenfolge.geloest .griff-ziehen { visibility: hidden; }
+
+/* Zuordnung und Bild beschriften */
+.zuordnung { display: grid; grid-template-columns: minmax(max-content, 2fr) 3fr; gap: .75rem; }
+.zuordnung .spalte { display: grid; gap: .5rem; grid-auto-rows: 1fr; }
+.zuordnung button { display: flex; align-items: center; min-height: 64px; padding: .5rem .625rem; text-align: left; line-height: 1.25; }
+.zuordnung .begriff { font-weight: 700; }
+.zuordnung .begriff, .wort { touch-action: none; }
+/* Nummer auf der Ecke, damit sich der Text nicht verschiebt */
+.zuordnung button, .wort { position: relative; }
+.paar-nr { position: absolute; top: -.625rem; left: -.625rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--gruen); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1; }
+.zieh-kopie { position: fixed; z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font-weight: 700; line-height: 1.25; }
+.wird-gezogen { opacity: .35; }
+.beschriften { position: relative; margin: 0 auto 1rem; }
+.stelle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; }
+.stelle span { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); color: var(--blau); font-weight: 700; line-height: 1; }
+.stelle.ziel-aktiv { background: none !important; } .stelle.ziel-aktiv span { background: var(--blau); color: var(--auf-farbe); }
+.stelle.ist-falsch span { border-color: var(--rot); color: var(--rot); }
+.stelle.ist-richtig span { border-color: var(--gruen); background: var(--gruen); color: var(--auf-farbe); }
+.woerter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.wort { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem .75rem; font-weight: 700; }
+
+/* Lernkarten: Vorder- und Rückseite liegen übereinander, beim Antippen dreht sich die Karte */
+.lernkarte { display: block; width: 100%; height: 16rem; perspective: 1000px; }
+.lernkarte .innen { position: relative; display: block; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.lernkarte.umgedreht .innen { transform: rotateY(180deg); }
+.lernkarte .vorn, .lernkarte .hinten { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; border: 2px solid var(--blau); border-radius: var(--radius); background: var(--hintergrund); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lernkarte .hinten { transform: rotateY(180deg); background: var(--blau-hauch); text-wrap: balance; }
+.lernkarte .hinten b { font-size: var(--fs-2); }
+.lernkarte img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; }
+.lernkarte .merkmal { flex: 1; display: grid; place-items: center; font-size: var(--fs-2); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.lernkarte .platzhalter { width: 100%; margin: 0; }
+.lernkarte .tipp { color: var(--grau); font-size: var(--fs-meta); }
+.karten-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
+.karten-knoepfe[hidden] { display: none; }
+
+/* Regler (Video, Simulation, Checkliste) */
+.regler { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.regler::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--blau) var(--anteil, 0%), var(--aus-linie) var(--anteil, 0%)); }
+.regler::-moz-range-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--blau) var(--anteil, 0%), var(--aus-linie) var(--anteil, 0%)); }
+.regler::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); }
+.regler::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--blau); border-radius: 50%; background: var(--flaeche); }
+.regler:disabled { opacity: .5; }
+
+/* Video steuern */
+.film { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; background: var(--hintergrund); }
+.film video { display: block; width: 100%; }
+.kapitel { margin: .75rem 0 0; min-height: 3em; }
+.film-knoepfe { display: grid; grid-template-columns: 44px 56px 44px 1fr; align-items: center; gap: .5rem; }
+.film-knoepfe .symbolknopf { width: 44px; height: 44px; }
+.film-knoepfe .abspielen { width: 56px; height: 56px; border-radius: 50%; background: var(--blau); color: var(--auf-farbe); }
+.zeitlupe { justify-self: end; min-height: 44px; padding: 0 1rem; border: 1px solid var(--blau); border-radius: 999px; color: var(--blau); font-weight: 700; }
+.zeitlupe[aria-pressed="true"] { background: var(--blau); color: var(--auf-farbe); }
+/* Sehr schmale Handys: Knöpfe enger, damit sich nichts überlappt */
+@media (max-width: 350px) {
+  .film-knoepfe { grid-template-columns: 44px 48px 44px 1fr; gap: 0; }
+  .film-knoepfe .abspielen { width: 48px; height: 48px; }
+  .zeitlupe { padding: 0 .625rem; }
+}
+
+/* Ohne Film gibt es nichts abzuspielen: nur die Pfeile zum Blättern bleiben */
+.ohne-film .regler, .ohne-film .abspielen, .ohne-film .zeitlupe { display: none; }
+.film .platzhalter { margin: 0; border: 0; }
+.ohne-film .klein { margin: .5rem 0 0; text-align: center; }
+.ohne-film .film-knoepfe { grid-template-columns: 44px 44px; justify-content: center; }
+
+/* Simulation Sehnenschatten */
+.sehnenbild { position: relative; height: 13rem; border-radius: var(--radius); overflow: hidden; margin-bottom: .75rem; }
+.sehnenbild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sehnenbild .platzhalter { height: 100%; margin: 0; padding-right: 55%; }
+.sehne, .richtige-stelle { position: absolute; top: 0; bottom: 0; transform: translateX(-50%); }
+.sehne { width: 18px; background: linear-gradient(90deg, transparent, var(--blau), transparent); }
+.richtige-stelle { left: 58%; border-left: 2px dashed var(--text); }
+.regler-name { display: block; font-weight: 700; }
+.regler-enden { display: flex; justify-content: space-between; color: var(--grau); font-size: var(--fs-meta); }
+
+/* Checkliste */
+.antworten { display: grid; gap: .5rem; }
+.antworten [aria-pressed="true"] { background: var(--blau-hauch); }
+.textknopf { display: flex; align-items: center; gap: .25rem; min-height: 44px; margin-top: .5rem; color: var(--blau); font-weight: 700; }
+.zahlfeld { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.zahlfeld input { width: 5rem; min-height: 48px; border: 1px solid var(--blau); border-radius: var(--radius); background: var(--flaeche); color: var(--text); font: inherit; font-weight: 700; text-align: center; }
+.zahlfeld .knopf { width: auto; min-height: 48px; margin-left: auto; }
+.uebung-feld .fehler { color: var(--rot); font-size: var(--fs-meta); }
+.geldwert { margin: 0; font-size: var(--fs-2); font-weight: 700; text-align: center; }
+.geldhinweis { min-height: 3em; }
+.kaufliste { list-style: none; margin: 0 0 1rem; padding: 0; }
+.kaufliste li + li { border-top: 1px solid var(--linie); }
+.kaufliste label { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem 0; cursor: pointer; }
+.kaufliste input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--blau); }
+.kaufliste input:checked + span { color: var(--grau); text-decoration: line-through; }
+
+/* Pfiffsignale */
+.pfiffe { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.pfiffe button { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); text-align: left; }
+.pfiffe svg.ic { color: var(--blau); }
+.pfiffe button:active { background: var(--gedrueckt); }
+
+/* ---------- Bilder (js/bilder.js) ---------- */
+.bild { margin: 0 0 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.bild img { display: block; width: 100%; height: auto; }
+.bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
+
+/* Lektionen (Wunsch J, 26.12.2026): Text so groß wie die Überschriften.
+   Es bleiben drei Größen: Titel 32, Text und Überschriften 20, Nebentext 14 px */
+.grosser-text { --fs-text: var(--fs-2); --fs-3: var(--fs-2); font-size: var(--fs-text); line-height: 1.4; }
+
+/* Knopf zu einer anderen Webseite */
+.weblink { margin-bottom: 1rem; }
+.weblink .knopf { text-decoration: none; }
+.weblink .klein { margin: .25rem 0 0; text-align: center; }
+
+/* Mehrere kleine Bilder, je zwei nebeneinander */
+.bilderreihe { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+.bilderreihe .platzhalter, .bilderreihe img { width: 100%; aspect-ratio: 4 / 3; min-height: 0; margin: 0; padding: .5rem; font-size: var(--fs-meta); }
+.bilderreihe img { display: block; padding: 0; object-fit: cover; border-radius: var(--radius); }
+
+/* ---------- Einstellungen ---------- */
+.gruppe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: .5rem; }
+.gruppe .eintrag { display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; min-height: 56px; width: 100%; text-align: left; }
+.gruppe .eintrag + .eintrag { border-top: 1px solid var(--linie); }
+.gruppe .eintrag .txt { flex: 1; }
+.gruppe .eintrag .symbol-platz { display: flex; flex: none; }
+.gruppe .eintrag .unter { color: var(--grau); font-size: var(--fs-meta); display: block; }
+.gruppe .aufgeklappt { padding: 0 1rem 1rem; }
+.schalter { display: flex; align-items: center; min-height: 44px; }
+/* Schalter nach dem Vorbild von iOS: breite Bahn, Griff in Pillenform mit überall 2px Abstand zum Rand */
+.schalter .bahn { width: 64px; height: 28px; padding: 2px; border-radius: 999px; background: var(--aus); box-shadow: inset 0 0 0 1px var(--aus-linie); flex: none; transition: background-color .3s, box-shadow .3s; }
+.schalter .griff {
+  display: block; width: 40px; height: 24px; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25), inset 0 0 0 .5px rgba(0, 0, 0, .08);
+  transition: transform .2s ease-out, background-color .2s;
+}
+.schalter[aria-checked="true"] .bahn { background: var(--blau); box-shadow: inset 0 0 0 1px transparent; }
+.schalter[aria-checked="true"] .griff { transform: translateX(20px); }
+/* Beim Gedrückthalten hebt sich der Griff ab und wird durchsichtig wie Glas (Bewegung beim Umlegen: js/ansicht-einstellungen.js) */
+.schalter:active .griff { transform: scale(1.35, 1.4); background-color: rgba(255, 255, 255, .45); }
+.schalter[aria-checked="true"]:active .griff { transform: translateX(20px) scale(1.35, 1.4); }
+.rot { color: var(--rot); }
+
+/* Dialog (Fortschritt zurücksetzen) */
+.dialog { position: absolute; inset: 0; background: var(--schleier); display: grid; place-items: center; padding: 1rem; z-index: 10; }
+.dialog .box { background: var(--hintergrund); border-radius: var(--radius); border: 1px solid var(--linie); padding: 1.5rem; width: 100%; max-width: 360px; }
+.dialog h2 { margin: 0 0 .5rem; }
+.dialog .knoepfe { display: grid; gap: .5rem; }
+
+/* ---------- Rückmeldung beim Antippen (ohne Größenänderung) ---------- */
+.symbolknopf:active, .zeile:active, .werkzeug:active, .klappe > button:active,
+.gruppe button.eintrag:active, nav.tabs a:not([aria-current]):active { background: var(--gedrueckt); }
+.knopf:not(:disabled):active, nav.tabs a[aria-current]:active { filter: brightness(.9); }
+.station .knoten:active { background: var(--aus); }
+
+/* Breite Bildschirme (Mac, PC, Tablet): App im Hochformat eines iPhone 17 (402 × 874), mittig */
+@media (min-width: 600px) and (min-height: 501px) { /* nicht für Handys im Querformat */
+  body { background: var(--aus); display: grid; place-items: center; }
+  .app {
+    --sicher-oben: 62px; /* Platz für die Dynamic Island wie auf dem iPhone 17. Auf echten Handys meldet das Gerät den Wert selbst. */
+    height: min(874px, calc(100dvh - 2rem));
+    width: auto; aspect-ratio: 402 / 874; max-width: none; margin: 0;
+    border: 1px solid var(--aus-linie); border-radius: 28px; overflow: hidden;
+  }
+}
+
+/* Querformat / sehr niedrige Bildschirme: Kopf scrollt mit, damit mehr Pfad sichtbar bleibt */
+@media (max-height: 500px) {
+  .lernpfad-kopf, .glossar-kopf { position: static; }
+  .lernpfad-kopf::after { display: none; }
+  header.kopf { height: calc(57px + var(--sicher-oben)); padding-top: calc(.25rem + var(--sicher-oben)); padding-bottom: .25rem; }
+  .fuss { padding-top: .5rem; padding-bottom: .5rem; }
+  .knopf { min-height: 48px; }
+  .naechste-lektion { margin-bottom: .25rem; }
+  .abschluss-scheibe { width: 5rem; margin-bottom: .5rem; }
+}
+
+/* Bewegung reduzieren: keine Übergänge, keine Tiefenwirkung im Lernpfad */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Sehr schmale Handys: kleinere Titel und Abstände, damit auch lange Wörter ganz in eine Zeile passen */
+@media (max-width: 359px) {
+  :root { --fs-1: 1.625rem; --fs-2: 1.125rem; }
+  .station .etikett .name { font-size: var(--fs-3); }
+  .klappe > button, .zeile, .werkzeug, .gruppe .eintrag { gap: .5rem; }
+}
