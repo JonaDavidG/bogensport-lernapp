@@ -122,7 +122,7 @@ Uebungen.FORMATE["Simulation"] = function (feld, u) {
   function loese() {
     var grad = Number(regler.value);
     if (Math.abs(grad) > 1) {
-      Uebungen.melde(feld, false, "Der Strich steht zu weit " + (grad > 0 ? "links" : "rechts") + ". Neige den Kopf noch etwas nach " + (grad > 0 ? "links" : "rechts") + ".");
+      Uebungen.ermutige(feld);
       return;
     }
     regler.disabled = true;

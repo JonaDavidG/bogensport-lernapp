@@ -452,6 +452,10 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .marke:not(:empty) { position: absolute; top: .5rem; right: .5rem; display: flex; border-radius: 50%; background: var(--flaeche); color: var(--rot); }
 .marke svg.ic { width: 2.25rem; height: 2.25rem; }
 .ist-richtig .marke { color: var(--gruen); }
+/* Im Antwortknopf steht die Marke neben dem Text statt auf der Ecke */
+.antworten .marke { position: static; flex: none; background: none; }
+.antworten .marke:empty { display: none; }
+.antworten .marke svg.ic { width: 1.5rem; height: 1.5rem; }
 
 /* Hotspot im Bild */
 .tippbild { position: relative; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }

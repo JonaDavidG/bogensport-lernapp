@@ -21,10 +21,10 @@ var BILDER = {
   pfeilKaputt:  { text: "Gesplitterter Pfeilschaft von Nahem", datei: "" },
 
   /* Sicher schießen: Finde den Fehler */
-  fehlerRichtung: { text: "Person zielt mit gespanntem Bogen auf andere Personen, die Scheibe steht woanders", datei: "" },
-  fehlerZiehen:   { text: "Person zieht einen Pfeil und steht direkt vor der Scheibe", datei: "" },
+  fehlerZuFrueh:  { text: "Person an der Schießlinie hat schon einen Pfeil eingelegt, andere Personen sind noch vor der Linie", datei: "" },
+  fehlerZiehen:   { text: "Person zieht einen Pfeil aus der Scheibe, eine andere Person steht direkt davor", datei: "" },
   fehlerGehen:    { text: "Person geht zur Schießlinie, der Pfeil liegt schon auf der Sehne", datei: "" },
-  fehlerKoecher:  { text: "Köcher mit drei Pfeilen, ein Schaft ist gesplittert", datei: "" },
+  fehlerSplitter: { text: "Pfeil mit gesplittertem Schaft, im Bogen eingelegt", datei: "" },
 
   /* Regeln am Schießplatz, Fachbegriffe */
   schiessplatz: { text: "Schießplatz mit Schießlinie und Scheiben", datei: "" },

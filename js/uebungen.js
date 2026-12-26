@@ -34,6 +34,28 @@ var Uebungen = (function () {
     if (richtig === false) Feedback.falsch();
     zeigeGanz(m);
   }
+  /*
+    Falsche Antwort: motivieren statt Tipps geben (Wunsch J, 26.12.2026, gilt für alle Übungen).
+    Die Sätze wechseln sich ab. davor: optional ein kurzer Satz, z. B. was gerade angetippt wurde.
+  */
+  var MUTMACHER = [
+    "Guter Versuch! Probier es gleich noch einmal.",
+    "Bleib dran, du schaffst das!",
+    "Kein Problem, aus Fehlern lernst du. Versuch es noch einmal!",
+    "Nicht aufgeben, du bist auf einem guten Weg!"
+  ];
+  var mutNr = 0;
+  function ermutige(feld, davor) {
+    melde(feld, false, (davor ? davor + " " : "") + MUTMACHER[mutNr]);
+    mutNr = (mutNr + 1) % MUTMACHER.length;
+  }
+  /* Nur die letzte Antwort bleibt markiert: frühere falsche Antworten werden wieder blass blau */
+  function entferneFalsch(feld) {
+    feld.querySelectorAll(".ist-falsch").forEach(function (k) {
+      k.classList.remove("ist-falsch");
+      k.querySelector(".marke").innerHTML = "";
+    });
+  }
   function leereMeldung(feld) {
     var m = feld.querySelector(".meldung");
     m.className = "meldung";
@@ -141,10 +163,11 @@ var Uebungen = (function () {
     }
     function antwort(knopf, f) {
       var richtig = knopf.dataset.bild === f.richtig;
+      entferneFalsch(feld);
       knopf.classList.add(richtig ? "ist-richtig" : "ist-falsch");
       knopf.querySelector(".marke").innerHTML = richtig ? ICON.richtig : ICON.falsch;
       knopf.disabled = true;
-      if (!richtig) { melde(feld, false, "Nicht ganz. Schau dir die anderen Bilder an."); return; }
+      if (!richtig) { ermutige(feld); return; }
       feld.querySelectorAll("[data-bild]").forEach(function (k) { k.disabled = true; });
       melde(feld, true, "Richtig. " + f.erklaerung);
       var letzte = nr === u.fragen.length - 1;
@@ -159,19 +182,21 @@ var Uebungen = (function () {
     var nr = 0;
     function zeichne() {
       var f = u.fragen[nr];
-      feld.innerHTML = '<p class="zaehler">Frage ' + (nr + 1) + " von " + u.fragen.length + '</p><div class="fragebild">' + bild(f.bild) + "</div>" +
-        "<p><b>" + f.frage + '</b></p><div class="antworten">' + f.antworten.map(function (a) {
-          return '<button class="knopf sekundaer">' + a + "</button>";
+      feld.innerHTML = (u.aufgabe ? '<p class="zaehler">Frage ' + (nr + 1) + " von " + u.fragen.length + "</p>" : "") +
+        '<div class="fragebild">' + bild(f.bild) + "</div>" +
+        (f.frage ? "<p><b>" + f.frage + "</b></p>" : "") + '<div class="antworten">' + f.antworten.map(function (a) {
+          return '<button class="knopf sekundaer">' + a + '<span class="marke"></span></button>';
         }).join("") + "</div>" + MELDUNG + KNOPF;
       feld.querySelectorAll(".antworten button").forEach(function (knopf, i) {
         knopf.addEventListener("click", function () { antwort(knopf, f.antworten[i] === f.richtig, f); });
       });
     }
     function antwort(knopf, richtig, f) {
+      entferneFalsch(feld);
       knopf.classList.add(richtig ? "ist-richtig" : "ist-falsch");
-      knopf.innerHTML += richtig ? ICON.richtig : ICON.falsch;
+      knopf.querySelector(".marke").innerHTML = richtig ? ICON.richtig : ICON.falsch;
       knopf.disabled = true;
-      if (!richtig) { melde(feld, false, "Nicht ganz. " + f.tipp); return; }
+      if (!richtig) { ermutige(feld); return; }
       feld.querySelectorAll(".antworten button").forEach(function (k) { k.disabled = true; });
       melde(feld, true, "Richtig. " + f.erklaerung);
       var letzte = nr === u.fragen.length - 1;
@@ -203,7 +228,7 @@ var Uebungen = (function () {
       var b = u.bilder[nr];
       if (feld.querySelector(".tippbild.geloest")) return;
       if (teil !== b.richtig) {
-        melde(feld, false, b.andere[teil] || "Hier ist nichts. Tippe auf eine andere Stelle.");
+        ermutige(feld, b.andere[teil]);
         return;
       }
       feld.querySelector(".tippbild").classList.add("geloest");
@@ -287,7 +312,7 @@ var Uebungen = (function () {
         z.classList.toggle("ist-falsch", !stimmt);
         return !stimmt;
       }).length;
-      if (falsch) { melde(feld, false, (zeilen.length - falsch) + " von " + zeilen.length + " stehen schon richtig. Verschiebe die rot markierten Schritte."); return; }
+      if (falsch) { ermutige(feld, falsch < zeilen.length ? (zeilen.length - falsch) + " von " + zeilen.length + " stehen schon richtig." : ""); return; }
       liste.classList.add("geloest");
       melde(feld, true, "Richtig. " + u.erklaerung);
       zeigeKnopf(feld, "Nochmal üben", function () { FORMATE["Reihenfolge bilden"](feld, u); });
@@ -326,7 +351,7 @@ var Uebungen = (function () {
             k.classList.add("ist-falsch");
             setTimeout(function () { k.classList.remove("ist-falsch"); }, 900);
           });
-          melde(feld, false, "Das passt nicht zusammen. Versuche es noch einmal.");
+          ermutige(feld);
           return;
         }
         gefunden++;
@@ -424,7 +449,7 @@ var Uebungen = (function () {
       if (wort.dataset.name !== stelle.dataset.name) {
         stelle.classList.add("ist-falsch");
         setTimeout(function () { stelle.classList.remove("ist-falsch"); }, 900);
-        melde(feld, false, "„" + wort.dataset.name + "“ gehört an eine andere Stelle.");
+        ermutige(feld);
         return;
       }
       fertig++;
@@ -451,5 +476,5 @@ var Uebungen = (function () {
     });
   };
 
-  return { starte: starte, FORMATE: FORMATE, melde: melde, zeigeKnopf: zeigeKnopf, MELDUNG: MELDUNG, KNOPF: KNOPF };
+  return { starte: starte, FORMATE: FORMATE, melde: melde, ermutige: ermutige, zeigeKnopf: zeigeKnopf, MELDUNG: MELDUNG, KNOPF: KNOPF };
 })();

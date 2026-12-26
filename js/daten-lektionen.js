@@ -99,15 +99,12 @@ var LEKTIONEN = [
         uebung: { art: "Fragen zum Bild", aufgabe: "Schau dir das Bild an und beantworte die Frage.", fragen: [
           { bild: "halle", frage: "Wie viele Pfeile schießt du hier pro Passe?",
             antworten: ["3 Pfeile", "6 Pfeile", "9 Pfeile"], richtig: "3 Pfeile",
-            tipp: "Achte darauf, ob hier drinnen oder draußen geschossen wird.",
             erklaerung: "In der Halle sind es 3 Pfeile pro Passe, im Freien 6 Pfeile." },
           { bild: "feldBergauf", frage: "Du schießt bergauf. Wohin zielst du im Vergleich zur Ebene?",
             antworten: ["Höher", "Tiefer", "Genauso"], richtig: "Tiefer",
-            tipp: "Denk an den waagerechten Weg zum Ziel. Ist er am Hang länger oder kürzer?",
             erklaerung: "Der waagerechte Weg zum Ziel ist am Hang kürzer. Deshalb zielst du etwas tiefer, bergauf und auch bergab." },
           { bild: "tier", frage: "Was ist hier unbekannt?",
             antworten: ["Wie viele Punkte das Ziel gibt", "Wie viele Pfeile du schießen darfst", "Wie weit das Ziel weg ist"], richtig: "Wie weit das Ziel weg ist",
-            tipp: "Beim Feldbogen musst du das manchmal auch selbst schätzen.",
             erklaerung: "Beim 3D-Schießen ist die Entfernung nicht angegeben. Du musst sie selbst schätzen." }
         ] } }
     ]
@@ -121,6 +118,7 @@ var LEKTIONEN = [
         text: [{ bild: "sicherStehen" }, { schritte: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
           "Lege den Pfeil erst auf die Sehne, wenn du sicher an deinem Platz stehst, niemals im Gehen.",
+          "Wenn du mit anderen schießt, lege erst einen Pfeil ein, wenn alle an oder hinter der Schießlinie stehen. Schieße auch erst dann.",
           "Schieße nie senkrecht in die Luft, denn du weißt nicht, wo der Pfeil landet.",
           "Neben und hinter dem Ziel muss alles frei und sicher sein.",
           "Renne nie, schon gar nicht mit Pfeilen in der Hand.",
@@ -140,7 +138,7 @@ var LEKTIONEN = [
       { titel: "Kaputte Pfeile und zwei goldene Regeln",
         text: [
           { bild: "pfeilKaputt" },
-          "Ein beschädigter Pfeil kann beim Schuss brechen und dich verletzen. Sortiere ihn deshalb sofort aus und schieße ihn nie wieder.",
+          "Ein beschädigter Pfeil kann beim Schuss brechen und dich verletzen. Sortiere ihn deshalb sofort aus.",
           { liste: [
             "<b>Nie ohne Pfeil schießen (Leerschuss):</b> Ohne Pfeil geht die ganze Kraft in den Bogen. Er kann brechen, und die Teile können dich verletzen.",
             "<b>Nie weiter ziehen als vorgesehen</b> und nicht lange im vollen Auszug bleiben. Sonst ermüdet vor allem ein Holzbogen und kann brechen."
@@ -150,21 +148,24 @@ var LEKTIONEN = [
           "Eine private Haftpflichtversicherung ist keine gesetzliche Pflicht, aber sehr sinnvoll. Bei Turnieren und auf Parcours wird sie verlangt."
         ] },
       { titel: "Finde den Fehler",
-        text: ["In jedem Bild macht jemand etwas falsch. Findest du alle vier Fehler?"],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Fehler.", bilder: [
-          // Mit dem Foto ergänzen: flaechen = wo man tippen kann, je Teil [links, oben, Breite, Höhe] in Prozent, z. B. flaechen: { bogen: [40, 20, 15, 50] }
-          { bild: "fehlerRichtung",
-            richtig: "bogen", erklaerung: "Der Bogen zeigt auf Menschen. Richte ihn nur auf das Ziel.",
-            andere: { scheibe: "Die Scheibe steht sicher. Schau, wohin der Pfeil zeigt.", personen: "Die beiden stehen nur da. Schau, wer sie in Gefahr bringt." } },
+        text: ["In jedem Bild macht jemand etwas falsch. Wähle die richtige Antwort."],
+        uebung: { art: "Fragen zum Bild", fragen: [ // ohne "aufgabe" und "frage": Die Kachel zeigt nur Bild und Antworten
+          { bild: "fehlerZuFrueh",
+            antworten: ["Die Person steht zu nah an der Schießlinie.", "Der Pfeil ist zu früh eingelegt.", "Die anderen holen ihre Pfeile zu langsam."],
+            richtig: "Der Pfeil ist zu früh eingelegt.",
+            erklaerung: "Lege erst einen Pfeil ein, wenn alle an oder hinter der Schießlinie stehen." },
           { bild: "fehlerZiehen",
-            richtig: "person", erklaerung: "Die Person steht direkt vor der Scheibe. Stell dich seitlich daneben und halte die Scheibe fest.",
-            andere: { scheibe: "Mit der Scheibe ist alles in Ordnung. Schau, wo die Person steht." } },
+            antworten: ["Jemand steht direkt hinter dem Pfeil.", "Die Person zieht den Pfeil zu langsam heraus.", "Die Person hält die Scheibe mit der Hand fest."],
+            richtig: "Jemand steht direkt hinter dem Pfeil.",
+            erklaerung: "Beim Herausziehen kann der Pfeil die andere Person verletzen. Prüfe vorher, dass dort niemand steht." },
           { bild: "fehlerGehen",
-            richtig: "bogen", erklaerung: "Der Pfeil liegt schon beim Gehen auf der Sehne. Nocke ihn erst an der Schießlinie ein.",
-            andere: { linie: "Die Schießlinie ist richtig. Schau, was die Person trägt.", person: "Gehen ist in Ordnung. Schau, was die Person trägt." } },
-          { bild: "fehlerKoecher",
-            richtig: "splitter", erklaerung: "Dieser Schaft ist gesplittert. Sortiere kaputte Pfeile sofort aus.",
-            andere: { koecher: "Der Köcher ist in Ordnung. Schau dir die Pfeile genau an.", pfeile: "Dieser Pfeil ist heil. Schau dir die anderen an." } }
+            antworten: ["Die Person geht allein zur Schießlinie.", "Die Person trägt den Bogen in der falschen Hand.", "Der Pfeil liegt schon beim Gehen auf der Sehne."],
+            richtig: "Der Pfeil liegt schon beim Gehen auf der Sehne.",
+            erklaerung: "Lege den Pfeil erst ein, wenn du sicher an deinem Platz stehst." },
+          { bild: "fehlerSplitter",
+            antworten: ["Der Pfeil ist zu lang für den Bogen.", "Der Pfeil ist beschädigt.", "Der Pfeil liegt auf der falschen Seite."],
+            richtig: "Der Pfeil ist beschädigt.",
+            erklaerung: "Der Schaft ist gesplittert und kann beim Schuss brechen. Sortiere den Pfeil sofort aus." }
         ] } }
     ]
   },
