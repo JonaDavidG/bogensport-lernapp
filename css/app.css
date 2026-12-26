@@ -203,14 +203,14 @@ p { margin: 0 0 1rem; }
 .aufzaehlung li + li { margin-top: .5rem; }
 /* Nummerierungen: weiße Zahl im blauen Kreis (Wunsch J, 26.12.2026) */
 ol.aufzaehlung { list-style: none; padding-left: 0; counter-reset: punkt; }
-ol.aufzaehlung li { position: relative; padding-left: 2.5rem; counter-increment: punkt; }
-ol.aufzaehlung li + li { margin-top: .75rem; }
-ol.aufzaehlung li::before { content: counter(punkt); position: absolute; left: 0; top: 0; }
+ol.aufzaehlung li { position: relative; padding-left: 3.25rem; counter-increment: punkt; }
+ol.aufzaehlung li + li { margin-top: 1rem; }
+ol.aufzaehlung li::before { content: counter(punkt); position: absolute; left: 0; top: -.25rem; } /* Kreis ist 8 px höher als eine Textzeile */
 ol.aufzaehlung li::before, .nummer, .reihenfolge .schritt::before {
-  display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
-  background: var(--blau); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1;
+  display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--blau); color: var(--auf-farbe); font-size: var(--fs-2); font-weight: 700; font-style: italic; line-height: 1;
 }
-.mit-nummer { display: flex; align-items: center; gap: .75rem; }
+.mit-nummer { display: flex; align-items: center; gap: 1rem; }
 main h3 { margin: 1.5rem 0 .5rem; font-size: var(--fs-3); line-height: 1.25; }
 
 /* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
