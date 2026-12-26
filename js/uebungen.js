@@ -35,14 +35,14 @@ var Uebungen = (function () {
     zeigeGanz(m);
   }
   /*
-    Falsche Antwort: motivieren statt Tipps geben (Wunsch J, 26.12.2026, gilt für alle Übungen).
+    Falsche Antwort: klar sagen, dass es falsch war, dann motivieren. Keine Tipps (Wunsch J, 26.12.2026, gilt für alle Übungen).
     Die Sätze wechseln sich ab. davor: optional ein kurzer Satz, z. B. was gerade angetippt wurde.
   */
   var MUTMACHER = [
-    "Guter Versuch! Probier es gleich noch einmal.",
-    "Bleib dran, du schaffst das!",
-    "Kein Problem, aus Fehlern lernst du. Versuch es noch einmal!",
-    "Nicht aufgeben, du bist auf einem guten Weg!"
+    "Leider ist das nicht richtig. Probier es gleich noch einmal!",
+    "Fast! Das ist noch nicht richtig. Bleib dran!",
+    "Das stimmt leider nicht. Versuch es noch einmal, du schaffst das!",
+    "Das ist leider falsch. Kein Problem, aus Fehlern lernst du!"
   ];
   var mutNr = 0;
   function ermutige(feld, davor) {
@@ -312,7 +312,12 @@ var Uebungen = (function () {
         z.classList.toggle("ist-falsch", !stimmt);
         return !stimmt;
       }).length;
-      if (falsch) { ermutige(feld, falsch < zeilen.length ? (zeilen.length - falsch) + " von " + zeilen.length + " stehen schon richtig." : ""); return; }
+      if (falsch) {
+        var schonRichtig = zeilen.length - falsch;
+        if (schonRichtig) melde(feld, false, "Die Reihenfolge stimmt noch nicht. " + schonRichtig + " von " + zeilen.length + " Schritten sind schon richtig. Bleib dran!");
+        else ermutige(feld);
+        return;
+      }
       liste.classList.add("geloest");
       melde(feld, true, "Richtig. " + u.erklaerung);
       zeigeKnopf(feld, "Nochmal üben", function () { FORMATE["Reihenfolge bilden"](feld, u); });
