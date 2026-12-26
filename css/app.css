@@ -475,6 +475,12 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .reihenfolge .ist-richtig .schritt::after { content: "✓"; margin-left: auto; color: var(--gruen); font-weight: 700; }   /* nicht nur Farbe (G-06) */
 .reihenfolge .ist-falsch .schritt::after { content: "✗"; margin-left: auto; color: var(--rot); font-weight: 700; }
 .reihenfolge.geloest .griff-ziehen { visibility: hidden; }
+/* Karte in der Hand: etwas größer, leicht schräg und mit Schatten. Der Weg des Fingers kommt aus js/uebungen.js (sortierbar). */
+.reihenfolge li { position: relative; -webkit-touch-callout: none; transition: rotate .15s ease-out, scale .15s ease-out, box-shadow .15s ease-out; }
+.reihenfolge:not(.geloest) li { cursor: grab; }
+.reihenfolge li.getragen { z-index: 3; rotate: -2.5deg; scale: 1.04; border-color: var(--blau); box-shadow: 0 12px 24px rgba(0, 0, 0, .28); cursor: grabbing; }
+.reihenfolge li.landet { z-index: 2; transition: translate .2s ease-out, rotate .2s ease-out, scale .2s ease-out, box-shadow .2s ease-out; animation: gelandet .7s ease-out; }
+@keyframes gelandet { 0%, 40% { background: var(--blau-hauch); border-color: var(--blau); } }
 
 /* Zuordnung und Bild beschriften */
 .zuordnung { display: grid; grid-template-columns: minmax(max-content, 2fr) 3fr; gap: .75rem; }
@@ -567,11 +573,15 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .kaufliste input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--blau); }
 .kaufliste input:checked + span { color: var(--grau); text-decoration: line-through; }
 
-/* Pfiffsignale */
-.pfiffe { display: grid; gap: .5rem; margin-bottom: 1rem; }
-.pfiffe button { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); text-align: left; }
-.pfiffe svg.ic { color: var(--blau); }
-.pfiffe button:active { background: var(--gedrueckt); }
+/* Ampel (Lektion Regeln am Schießplatz, Wunsch J, 26.12.2026) */
+.ampel { list-style: none; width: fit-content; margin: 0 0 1rem; padding: 0; }
+.ampel li { display: flex; align-items: center; gap: 1rem; line-height: 1.25; }
+/* Das Gehäuse besteht aus drei Teilen, einem je Zeile. So steht jede Erklärung genau neben ihrem Licht. */
+.licht { flex: none; display: grid; place-items: center; width: 72px; height: 64px; background: #1C1C1C; border: solid var(--linie); border-width: 0 1px; }
+.ampel li:first-child .licht { height: 72px; padding-top: 8px; border-top-width: 1px; border-radius: 24px 24px 0 0; }
+.ampel li:last-child .licht { height: 72px; padding-bottom: 8px; border-bottom-width: 1px; border-radius: 0 0 24px 24px; }
+.licht::before { content: ""; width: 48px; height: 48px; border-radius: 50%; background: var(--licht); }
+.licht.rot { --licht: #E53935; } .licht.gelb { --licht: #F5C518; } .licht.gruen { --licht: #43A047; }
 
 /* ---------- Bilder (js/bilder.js) ---------- */
 .bild { margin: 0 0 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }

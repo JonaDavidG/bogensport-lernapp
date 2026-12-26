@@ -152,6 +152,121 @@ var Uebungen = (function () {
     });
   }
 
+  /*
+    Karten einer Liste umsortieren (Wunsch J, 26.12.2026). Vorbilder: Nielsen Norman Group, "Drag-and-Drop" (2020),
+    und die Gestaltungsregeln von react-beautiful-dnd (Atlassian). Daraus kommen diese Regeln:
+    1. Aufnehmen: Die Karte hebt sich sofort sichtbar ab (größer, leicht schräg, Schatten, kurze Vibration).
+    2. Ziehen: Sie folgt genau dem Finger. Die anderen Karten rücken schon beim Ziehen zur Seite, nichts springt.
+    3. Ablegen: Sie gleitet in die Lücke und leuchtet kurz blau, damit man sieht, wo sie gelandet ist.
+    Am Griff startet das Ziehen sofort. Auf dem Rest der Karte muss man kurz gedrückt halten, sonst könnte man nicht mehr scrollen.
+  */
+  function sortierbar(liste, geaendert) {
+    var HALTEN = 180;      // Millisekunden gedrückt halten, bis die Karte aufgenommen wird
+    var RAND = 72;         // so nah am oberen oder unteren Rand (in Pixeln) scrollt die Seite mit
+    var karte = null;      // Karte, die gerade gezogen wird
+    var warten = null;     // Zeitgeber beim Gedrückthalten
+    var finger, start;     // Finger jetzt und beim Aufsetzen
+    var ersterPlatz, ersterScroll;
+
+    function beginn(e) {
+      var zeile = e.target.closest("li");
+      if (!zeile || karte || e.button > 0 || !e.isPrimary || liste.classList.contains("geloest")) return;
+      finger = start = { x: e.clientX, y: e.clientY };
+      document.addEventListener("pointermove", bewegen);
+      document.addEventListener("pointerup", ende);
+      document.addEventListener("pointercancel", ende);
+      if (e.target.closest(".griff-ziehen")) { e.preventDefault(); nimmAuf(zeile); return; }
+      warten = setTimeout(function () { nimmAuf(zeile); }, HALTEN);
+    }
+
+    function nimmAuf(zeile) {
+      warten = null;
+      karte = zeile;
+      ersterPlatz = karte.offsetTop;
+      ersterScroll = App.inhalt.scrollTop;
+      var r = karte.getBoundingClientRect();
+      karte.style.transformOrigin = start.x - r.left + "px " + (start.y - r.top) + "px";   // kippt um den Finger
+      karte.classList.remove("landet");
+      karte.classList.add("getragen");
+      Feedback.aufnehmen();
+      setze();
+      requestAnimationFrame(scrolleAmRand);
+    }
+
+    function bewegen(e) {
+      finger = { x: e.clientX, y: e.clientY };
+      if (karte) { setze(); return; }
+      // Bewegt sich der Finger, bevor die Karte aufgenommen ist, möchte man scrollen
+      if (Math.hypot(finger.x - start.x, finger.y - start.y) > 8) ende();
+    }
+
+    /* Karte unter den Finger setzen und Nachbarn tauschen lassen */
+    function setze() {
+      var oben = ersterPlatz + finger.y - start.y + App.inhalt.scrollTop - ersterScroll;   // hier soll die Karte sein
+      var unten = oben + karte.offsetHeight;
+      var mitte = function (el) { return el.offsetTop + el.offsetHeight / 2; };
+      var davor, danach;
+      // Der Nachbar macht Platz, sobald der Rand der Karte über seine Mitte kommt
+      while ((davor = karte.previousElementSibling) && oben < mitte(davor)) tausche(davor, karte.nextElementSibling);
+      while ((danach = karte.nextElementSibling) && unten > mitte(danach)) tausche(danach, karte);
+      var x = Math.max(-24, Math.min(24, finger.x - start.x));   // zur Seite nur bis zum Bildschirmrand
+      karte.style.translate = x + "px " + (oben - karte.offsetTop) + "px";
+    }
+    function tausche(nachbar, vor) {
+      gleite([nachbar], function () { liste.insertBefore(nachbar, vor); });
+      Feedback.vorbei();
+      geaendert();
+    }
+
+    /* Läuft, solange die Karte in der Hand ist: Am Rand scrollt die Seite mit, je näher, desto schneller */
+    function scrolleAmRand() {
+      if (!karte || !karte.isConnected) return;
+      var r = App.inhalt.getBoundingClientRect();
+      var tempo = Math.max(0, finger.y - (r.bottom - RAND)) - Math.max(0, r.top + RAND - finger.y);
+      if (tempo) {
+        App.inhalt.scrollTop += Math.max(-10, Math.min(10, tempo / 6));
+        setze();
+      }
+      requestAnimationFrame(scrolleAmRand);
+    }
+
+    function ende() {
+      clearTimeout(warten);
+      document.removeEventListener("pointermove", bewegen);
+      document.removeEventListener("pointerup", ende);
+      document.removeEventListener("pointercancel", ende);
+      if (!karte) return;
+      var k = karte;
+      karte = null;
+      k.classList.remove("getragen");
+      k.classList.add("landet");
+      k.style.translate = "";                       // gleitet in die Lücke, siehe .landet in css/app.css
+      Feedback.aufnehmen();
+      setTimeout(function () { k.classList.remove("landet"); }, 700);
+      // Nach dem Ziehen folgt noch ein "click". Der soll die Karte nicht auswählen.
+      var stopp = function (e) { e.stopPropagation(); e.preventDefault(); };
+      document.addEventListener("click", stopp, { capture: true, once: true });
+      setTimeout(function () { document.removeEventListener("click", stopp, true); }, 50);
+    }
+
+    liste.addEventListener("pointerdown", beginn);
+    // Mit einer Karte in der Hand soll die Seite nicht scrollen und kein Menü aufgehen
+    liste.addEventListener("touchmove", function (e) { if (karte) e.preventDefault(); }, { passive: false });
+    liste.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+
+  /* Elemente gleiten weich an ihren neuen Platz, wenn aendern() die Reihenfolge ändert */
+  function gleite(elemente, aendern) {
+    var vorher = elemente.map(function (el) { return el.getBoundingClientRect().top; });
+    aendern();
+    if (!elemente[0].animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    elemente.forEach(function (el, i) {
+      el.getAnimations().forEach(function (a) { if (a.id === "gleiten") a.cancel(); });
+      var weg = vorher[i] - el.getBoundingClientRect().top;
+      if (weg) el.animate([{ translate: "0 " + weg + "px" }, { translate: "0 0" }], { id: "gleiten", duration: 180, easing: "ease-out" });
+    });
+  }
+
   /* Übungen, die ohne Foto nicht gehen: Platzhalter und kurzer Hinweis */
   function wartetAufFoto(name) {
     return bild(name) + '<p class="klein">Diese Übung funktioniert, sobald das Bild eingefügt ist.</p>';
@@ -269,7 +384,10 @@ var Uebungen = (function () {
       leereMeldung(feld);
     }
 
-    // Weg 1: zwei Schritte antippen, sie tauschen die Plätze
+    // Weg 1: Karte mit dem Finger aufnehmen und an ihren Platz ziehen
+    sortierbar(liste, geaendert);
+
+    // Weg 2: zwei Schritte antippen, sie tauschen die Plätze (geht auch mit der Tastatur)
     liste.addEventListener("click", function (e) {
       var knopf = e.target.closest(".schritt");
       if (!knopf || liste.classList.contains("geloest")) return;
@@ -278,38 +396,17 @@ var Uebungen = (function () {
       gewaehlt.classList.remove("gewaehlt");
       gewaehlt.querySelector(".schritt").removeAttribute("aria-pressed");
       if (gewaehlt !== zeile) {
-        var platz = document.createElement("li");
-        liste.replaceChild(platz, gewaehlt);
-        liste.replaceChild(gewaehlt, zeile);
-        liste.replaceChild(zeile, platz);
+        var erste = gewaehlt;
+        gleite(Array.prototype.slice.call(liste.children), function () {
+          var platz = document.createElement("li");
+          liste.replaceChild(platz, erste);
+          liste.replaceChild(erste, zeile);
+          liste.replaceChild(zeile, platz);
+        });
         knopf.focus({ preventScroll: true });
         geaendert();
       }
       gewaehlt = null;
-    });
-
-    // Weg 2: am Griff ziehen. Nachbarn rücken zur Seite, sobald der Finger über ihre Mitte kommt.
-    liste.addEventListener("pointerdown", function (e) {
-      var griff = e.target.closest(".griff-ziehen");
-      if (!griff || liste.classList.contains("geloest")) return;
-      e.preventDefault();
-      var zeile = griff.parentNode;
-      zeile.classList.add("gewaehlt");
-      function bewegen(e) {
-        var davor = zeile.previousElementSibling, danach = zeile.nextElementSibling;
-        var mitte = function (el) { var r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-        if (davor && e.clientY < mitte(davor)) { liste.insertBefore(davor, danach); geaendert(); }
-        else if (danach && e.clientY > mitte(danach)) { liste.insertBefore(danach, zeile); geaendert(); }
-      }
-      function ende() {
-        zeile.classList.remove("gewaehlt");
-        document.removeEventListener("pointermove", bewegen);
-        document.removeEventListener("pointerup", ende);
-        document.removeEventListener("pointercancel", ende);
-      }
-      document.addEventListener("pointermove", bewegen);
-      document.addEventListener("pointerup", ende);
-      document.addEventListener("pointercancel", ende);
     });
 
     zeigeKnopfOhneScrollen("Prüfen", function () {

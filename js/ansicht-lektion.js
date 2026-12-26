@@ -30,9 +30,6 @@ var AnsichtLektion = (function () {
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
       (abschnitt.uebung ? uebung(abschnitt.uebung) : "");
-    App.inhalt.querySelectorAll("[data-pfiffe]").forEach(function (k) {
-      k.addEventListener("click", function () { Feedback.pfiffe(Number(k.dataset.pfiffe)); });
-    });
 
     App.setzeFuss('<div class="lektion-nav">' +
       (nr > 1
@@ -129,9 +126,9 @@ var AnsichtLektion = (function () {
     if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
     if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
-    if (a.pfiffe) return '<div class="pfiffe">' + a.pfiffe.map(function (p) {
-      return '<button data-pfiffe="' + p.anzahl + '">' + ICON.tonAn + "<span><b>" + p.name + ":</b> " + p.text + "</span></button>";
-    }).join("") + "</div>";
+    if (a.ampel) return '<ul class="ampel">' + a.ampel.map(function (l) {
+      return '<li><span class="licht ' + l.farbe + '"></span><span><b>' + l.name + ":</b> " + l.text + "</span></li>";
+    }).join("") + "</ul>";
     if (a.webseite) return '<div class="weblink"><a class="knopf sekundaer" href="' + a.webseite + '" target="_blank" rel="noopener">' + a.name + ICON.linkExtern +
       '</a><p class="klein">' + a.hinweis + "</p></div>";
     if (a.liste) return '<ul class="aufzaehlung">' + a.liste.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";

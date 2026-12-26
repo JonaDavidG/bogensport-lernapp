@@ -19,7 +19,7 @@
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
-                           {pfiffe: [...]}            Pfiffsignale zum Anhören
+                           {ampel: [...]}             Ampel mit drei Lichtern, daneben steht die Bedeutung
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
   Reihenfolge der Liste = empfohlener Lernweg (Namen und Reihenfolge: J, 25.12.2026).
@@ -184,34 +184,35 @@ var LEKTIONEN = [
           "Zieh den Bogen nie über dem Kopf aus. Sonst kann sich ein Pfeil lösen und weit über den Platz fliegen.",
           "Tritt nach deinem letzten Pfeil hinter die Linie zurück.",
           "Geh nie allein zur Scheibe. Warte auf das Zeichen, dass alle gehen.",
-          "Stell dich nie hinter ein Pfeilfangnetz, denn es hält nicht jeden Pfeil auf."
+          "Wenn du gerade Pause machst, bleib hinter der Schießlinie und störe die anderen nicht beim Schießen."
         ] }] },
-      { titel: "Warnruf",
+      { titel: "Signale",
         text: [
-          { bild: "warnruf" },
+          "Im Vereinstraining gibt es meist ein Signal zum Pfeileholen, zum Beispiel einen Pfiff oder einen Ton. Es kommt, sobald die letzte Person mit ihrer Passe fertig ist.",
+          "Erst dann gehen alle gleichzeitig zu den Scheiben. Frag in deinem Verein, welche Zeichen dort gelten.",
+          { zwischentitel: "Warnruf" },
           "Ruft jemand „Halt“ oder „Stopp“, besteht Gefahr. Dann schießt niemand mehr, auch nicht schnell den letzten Pfeil.",
           "Senke den Bogen und stecke den Pfeil zurück in den Köcher. Warte, bis das Schießen wieder freigegeben wird."
         ] },
       { titel: "Pfiffe und Ampel",
         text: [
-          "Bei Turnieren gibt die Schießleitung Zeichen mit der Pfeife. Tippe auf ein Signal, um es anzuhören.",
-          { pfiffe: [   // vereinfacht nach DSB-Sportordnung 2027, Teil 6, Nr. 6.3.1.1
-            { anzahl: 2, name: "2 Pfiffe", text: "Die nächste Gruppe geht an die Schießlinie." },
-            { anzahl: 1, name: "1 Pfiff", text: "Du darfst schießen." },
-            { anzahl: 3, name: "3 Pfiffe", text: "Alle holen ihre Pfeile." },
-            { anzahl: 7, name: "Viele Pfiffe", text: "Gefahr! Hör sofort auf zu schießen." }
+          "Bei Turnieren gibt die Schießleitung Zeichen mit der Pfeife:",
+          { liste: [   // vereinfacht nach DSB-Sportordnung 2027, Teil 6, Nr. 6.3.1.1
+            "<b>2 Pfiffe:</b> Die nächste Gruppe geht an die Schießlinie.",
+            "<b>1 Pfiff:</b> Du darfst schießen.",
+            "<b>3 Pfiffe:</b> Alle holen ihre Pfeile.",
+            "<b>Viele Pfiffe:</b> Gefahr! Hör sofort auf zu schießen."
           ] },
-          { zwischentitel: "Die Ampel" },
-          { liste: [
-            "<b>Grün:</b> Du darfst schießen.",
-            "<b>Gelb:</b> Du hast noch 30 Sekunden.",
-            "<b>Rot:</b> Niemand schießt."
-          ] },
-          "Frag in deinem Verein, welche Zeichen dort gelten."
+          "Oft zeigt zusätzlich eine Ampel, ob du schießen darfst:",
+          { ampel: [
+            { farbe: "rot", name: "Rot", text: "Niemand schießt." },
+            { farbe: "gelb", name: "Gelb", text: "Du hast noch 30&nbsp;Sekunden." },
+            { farbe: "gruen", name: "Grün", text: "Du darfst schießen." }
+          ] }
         ] },
       { titel: "Der Ablauf an der Schießlinie",
         text: [],
-        uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge. Zieh sie am Griff oder tippe zwei Schritte an, um sie zu tauschen.",
+        uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge. Halte einen Schritt gedrückt und zieh ihn an seinen Platz. Oder tippe zwei Schritte an, um sie zu tauschen.",
           schritte: ["Zur Schießlinie gehen", "Pfeil auf die Sehne legen", "Alle Pfeile schießen", "Hinter die Linie zurücktreten", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
           erklaerung: "So ist niemand vor der Schießlinie, solange noch jemand schießt." } }
     ]
