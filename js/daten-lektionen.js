@@ -183,6 +183,7 @@ var LEKTIONEN = [
           "Schieße nur direkt von der Schießlinie aus, nicht davor und nicht dahinter.",
           "Zieh den Bogen nie über dem Kopf aus. Sonst kann sich ein Pfeil lösen und weit über den Platz fliegen.",
           "Tritt nach deinem letzten Pfeil hinter die Linie zurück.",
+          "Stell deinen Bogen nach dem Schießen mit genug Abstand hinter der Schießlinie ab.",
           "Geh nie allein zur Scheibe. Warte auf das Zeichen, dass alle gehen.",
           "Wenn du gerade Pause machst, bleib hinter der Schießlinie und störe die anderen nicht beim Schießen."
         ] }] },
