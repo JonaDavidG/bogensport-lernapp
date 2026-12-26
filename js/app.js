@@ -11,7 +11,7 @@
     #fortschritt               ansicht-fortschritt.js
     #tools                     ansicht-tools.js
     #werkzeug/<name>           ansicht-tools.js
-    #lektion/<id>/<1–5>        ansicht-lektion.js
+    #lektion/<id>/<Abschnitt>  ansicht-lektion.js
     #lektion/<id>/fertig       ansicht-lektion.js (Abschluss mit Lob)
     #einstellungen             ansicht-einstellungen.js
 */
@@ -56,21 +56,33 @@ App.nummer = function (lektion) { return LEKTIONEN.indexOf(lektion) + 1; };
 App.bereichName = function (id) {
   return BEREICHE.find(function (b) { return b.id === id; }).name;
 };
+/* Fertig = alle Abschnitte erledigt */
+App.istFertig = function (lektion) {
+  return Speicher.erledigt(lektion.id) >= lektion.abschnitte.length;
+};
+/*
+  Volle Ringe der Zielscheibe (0–5). Bei 5 Abschnitten füllt jeder Abschnitt einen Ring.
+  Hat eine Lektion mehr Abschnitte, steht in "ringe", nach welchem Abschnitt der jeweilige Ring voll ist.
+*/
+App.ringe = function (lektion) {
+  var erledigt = Speicher.erledigt(lektion.id);
+  return (lektion.ringe || [1, 2, 3, 4, 5]).filter(function (abschnitt) { return erledigt >= abschnitt; }).length;
+};
 /* Empfohlene Lektion = erste Lektion im Lernweg, die noch nicht fertig ist */
 App.empfohlen = function () {
-  return LEKTIONEN.find(function (l) { return Speicher.erledigt(l.id) < 5; }) || null;
+  return LEKTIONEN.find(function (l) { return !App.istFertig(l); }) || null;
 };
 App.anzahlFertig = function () {
-  return LEKTIONEN.filter(function (l) { return Speicher.erledigt(l.id) >= 5; }).length;
+  return LEKTIONEN.filter(App.istFertig).length;
 };
 App.irgendwasGelernt = function () {
   return LEKTIONEN.some(function (l) { return Speicher.erledigt(l.id) > 0; });
 };
-/* Prozent eines Wissensbereichs (alle Abschnitte zusammen) */
+/* Prozent eines Wissensbereichs, jede Lektion zählt gleich viel */
 App.bereichProzent = function (bereichId) {
   var lektionen = LEKTIONEN.filter(function (l) { return l.bereich === bereichId; });
-  var summe = lektionen.reduce(function (s, l) { return s + Speicher.erledigt(l.id); }, 0);
-  return Math.round(summe / (lektionen.length * 5) * 100);
+  var summe = lektionen.reduce(function (s, l) { return s + Math.min(Speicher.erledigt(l.id) / l.abschnitte.length, 1); }, 0);
+  return Math.round(summe / lektionen.length * 100);
 };
 
 /* ---------- Bausteine, die mehrere Ansichten nutzen ---------- */
@@ -87,8 +99,8 @@ App.gesamtfortschritt = function () {
 
 App.scheibeMitZahl = function (lektion, groesse) {
   var n = Speicher.erledigt(lektion.id);
-  return '<span class="scheibe-mit-zahl">' + zielscheibe(n, groesse, n + " von 5 Abschnitten") +
-    '<span class="zahl" aria-hidden="true">' + n + "/5</span></span>";
+  return '<span class="scheibe-mit-zahl">' + zielscheibe(App.ringe(lektion), groesse, n + " von " + lektion.abschnitte.length + " Abschnitten") +
+    '<span class="zahl" aria-hidden="true">' + n + "/" + lektion.abschnitte.length + "</span></span>";
 };
 
 /* Kopfzeile: optional Zurück-Knopf, in der Mitte z. B. der Titel eines Tabs, rechts immer das Zahnrad (außer in den Einstellungen) */

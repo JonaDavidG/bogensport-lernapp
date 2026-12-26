@@ -10,7 +10,8 @@
     titel      Name auf dem Lernpfad
     untertitel ein Satz, worum es geht
     bereich    Kürzel des Wissensbereichs (siehe BEREICHE)
-    abschnitte genau 5 Abschnitte, jeder mit:
+    ringe      (nur bei mehr als 5 Abschnitten) nach welchem Abschnitt die 5 Ringe der Zielscheibe voll sind
+    abschnitte meist 5 Abschnitte, jeder mit:
                  titel   Überschrift
                  text    Liste von Bausteinen:
                            "Text"                     ein Absatz (lange Texte auf mehrere Absätze verteilen)
@@ -22,6 +23,7 @@
                            {begriffe: [["Wort", "Erklärung"]]}  Fachbegriffe, das Wort fett, die Erklärung darunter
                            {ampel: [...]}             Ampel mit drei Lichtern, daneben steht die Bedeutung
                  bild    (optional) Beschreibung eines Platzhalterbilds
+                 karte   (optional) {begriff, erklaerung: ["Satz", ...], bild: "name"} Lernkarte zum Umdrehen, bild ist optional
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
   Reihenfolge der Liste = empfohlener Lernweg (Namen und Reihenfolge: J, 25.12.2026).
   Die id einer Lektion nie ändern, sonst geht der gespeicherte Lernstand verloren.
@@ -221,50 +223,58 @@ var LEKTIONEN = [
   },
   {
     id: "fachbegriffe", titel: "Wichtige Fachbegriffe", untertitel: "Wörter, die du im Training oft hörst", bereich: "pfl",
+    ringe: [1, 4, 7, 10, 11],   // Einleitung, dann je 3 Lernkarten, dann die Übung (Wunsch J, 26.12.2026)
     abschnitte: [
       { titel: "Warum Fachbegriffe?",
         text: [
           { bild: "training" },
           "Im Training fallen viele neue Wörter. Diese Fachsprache kann am Anfang verwirren, und man kann sich nicht alles gleich merken.",
           "Lass uns deshalb die wichtigsten Fachbegriffe durchgehen.",
-          "Diese und viele weitere findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."
+          "Diese und viele weitere findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools.",
+          "In den weiteren Lektionen lernst du nach und nach noch mehr Fachbegriffe kennen."
         ] },
-      { titel: "Rund um den Bogen",
-        text: [{ bild: "bogenHalten" }, { begriffe: [
-          ["Bogenhand", "Sie hält den Bogen."],
-          ["Zughand", "Sie zieht die Sehne."],
-          ["Sehne", "Die Schnur, die den Pfeil antreibt."],
-          ["Wurfarme", "Sie biegen sich beim Ziehen und speichern die Kraft."],
-          ["Zuggewicht", "So viel Kraft brauchst du zum Ziehen. Es wird in Pfund (lbs) angegeben."]
-        ] }] },
-      { titel: "Rund um den Pfeil",
-        text: [{ bild: "pfeilNocke" }, { begriffe: [
-          ["Nocke", "Das hintere Ende des Pfeils. Es rastet auf der Sehne ein."],
-          ["Nockpunkt", "Die Stelle auf der Sehne, an die der Pfeil immer kommt."],
-          ["Einnocken", "Den Pfeil auf die Sehne stecken. Man sagt auch „einlegen“."],
-          ["Leitfeder", "Sie hat eine andere Farbe und zeigt dir, wie herum der Pfeil auf die Sehne gehört."],
-          ["Spine", "Er gibt an, wie stark sich ein Pfeil biegt."]
-        ] }] },
-      { titel: "Rund um den Schuss",
-        text: [{ bild: "vollauszug" }, { begriffe: [
-          ["Auszug", "Du ziehst die Sehne nach hinten."],
-          ["Ankerpunkt", "Die feste Stelle im Gesicht, an der deine Zughand stoppt."],
-          ["Lösen", "Du lässt die Sehne los."],
-          ["Nachhalten", "Du bleibst nach dem Schuss noch kurz in deiner Haltung."],
-          ["Passe", "Eine Runde mit 3 oder 6 Pfeilen. Danach holen alle ihre Pfeile."]
-        ] }] },
+      { titel: "Deine Ausrüstung", text: [],
+        karte: { begriff: "Rechtshand und Linkshand",
+          erklaerung: ["Es zählt die Hand, mit der du die Sehne ziehst.", "Rechtshand heißt: Du ziehst mit rechts und hältst den Bogen mit links. Bei Linkshand ist es umgekehrt."] } },
+      { titel: "Deine Ausrüstung", text: [],
+        karte: { begriff: "Standhöhe", bild: "standhoehe",
+          erklaerung: ["Der Abstand zwischen Griff und Sehne, wenn der Bogen aufgespannt ist."] } },
+      { titel: "Deine Ausrüstung", text: [],
+        karte: { begriff: "Leitfeder", bild: "pfeilNocke",
+          erklaerung: ["Diese Feder hat eine andere Farbe. Sie zeigt dir, wie herum der Pfeil auf die Sehne gehört."] } },
+      { titel: "Dein Schuss", text: [],
+        karte: { begriff: "Ankern", bild: "schritt6",
+          erklaerung: ["Du ziehst die Hand immer bis zur gleichen Stelle im Gesicht, zum Beispiel zum Mundwinkel.", "Diese Stelle heißt Ankerpunkt."] } },
+      { titel: "Dein Schuss", text: [],
+        karte: { begriff: "Ablassen", bild: "schritt7",
+          erklaerung: ["Du lässt die Sehne los, und der Pfeil fliegt.", "Man sagt auch „Lösen“."] } },
+      { titel: "Dein Schuss", text: [],
+        karte: { begriff: "Nachhalten", bild: "schritt8",
+          erklaerung: ["Du bleibst nach dem Schuss in deiner Haltung, bis der Pfeil im Ziel steckt."] } },
+      { titel: "Treffer und Wertung", text: [],
+        karte: { begriff: "Verreißen",
+          erklaerung: ["Du bewegst den Bogen oder die Hand beim Ablassen ruckartig zur Seite.", "Der Pfeil fliegt dann meist am Ziel vorbei."] } },
+      { titel: "Treffer und Wertung", text: [],
+        karte: { begriff: "Passe",
+          erklaerung: ["Eine Runde mit 3 oder 6 Pfeilen. Danach holen alle ihre Pfeile."] } },
+      { titel: "Treffer und Wertung", text: [],
+        karte: { begriff: "M und X",
+          erklaerung: ["So schreibst du besondere Schüsse auf den Wertungszettel.", "<b>M:</b> Fehlschuss, 0 Punkte", "<b>X:</b> Treffer ganz in der Mitte, 10 Punkte"] } },
       { titel: "Was gehört zusammen?",
         text: [],
         uebung: { art: "Zuordnung", aufgabe: "Verbinde jeden Begriff mit der passenden Erklärung.",
-          paare: [   // Die Erklärung verrät den Begriff nicht schon durch ein gleiches Wort
-            ["Ankerpunkt", "Hier stoppt deine Hand im Gesicht"],
-            ["Nocke", "Rastet auf der Sehne ein"],
-            ["Nockpunkt", "Hier sitzt der Pfeil immer auf der Sehne"],
-            ["Leitfeder", "Hat eine andere Farbe als die übrigen"],
-            ["Spine", "Wie stark sich ein Pfeil biegt"],
-            ["Wurfarme", "Speichern die Kraft beim Ziehen"],
-            ["Zuggewicht", "So viel Kraft brauchst du beim Ziehen"],
-            ["Nachhalten", "Nach dem Schuss kurz so stehen bleiben"]
+          anzahl: 4,   // jedes Mal vier andere Begriffe
+          paare: [     // Die Erklärung verrät den Begriff nicht schon durch ein gleiches Wort
+            ["Linkshand", "Den Bogen mit rechts halten"],
+            ["Standhöhe", "Abstand vom Griff zur Sehne"],
+            ["Leitfeder", "Zeigt, wie herum du den Pfeil einlegst"],
+            ["Ankern", "Die Hand an dieselbe Stelle im Gesicht ziehen"],
+            ["Ablassen", "Die Finger entspannen, der Pfeil fliegt los"],
+            ["Nachhalten", "Nach dem Schuss kurz so stehen bleiben"],
+            ["Verreißen", "Ein Ruck, und der Schuss geht daneben"],
+            ["Passe", "Eine Runde mit 3 oder 6 Pfeilen"],
+            ["M", "Fehlschuss, 0 Punkte"],
+            ["X", "Ganz in der Mitte, 10 Punkte"]
           ] } }
     ]
   },

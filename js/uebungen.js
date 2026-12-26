@@ -442,7 +442,7 @@ var Uebungen = (function () {
 
   FORMATE["Zuordnung"] = function (feld, u) {
     var JE_RUNDE = 4;      // mehr Paare passen nicht auf einen Blick auf das Handy
-    var paare = gemischt(u.paare);
+    var paare = gemischt(u.paare).slice(0, u.anzahl);   // "anzahl": nur so viele Paare, jedes Mal andere
     var runden = Math.ceil(paare.length / JE_RUNDE);
     var runde = 0;
 
@@ -454,7 +454,7 @@ var Uebungen = (function () {
           return '<button class="' + klasse + '" data-paar="' + jetzt.indexOf(p) + '">' + p[i] + "</button>";
         }).join("") + "</div>";
       };
-      feld.innerHTML = '<p class="zaehler">Runde ' + (runde + 1) + " von " + runden + "</p>" +
+      feld.innerHTML = (runden > 1 ? '<p class="zaehler">Runde ' + (runde + 1) + " von " + runden + "</p>" : "") +
         '<div class="zuordnung">' + spalte("begriff", jetzt, 0) + spalte("erklaerung", gemischt(jetzt), 1) + "</div>" + MELDUNG + KNOPF;
 
       function pruefe(b, e) {

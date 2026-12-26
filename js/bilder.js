@@ -30,9 +30,8 @@ var BILDER = {
   schiessplatz: { text: "Schießplatz von hinten: Wartelinie, Schießlinie und Scheiben", datei: "" },
   anDerLinie:   { text: "Mehrere Personen schießen von der Schießlinie, andere warten dahinter", datei: "" },
   training:     { text: "Im Training: Eine Person zeigt einer anderen etwas am Bogen", datei: "" },
-  bogenHalten:  { text: "Person mit Bogen, beide Hände, Sehne und Wurfarme sind zu sehen", datei: "" },
+  standhoehe:   { text: "Aufgespannter Bogen, der Abstand zwischen Griff und Sehne ist markiert", datei: "" },
   pfeilNocke:   { text: "Pfeil auf der Sehne von Nahem, mit Nocke und Leitfeder", datei: "" },
-  vollauszug:   { text: "Person im vollen Auszug von der Seite", datei: "" },
 
   /* Bogenarten */
   langbogen:     { text: "Langbogen", datei: "" },

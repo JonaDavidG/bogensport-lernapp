@@ -70,13 +70,13 @@ var AnsichtLernpfad = (function () {
   function station(l, ausgewaehlt, empfohlen) {
     var n = App.nummer(l);
     var erledigt = Speicher.erledigt(l.id);
-    var beschreibung = "Lektion " + n + ": " + l.titel + ", " + erledigt + " von 5 Abschnitten" +
+    var beschreibung = "Lektion " + n + ": " + l.titel + ", " + erledigt + " von " + l.abschnitte.length + " Abschnitten" +
       (empfohlen ? ", empfohlen" : "") + (ausgewaehlt ? ", ausgewählt, noch einmal antippen zum Starten" : "");
     return '<div class="station ' + (n % 2 === 0 ? "links" : "rechts") + (ausgewaehlt ? " ausgewaehlt" : "") + '" data-id="' + l.id + '" style="--einzug: ' + EINZUG[(n - 1) % EINZUG.length] + '%">' +
-      '<button class="knoten" aria-label="' + beschreibung + '" aria-pressed="' + ausgewaehlt + '">' + zielscheibe(erledigt, 64, "") + "</button>" +
+      '<button class="knoten" aria-label="' + beschreibung + '" aria-pressed="' + ausgewaehlt + '">' + zielscheibe(App.ringe(l), 64, "") + "</button>" +
       '<span class="etikett" aria-hidden="true">' +
         '<span class="name">' + l.titel + "</span>" +
-        '<span class="bereich">' + App.bereichName(l.bereich) + " · " + erledigt + "/5</span>" +
+        '<span class="bereich">' + App.bereichName(l.bereich) + " · " + erledigt + "/" + l.abschnitte.length + "</span>" +
       "</span></div>";
   }
 
@@ -85,7 +85,7 @@ var AnsichtLernpfad = (function () {
     - ganz am Anfang (noch nichts gelernt):         "Lernen starten"
     - empfohlene oder angefangene Lektion:          "Weiterlernen"
     - frei gewählte, noch nicht begonnene Lektion:  "Lektion starten"
-    - fertige Lektion (5/5):                        "Lektion wiederholen"
+    - fertige Lektion (alle Abschnitte):            "Lektion wiederholen"
     Hinter jeder Beschriftung steht der Pfeil ➤.
     Über dem Knopf steht nur der Name der Lektion, um die es geht (Wunsch J, 26.12.2026).
   */
@@ -93,7 +93,7 @@ var AnsichtLernpfad = (function () {
     var erledigt = Speicher.erledigt(l.id);
     var text, abschnitt = erledigt + 1;
     var pfeil = ICON.pfeilWeiter.replace('class="ic"', 'class="ic weiter-pfeil"');
-    if (erledigt >= 5) { text = "Lektion wiederholen"; abschnitt = 1; }
+    if (App.istFertig(l)) { text = "Lektion wiederholen"; abschnitt = 1; }
     else if (!App.irgendwasGelernt()) text = "Lernen starten";
     else if (l === empfohlen || erledigt > 0) text = "Weiterlernen";
     else text = "Lektion starten";
@@ -176,7 +176,7 @@ var AnsichtLernpfad = (function () {
     });
     // grün bis zur empfohlenen Lektion (alles davor ist lückenlos fertig)
     var fertigBis = 0;
-    while (fertigBis < LEKTIONEN.length && Speicher.erledigt(LEKTIONEN[fertigBis].id) >= 5) fertigBis++;
+    while (fertigBis < LEKTIONEN.length && App.istFertig(LEKTIONEN[fertigBis])) fertigBis++;
     var grau = "", gruen = "", n = punkte.length;
     // Startpunkt des Pfads: unten in der Mitte, direkt über der Knopfleiste. Von dort geht es zu Lektion 1.
     punkte.push({ x: pfad.offsetWidth / 2, y: pfad.offsetHeight });

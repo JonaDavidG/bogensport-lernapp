@@ -1,25 +1,26 @@
 /*
   Ansicht: Lektion
   ----------------
-  Jede Lektion hat genau 5 Abschnitte. Oben zeigt die Zielscheibe, wie viele erledigt sind.
+  Eine Lektion hat meist 5 Abschnitte. Oben zeigt die Zielscheibe, wie weit man ist (App.ringe in js/app.js).
   "Weiter" markiert den aktuellen Abschnitt als erledigt.
-  Nach Abschnitt 5 folgt der Abschluss (Wunsch J, 22.12.2026): Die Scheibe wandert von oben in die Mitte
+  Nach dem letzten Abschnitt folgt der Abschluss (Wunsch J, 22.12.2026): Die Scheibe wandert von oben in die Mitte
   und wird größer, dann trifft der Pfeil. Darunter stehen das Lob und zwei Knöpfe.
 */
 var AnsichtLektion = (function () {
 
   var startplatz = null; // Position der kleinen Scheibe oben, von dort startet die Animation im Abschluss
 
-  /* schritt: "1" bis "5" oder "fertig" (aus der Adresse) */
+  /* schritt: Nummer des Abschnitts oder "fertig" (aus der Adresse) */
   function zeige(l, schritt) {
-    if (schritt === "fertig" && Speicher.erledigt(l.id) >= 5) { zeigeAbschluss(l); return; }
-    var nr = Math.min(Math.max(parseInt(schritt, 10) || 1, 1), 5);
+    var anzahl = l.abschnitte.length;
+    if (schritt === "fertig" && App.istFertig(l)) { zeigeAbschluss(l); return; }
+    var nr = Math.min(Math.max(parseInt(schritt, 10) || 1, 1), anzahl);
     var abschnitt = l.abschnitte[nr - 1];
     var erledigt = Speicher.erledigt(l.id);
 
     App.setzeKopf(true,
-      '<div class="lektion-status">' + zielscheibe(erledigt, 48, erledigt + " von 5 Abschnitten erledigt") +
-      "<span>Abschnitt " + nr + " von 5</span></div>");
+      '<div class="lektion-status">' + zielscheibe(App.ringe(l), 48, erledigt + " von " + anzahl + " Abschnitten erledigt") +
+      "<span>Abschnitt " + nr + " von " + anzahl + "</span></div>");
     App.kopf.classList.add("lektion");
 
     App.inhalt.classList.add("grosser-text");
@@ -29,13 +30,17 @@ var AnsichtLektion = (function () {
       "<h2>" + abschnitt.titel + "</h2>" +
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
+      (abschnitt.karte ? lernkarte(abschnitt.karte) : "") +
       (abschnitt.uebung ? uebung(abschnitt.uebung) : "");
+
+    /* Der Hauptknopf ist erst blau, wenn die Übung gelöst oder die Lernkarte umgedreht ist. Antippen geht immer. */
+    var nochOffen = (nr === anzahl && abschnitt.uebung) || (abschnitt.karte && erledigt < nr);
 
     App.setzeFuss('<div class="lektion-nav">' +
       (nr > 1
         ? '<button class="knopf sekundaer" id="zurueck">' + ICON.links + "Zurück</button>"
         : '<button class="knopf sekundaer" disabled>' + ICON.links + "Zurück</button>") +
-      '<button class="knopf ' + (nr === 5 && abschnitt.uebung ? "sekundaer" : "primaer") + '" id="weiter">' + (nr === 5 ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
+      '<button class="knopf ' + (nochOffen ? "sekundaer" : "primaer") + '" id="weiter">' + (nr === anzahl ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
 
     /* "Abschließen" geht immer, sieht aber erst nach der gelösten Übung wie der Hauptknopf aus (Wunsch J, 26.12.2026) */
     if (abschnitt.uebung) {
@@ -44,11 +49,21 @@ var AnsichtLektion = (function () {
       Uebungen.starte(feld, abschnitt.uebung);
     }
 
+    if (abschnitt.karte) {
+      var karte = App.inhalt.querySelector(".lernkarte");
+      karte.addEventListener("click", function () {
+        var offen = karte.classList.toggle("umgedreht");
+        karte.querySelector(".vorn").setAttribute("aria-hidden", offen);
+        karte.querySelector(".hinten").setAttribute("aria-hidden", !offen);
+        document.getElementById("weiter").className = "knopf primaer";
+      });
+    }
+
     if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.ersetze("#lektion/" + l.id + "/" + (nr - 1)); });
     document.getElementById("weiter").addEventListener("click", function () {
       Speicher.abschnittErledigt(l.id, nr);
-      if (nr === 5) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
-      App.ersetze("#lektion/" + l.id + "/" + (nr < 5 ? nr + 1 : "fertig"));
+      if (nr === anzahl) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
+      App.ersetze("#lektion/" + l.id + "/" + (nr < anzahl ? nr + 1 : "fertig"));
     });
   }
 
@@ -57,7 +72,7 @@ var AnsichtLektion = (function () {
     var naechste = App.empfohlen(); // null, wenn alle Lektionen fertig sind
     App.auswahl = naechste ? naechste.id : l.id; // Lernpfad zeigt danach die nächste empfohlene Lektion
 
-    App.setzeKopf(true, '<div class="lektion-status"><span>5 von 5 Abschnitten</span></div>');
+    App.setzeKopf(true, '<div class="lektion-status"><span>' + l.abschnitte.length + " von " + l.abschnitte.length + " Abschnitten</span></div>");
     App.kopf.classList.add("lektion");
 
     App.inhalt.className = "abschluss";
@@ -136,6 +151,15 @@ var AnsichtLektion = (function () {
       '</a><p class="klein">' + a.hinweis + "</p></div>";
     if (a.liste) return '<ul class="aufzaehlung">' + a.liste.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
     return "<p>" + a + "</p>";
+  }
+
+  /* Eine Lernkarte als eigener Abschnitt: vorn der Begriff, hinten die Erklärung. Antippen dreht sie um. */
+  function lernkarte(k) {
+    return '<button class="lernkarte gross"><span class="innen">' +
+      '<span class="vorn"><span class="merkmal">' + k.begriff + '</span><span class="tipp">Zum Umdrehen antippen</span></span>' +
+      '<span class="hinten" aria-hidden="true">' + (k.bild ? bild(k.bild) : "") + "<b>" + k.begriff + "</b>" +
+        k.erklaerung.map(function (satz) { return "<span>" + satz + "</span>"; }).join("") + "</span>" +
+      "</span></button>";
   }
 
   /* Rahmen der Übung. Das Feld darin füllt js/uebungen.js. Ohne "aufgabe" fällt der Kopf der Kachel weg. */

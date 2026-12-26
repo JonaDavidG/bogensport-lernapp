@@ -27,7 +27,7 @@ var AnsichtFortschritt = (function () {
     var prozent = App.bereichProzent(b.id);
     var offen = !!App.offeneKlappen[b.id];
     var lektionen = LEKTIONEN.filter(function (l) { return l.bereich === b.id; });
-    var fertig = lektionen.filter(function (l) { return Speicher.erledigt(l.id) >= 5; }).length;
+    var fertig = lektionen.filter(App.istFertig).length;
     return '<div class="klappe' + (offen ? " offen" : "") + '">' +
       '<button data-klappe="' + b.id + '" aria-expanded="' + offen + '">' +
         '<span class="scheibe-mit-zahl">' + zielscheibe(Math.floor(prozent / 20), 52, prozent + " Prozent bearbeitet") +
@@ -41,7 +41,7 @@ var AnsichtFortschritt = (function () {
 
   function zeile(l) {
     var erledigt = Speicher.erledigt(l.id);
-    return '<a class="zeile" href="#lektion/' + l.id + "/" + (erledigt >= 5 ? 1 : erledigt + 1) + '">' +
+    return '<a class="zeile" href="#lektion/' + l.id + "/" + (App.istFertig(l) ? 1 : erledigt + 1) + '">' +
       App.scheibeMitZahl(l, 44) +
       '<span class="txt"><span class="name">' + l.titel + '</span><br><span class="unter">' + l.untertitel + "</span></span>" +
       ICON.rechts + "</a>";

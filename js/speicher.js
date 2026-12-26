@@ -3,7 +3,7 @@
   ----------------------------------------------------------------
   Es gibt keine Anmeldung und keinen Server. Alles bleibt auf dem Gerät.
   Gespeichert wird ein einziges Objekt unter dem Schlüssel SCHLUESSEL:
-    fortschritt  { lektions-id: Anzahl erledigter Abschnitte (0–5) }
+    fortschritt  { lektions-id: Anzahl erledigter Abschnitte }
     ton          true/false
     vibration    true/false
     modus        "hell" oder "dunkel"
@@ -29,7 +29,7 @@ var Speicher = (function () {
   }
 
   return {
-    /* Anzahl erledigter Abschnitte einer Lektion (0–5) */
+    /* Anzahl erledigter Abschnitte einer Lektion */
     erledigt: function (lektionId) { return daten.fortschritt[lektionId] || 0; },
 
     /* Abschnitt als erledigt merken; der Wert wird nie kleiner */
