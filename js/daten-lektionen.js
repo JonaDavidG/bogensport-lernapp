@@ -133,8 +133,8 @@ var LEKTIONEN = [
           { liste: [
             "Geh nicht direkt von vorne auf die Scheibe zu, weil im Boden Pfeile stecken können.",
             "Stelle dich zum Ziehen der Pfeile seitlich neben die Zielscheibe.",
-            "Halte die Scheibe mit einer Hand fest und zieh den Pfeil mit der anderen langsam und gerade heraus.",
-            "Prüfe vorher, dass niemand hinter dem Pfeil steht. Beim Herausziehen könntest du die Person sonst verletzen, zum Beispiel im Gesicht."
+            "Prüfe vorher, dass niemand hinter dem Pfeil steht. Beim Herausziehen könntest du die Person sonst verletzen, zum Beispiel im Gesicht.",
+            "Halte die Scheibe mit einer Hand fest und zieh den Pfeil mit der anderen langsam und gerade heraus."
           ] }
         ] },
       { titel: "Kaputte Pfeile und zwei goldene Regeln",
