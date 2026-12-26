@@ -561,9 +561,8 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .bild img { display: block; width: 100%; height: auto; }
 .bild figcaption { padding: .5rem 1rem; border-top: 1px solid var(--linie); color: var(--grau); font-size: var(--fs-meta); text-align: center; }
 
-/* Großes Wort mit Zusatz darunter */
-.grosses-wort { margin: 1.5rem 0; font-size: var(--fs-2); line-height: 1.4; }
-.grosses-wort strong { display: block; margin-bottom: .5rem; font-size: 5rem; line-height: 1; }
+/* Ein Wort im Satz doppelt so groß wie der Text */
+.doppelt { font-size: 2em; line-height: 1; }
 
 /* Knopf zu einer anderen Webseite */
 .weblink { margin-bottom: 1rem; }
