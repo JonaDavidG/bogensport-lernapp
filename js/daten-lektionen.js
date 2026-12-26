@@ -338,52 +338,59 @@ var LEKTIONEN = [
     id: "bestandteile-recurve", titel: "Aufbau Recurvebogen", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus",
     abschnitte: [
       { titel: "Mittelteil und Griff",
-        text: ["Ein moderner Recurvebogen hat einige Teile mehr als ein einfacher Holzbogen. In fünf kurzen Abschnitten lernst du sie kennen.",
-          { liste: [
-            "<b>Mittelteil:</b> das feste Stück in der Mitte, an dem die Wurfarme befestigt sind",
-            "<b>Griff:</b> Hier hältst du den Bogen. Er ist oft für die rechte oder die linke Hand geformt.",
-            "<b>Schussfenster:</b> Ausschnitt über dem Griff, durch den du frei auf das Ziel siehst",
-            "<b>Bogenrücken und Bogenbauch:</b> Der Rücken zeigt zum Ziel, der Bauch zu dir."
+        text: [{ bild: "recurveGanz" },
+          "Ein moderner Recurvebogen besteht aus vielen Teilen. Wir gehen sie jetzt Schritt für Schritt durch.",
+          { begriffe: [
+            ["Mittelteil", "Das feste Stück in der Mitte. Daran sind die Wurfarme befestigt."],
+            ["Griff", "Hier hältst du den Bogen. Er ist oft für die linke oder die rechte Hand geformt."],
+            ["Schussfenster", "Der Ausschnitt über dem Griff. Dadurch siehst du frei auf das Ziel."]
           ] }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf das Schussfenster.", bilder: [
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist das Schussfenster?", bilder: [
           { bild: "recurveMitte",
-            richtig: "schussfenster", erklaerung: "Genau, das ist das Schussfenster. Es liegt direkt über dem Griff.", andere: RECURVE_TEILE }] } },
+            richtig: "schussfenster", erklaerung: "Das ist das Schussfenster. Es liegt direkt über dem Griff.", andere: RECURVE_TEILE }] } },
       { titel: "Wurfarme",
-        text: [{ liste: [
-            "<b>Wurfarme:</b> Es gibt einen oberen und einen unteren. Sie biegen sich beim Ziehen und speichern so die Kraft für den Schuss.",
-            "<b>Tips (Bogennocken):</b> die Enden der Wurfarme. Beim Recurve sind sie nach vorne gebogen. Dort hängt die Sehne in einer Kerbe.",
-            "<b>Beschriftung:</b> Unten am Bogen steht z. B. 60\" und 35# @ 28\". Das heißt: 60 Zoll lang, 35 Pfund Zuggewicht, gemessen bei 28 Zoll Auszug. Ziehst du weiter, wird der Bogen schwerer."
+        text: [{ begriffe: [
+            ["Wurfarme", "Es gibt einen oberen und einen unteren. Sie biegen sich beim Ziehen und speichern die Kraft für den Schuss."],
+            ["Tips", "So heißen die Enden der Wurfarme. Dort hängt die Sehne in einer Kerbe."]
           ] },
-          { bild: "beschriftung" }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf ein Tip.", bilder: [
+          { zwischentitel: "Was steht auf dem Bogen?" },
+          { bild: "beschriftung" },
+          "Auf dem unteren Wurfarm steht zum Beispiel 60\" und 35#&nbsp;@&nbsp;28\".",
+          { liste: [
+            "<b>60\":</b> Der Bogen ist 60&nbsp;Zoll lang.",
+            "<b>35#:</b> Das Zuggewicht beträgt 35&nbsp;lbs, also etwa 16&nbsp;kg.",
+            "<b>@&nbsp;28\":</b> Das gilt, wenn du die Sehne 28&nbsp;Zoll weit ziehst."
+          ] },
+          "Ziehst du weiter, brauchst du mehr Kraft."],
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist ein Tip?", bilder: [
           { bild: "recurveGanz",
-            richtig: "tip", erklaerung: "Genau, das ist ein Tip. Hier hängt die Sehne in der Kerbe.", andere: RECURVE_TEILE }] } },
+            richtig: "tip", erklaerung: "Das ist ein Tip. Hier hängt die Sehne in der Kerbe.", andere: RECURVE_TEILE }] } },
       { titel: "Sehne",
-        text: [{ liste: [
-            "<b>Sehne:</b> die Schnur mit einer Schlaufe (Sehnenöhrchen) an jedem Ende",
-            "<b>Mittelwicklung:</b> schützt die Sehne in der Mitte vor Abnutzung",
-            "<b>Nockpunkt:</b> Markierung auf der Sehne, an die der Pfeil kommt",
-            "<b>Standhöhe:</b> der Abstand zwischen Griff und Sehne am gespannten Bogen"
+        text: [{ begriffe: [
+            ["Sehne", "Die Schnur, die du ziehst. An jedem Ende hat sie eine Schlaufe, das Sehnenöhrchen."],
+            ["Mittelwicklung", "Ein zusätzlicher Faden um die Mitte der Sehne. Er schützt sie vor Abnutzung."],
+            ["Nockpunkt", "Die Stelle, an der du den Pfeil auf die Sehne steckst. Oft zeigt sie ein kleiner Ring."]
           ] }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Nockpunkt.", bilder: [
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Nockpunkt?", bilder: [
           { bild: "recurveSehne",
-            richtig: "nockpunkt", erklaerung: "Genau, das ist der Nockpunkt. Hier kommt der Pfeil immer an dieselbe Stelle.", andere: RECURVE_TEILE }] } },
+            richtig: "nockpunkt", erklaerung: "Das ist der Nockpunkt. Hier sitzt der Pfeil immer an derselben Stelle.", andere: RECURVE_TEILE }] } },
       { titel: "Pfeilauflage, Button und Klicker",
-        text: [{ liste: [
-            "<b>Pfeilauflage:</b> Darauf liegt der Pfeil.",
-            "<b>Button:</b> ein kleiner Federknopf über der Pfeilauflage, der für einen sauberen Pfeilflug sorgt",
-            "<b>Klicker:</b> ein kleines Plättchen vor dem Pfeil, das klickt, sobald du weit genug gezogen hast"
-          ] }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe im Bild auf den Klicker.", bilder: [
-          { bild: "recurveAuflage",
-            richtig: "klicker", erklaerung: "Genau, das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist.", andere: RECURVE_TEILE }] } },
-      { titel: "Visier und Stabilisatoren",
-        text: [{ liste: [
-            "<b>Visier:</b> ein Punkt oder Ring, mit dem du zielst. Du stellst es für jede Entfernung in der Höhe und zur Seite ein.",
-            "<b>Stabilisatoren:</b> ein langer Mittelstabilisator nach vorne und kurze Stangen seitlich an einem V-Stück (V-Bar). Sie halten den Bogen ruhig und verhindern, dass er sich beim Schuss verdreht."
+        text: [{ begriffe: [
+            ["Pfeilauflage", "Darauf liegt der Pfeil."],
+            ["Button", "Ein kleiner Stift, an dem der Pfeil seitlich anliegt. Er hilft dem Pfeil, gerade zu fliegen."],
+            ["Klicker", "Ein dünnes Plättchen, das auf dem Pfeil liegt. Es klickt, sobald du weit genug gezogen hast."]
           ] },
-          "Beim Blankbogen sind Visier und Stabilisatoren nicht erlaubt."],
-        uebung: { art: "Bild beschriften", aufgabe: "Setze jeden Begriff an die richtige Stelle. Zieh ihn ins Bild oder tippe erst den Begriff und dann die Stelle an.",
+          "Für den Anfang brauchst du nur die Pfeilauflage. Button und Klicker kommen oft erst später dazu."],
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Klicker?", bilder: [
+          { bild: "recurveAuflage",
+            richtig: "klicker", erklaerung: "Das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist.", andere: RECURVE_TEILE }] } },
+      { titel: "Visier und Stabilisatoren",
+        text: [{ begriffe: [
+            ["Visier", "Damit zielst du. Du stellst es für jede Entfernung neu ein."],
+            ["Stabilisatoren", "Lange und kurze Stangen am Mittelteil. Sie halten den Bogen beim Zielen und beim Schuss ruhig."]
+          ] },
+          "Ein Blankbogen hat kein Visier und keine langen Stabilisatoren."],
+        uebung: { art: "Bild beschriften", aufgabe: "Setze jeden Begriff an die richtige Stelle.",
           bild: "recurveGanz",
           stellen: [ // Mit dem Foto ergänzen: x und y = Mitte der Stelle in Prozent vom linken und oberen Bildrand, z. B. x: 30, y: 12
             { name: "Tip" }, { name: "Wurfarm" }, { name: "Visier" }, { name: "Nockpunkt" },
