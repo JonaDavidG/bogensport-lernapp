@@ -213,7 +213,7 @@ var LEKTIONEN = [
         ] },
       { titel: "Der Ablauf an der Schießlinie",
         text: [],
-        uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge. Halte einen Schritt gedrückt und zieh ihn an seinen Platz. Oder tippe zwei Schritte an, um sie zu tauschen.",
+        uebung: { art: "Reihenfolge bilden", aufgabe: "Bring die Schritte in die richtige Reihenfolge.",
           schritte: ["Zur Schießlinie gehen", "Pfeil auf die Sehne legen", "Alle Pfeile schießen", "Hinter die Linie zurücktreten", "Auf das Zeichen warten", "Gemeinsam zur Scheibe gehen", "Pfeile seitlich herausziehen"],
           erklaerung: "So ist niemand vor der Schießlinie, solange noch jemand schießt." } }
     ]
