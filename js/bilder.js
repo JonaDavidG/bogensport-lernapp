@@ -34,12 +34,13 @@ var BILDER = {
   pfeilNocke:   { text: "Pfeil auf der Sehne von Nahem, mit Nocke und Leitfeder", datei: "" },
 
   /* Bogenarten */
+  dreiBoegen:    { text: "Langbogen, Recurvebogen und Compoundbogen nebeneinander", datei: "" },
   langbogen:     { text: "Langbogen", datei: "" },
   recurve:       { text: "Einfacher Recurvebogen", datei: "" },
   olympisch:     { text: "Olympischer Recurvebogen", datei: "" },
   compound:      { text: "Compoundbogen mit Rollen (Cams)", datei: "" },
   reiterbogen:   { text: "Reiterbogen", datei: "" },
-  primitivbogen: { text: "Primitivbogen", datei: "" },
+  blankbogen:    { text: "Blankbogen", datei: "" },
   takedown:      { text: "Take-Down-Recurve: Mittelteil und zwei Wurfarme", datei: "" },
 
   /* Aufbau Recurvebogen */

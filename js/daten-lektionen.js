@@ -286,50 +286,45 @@ var LEKTIONEN = [
     id: "bogenarten", titel: "Bogenarten", untertitel: "Recurve, Compound, Blank- und Langbogen", bereich: "aus",
     abschnitte: [
       { titel: "Drei Grundtypen",
-        text: ["Es gibt unzählige Bögen und noch mehr Namen dafür. Fast alle lassen sich aber auf drei Grundtypen zurückführen, die du an ihrer Form und an der Sehne erkennst.",
-          "Wer diese drei kennt, findet sich auf jedem Schießplatz schnell zurecht.",
-          { zwischentitel: "Langbogen" },
-          { bild: "langbogen" },
-          "Er ist einfach gebaut und etwa so groß wie du. Die Sehne berührt den Bogen nur an den beiden Enden.",
-          "Ein Langbogen schießt angenehm leise, braucht aber viel Übung."] },
+        text: [
+          { bild: "dreiBoegen" },
+          "Es gibt unzählige Bögen. Fast alle gehören zu einem von drei Grundtypen. Du erkennst sie so:",
+          { begriffe: [
+            ["Langbogen", "Die Sehne berührt den Bogen nur an den beiden Enden."],
+            ["Recurvebogen", "Die Enden der Wurfarme sind nach vorne gebogen."],
+            ["Compoundbogen", "An den Wurfarmen sitzen Rollen."]
+          ] }] },
+      { titel: "Langbogen",
+        text: [{ bild: "langbogen" },
+          "Der Langbogen ist am einfachsten gebaut. Oft ist er etwa so groß wie du.",
+          "Er schießt angenehm leise, braucht aber viel Übung."] },
       { titel: "Recurvebogen",
         text: [{ bild: "recurve" },
-          "Bei ihm sind die Enden der Wurfarme nach vorne gebogen, und die Sehne liegt dort ein Stück auf. Dadurch gibt der Bogen seine Kraft besser an den Pfeil ab.",
-          "Ein moderner Recurve verzeiht viele Fehler und eignet sich deshalb gut für den Einstieg.",
-          { liste: [
-            "<b>Olympischer Recurve:</b> mit Mittelteil aus Metall, Visier und langen Stangen (Stabilisatoren). Nur dieser Bogen ist bei Olympia erlaubt.",
-            "<b>Take-Down (TD):</b> ein Bogen aus drei Teilen. Wirst du stärker, tauschst du einfach die Wurfarme aus."
+          "An den gebogenen Enden liegt die Sehne ein Stück auf. Dadurch gibt der Bogen seine Kraft besser an den Pfeil ab.",
+          "Ein moderner Recurve verzeiht viele Fehler. Deshalb eignet er sich gut für den Einstieg.",
+          { zwischentitel: "Besondere Recurvebögen" },
+          { begriffe: [
+            ["Olympischer Recurve", "Er hat ein Visier und lange Stangen, die ihn ruhig halten. Sie heißen Stabilisatoren."],
+            ["Blankbogen", "Ein Recurve ohne Visier und ohne lange Stabilisatoren."],
+            ["Reiterbogen", "Er ist sehr kurz, stammt aus Asien und Osteuropa und ist schwer zu schießen."]
           ] }] },
       { titel: "Compoundbogen",
         text: [{ bild: "compound" },
-          "Du erkennst ihn an den Rollen an den kurzen Wurfarmen. Sie wirken wie ein Flaschenzug: Im vollen Auszug musst du nur noch wenig Kraft halten.",
-          "Der Pfeil fliegt dadurch sehr schnell. Gelöst wird meist mit einem mechanischen Lösegerät, dem Release.",
-          { zwischentitel: "Weitere Bögen" },
-          { liste: [
-            "<b>Primitiv- oder Holzbogen:</b> aus einem Stück Holz oder anderem Naturmaterial",
-            "<b>Reiterbogen:</b> sehr kurz, stammt aus Asien und Osteuropa und ist schwer zu schießen",
-            "<b>Hybridbogen:</b> eine Mischung aus Langbogen und Recurve",
-            "<b>Blankbogen:</b> ein Recurve ohne Visier und ohne Stabilisatoren"
-          ] }] },
-      { titel: "Bogenklassen im Verband",
-        text: ["Bei Turnieren des Deutschen Schützenbundes (DSB) treten die Bögen in fünf Klassen getrennt an, damit nur ähnliche Bögen miteinander verglichen werden:",
-          { liste: [
-            "<b>Recurve:</b> Visier, Stabilisatoren und Klicker sind erlaubt.",
-            "<b>Compound:</b> mit Rollen, meist mit Release, höchstens 60 lbs.",
-            "<b>Blankbogen:</b> Recurve ohne Visier und Stabilisatoren. Er muss durch einen Ring mit 12,2 cm Durchmesser passen.",
-            "<b>Langbogen:</b> Die Sehne berührt den Bogen nur an den Enden. Erlaubt sind nur Holzpfeile mit Naturfedern.",
-            "<b>Traditioneller Bogen:</b> Mittelteil aus Holz, ohne Visier."
-          ] },
-          "Langbogen und Traditioneller Bogen gibt es beim DSB nur bei 3D-Turnieren."] },
+          "Die Rollen nehmen dir beim Ziehen Arbeit ab: Im vollen Auszug musst du nur noch wenig Kraft halten.",
+          "Kein anderer Bogen schießt so schnelle Pfeile. Die Sehne löst man meist mit einem kleinen Gerät, dem Release.",
+          "2028 ist der Compoundbogen zum ersten Mal bei den Olympischen Spielen dabei.",
+          { zwischentitel: "Bögen im Wettkampf" },
+          "Damit es fair bleibt, treten nur ähnliche Bögen gegeneinander an. Der Deutsche Schützenbund (DSB) hat dafür fünf Klassen:",
+          { liste: ["Recurve", "Compound", "Blankbogen", "Langbogen", "Traditioneller Bogen (Mittelteil aus Holz, ohne Visier)"] }] },
       { titel: "Erkennst du den Bogen?",
-        text: ["Überlege zuerst selbst, dann dreh die Karte um."],
+        text: [],
         uebung: { art: "Lernkarten", aufgabe: "Wie heißt dieser Bogen, und woran erkennst du ihn?", karten: [
           { bild: "langbogen", name: "Langbogen", merkmal: "Die Sehne berührt den Bogen nur an den Enden." },
           { bild: "recurve", name: "Recurvebogen", merkmal: "Die Enden der Wurfarme sind nach vorne gebogen." },
           { bild: "olympisch", name: "Olympischer Recurve", merkmal: "Er hat ein Visier und lange Stabilisatoren." },
+          { bild: "blankbogen", name: "Blankbogen", merkmal: "Er ist ein Recurve ohne Visier und ohne lange Stabilisatoren." },
           { bild: "compound", name: "Compoundbogen", merkmal: "Er hat Rollen an den Wurfarmen." },
-          { bild: "reiterbogen", name: "Reiterbogen", merkmal: "Er ist sehr kurz und stammt aus Asien und Osteuropa." },
-          { bild: "primitivbogen", name: "Primitivbogen", merkmal: "Er ist aus einem Stück Holz oder anderem Naturmaterial." }
+          { bild: "reiterbogen", name: "Reiterbogen", merkmal: "Er ist sehr kurz und stammt aus Asien und Osteuropa." }
         ] } }
     ]
   },
