@@ -30,7 +30,6 @@ var AnsichtLektion = (function () {
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
       (abschnitt.uebung ? uebung(abschnitt.uebung) : "");
-    if (abschnitt.uebung) Uebungen.starte(App.inhalt.querySelector(".uebung-feld"), abschnitt.uebung);
     App.inhalt.querySelectorAll("[data-pfiffe]").forEach(function (k) {
       k.addEventListener("click", function () { Feedback.pfiffe(Number(k.dataset.pfiffe)); });
     });
@@ -39,7 +38,14 @@ var AnsichtLektion = (function () {
       (nr > 1
         ? '<button class="knopf sekundaer" id="zurueck">' + ICON.links + "Zurück</button>"
         : '<button class="knopf sekundaer" disabled>' + ICON.links + "Zurück</button>") +
-      '<button class="knopf primaer" id="weiter">' + (nr === 5 ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
+      '<button class="knopf ' + (nr === 5 && abschnitt.uebung ? "sekundaer" : "primaer") + '" id="weiter">' + (nr === 5 ? "Abschließen" : "Weiter" + ICON.rechts) + "</button></div>");
+
+    /* "Abschließen" geht immer, sieht aber erst nach der gelösten Übung wie der Hauptknopf aus (Wunsch J, 26.12.2026) */
+    if (abschnitt.uebung) {
+      var feld = App.inhalt.querySelector(".uebung-feld");
+      feld.addEventListener("geschafft", function () { document.getElementById("weiter").className = "knopf primaer"; });
+      Uebungen.starte(feld, abschnitt.uebung);
+    }
 
     if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.ersetze("#lektion/" + l.id + "/" + (nr - 1)); });
     document.getElementById("weiter").addEventListener("click", function () {

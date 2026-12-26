@@ -63,10 +63,20 @@ var Uebungen = (function () {
   }
   var MELDUNG = '<div class="meldung" role="status"></div>';
 
-  /* Knopf unter der Übung, z. B. "Nächste Frage" */
+  /*
+    Die ganze Übung ist gelöst. Der Knopf der Übung verschwindet, und die Lektion erfährt davon:
+    Dort wird "Abschließen" jetzt zum gefüllten blauen Knopf (js/ansicht-lektion.js). Weiter geht es erst, wenn man ihn antippt.
+  */
+  function geschafft(feld) {
+    var platz = feld.querySelector(".uebung-knopf");
+    if (platz) platz.innerHTML = "";
+    feld.dispatchEvent(new Event("geschafft"));
+  }
+
+  /* Gefüllter blauer Knopf unter der Übung, z. B. "Nächste Frage" */
   function zeigeKnopf(feld, text, beimKlick) {
     var platz = feld.querySelector(".uebung-knopf");
-    platz.innerHTML = '<button class="knopf sekundaer">' + text + "</button>";
+    platz.innerHTML = '<button class="knopf primaer">' + text + "</button>";
     platz.firstChild.addEventListener("click", beimKlick);
     zeigeGanz(platz);
   }
@@ -170,8 +180,8 @@ var Uebungen = (function () {
       if (!richtig) { ermutige(feld); return; }
       feld.querySelectorAll("[data-bild]").forEach(function (k) { k.disabled = true; });
       melde(feld, true, "Richtig. " + f.erklaerung);
-      var letzte = nr === u.fragen.length - 1;
-      zeigeKnopf(feld, letzte ? "Nochmal üben" : "Nächste Frage", function () { nr = letzte ? 0 : nr + 1; zeichne(); });
+      if (nr === u.fragen.length - 1) { geschafft(feld); return; }
+      zeigeKnopf(feld, "Nächste Frage", function () { nr++; zeichne(); });
     }
     zeichne();
   };
@@ -199,8 +209,8 @@ var Uebungen = (function () {
       if (!richtig) { ermutige(feld); return; }
       feld.querySelectorAll(".antworten button").forEach(function (k) { k.disabled = true; });
       melde(feld, true, "Richtig. " + f.erklaerung);
-      var letzte = nr === u.fragen.length - 1;
-      zeigeKnopf(feld, letzte ? "Nochmal üben" : "Nächste Frage", function () { nr = letzte ? 0 : nr + 1; zeichne(); });
+      if (nr === u.fragen.length - 1) { geschafft(feld); return; }
+      zeigeKnopf(feld, "Nächste Frage", function () { nr++; zeichne(); });
     }
     zeichne();
   };
@@ -236,11 +246,10 @@ var Uebungen = (function () {
       melde(feld, true, b.erklaerung);
       weiter();
     }
-    /* Knopf zum nächsten Bild, wenn die Übung mehrere hat */
+    /* Knopf zum nächsten Bild, nach dem letzten ist die Übung geschafft */
     function weiter() {
-      if (u.bilder.length === 1) return;
-      var letztes = nr === u.bilder.length - 1;
-      zeigeKnopf(feld, letztes ? "Nochmal von vorn" : "Nächstes Bild", function () { nr = letztes ? 0 : nr + 1; zeichne(); });
+      if (nr === u.bilder.length - 1) { geschafft(feld); return; }
+      zeigeKnopf(feld, "Nächstes Bild", function () { nr++; zeichne(); });
     }
     zeichne();
   };
@@ -320,7 +329,7 @@ var Uebungen = (function () {
       }
       liste.classList.add("geloest");
       melde(feld, true, "Richtig. " + u.erklaerung);
-      zeigeKnopf(feld, "Nochmal üben", function () { FORMATE["Reihenfolge bilden"](feld, u); });
+      geschafft(feld);
     });
     function zeigeKnopfOhneScrollen(text, beimKlick) {
       var platz = feld.querySelector(".uebung-knopf");
@@ -368,10 +377,8 @@ var Uebungen = (function () {
         if (gefunden < jetzt.length) { melde(feld, true, "Richtig."); return; }
         var letzte = runde === runden - 1;
         melde(feld, true, letzte ? "Richtig. Du hast alle Begriffe zugeordnet." : "Richtig. Diese Runde ist geschafft.");
-        zeigeKnopf(feld, letzte ? "Nochmal üben" : "Nächste Runde", function () {
-          if (letzte) { paare = gemischt(u.paare); runde = 0; } else runde++;
-          zeichne();
-        });
+        if (letzte) { geschafft(feld); return; }
+        zeigeKnopf(feld, "Nächste Runde", function () { runde++; zeichne(); });
       }
 
       feld.querySelectorAll(".begriff, .erklaerung").forEach(function (knopf) {
@@ -427,7 +434,7 @@ var Uebungen = (function () {
     function fertig() {
       feld.innerHTML = MELDUNG + KNOPF;
       melde(feld, null, "Geschafft. Du kennst alle " + u.karten.length + " Bögen.");
-      zeigeKnopf(feld, "Nochmal üben", function () { FORMATE["Lernkarten"](feld, u); });
+      geschafft(feld);
     }
     zeichne();
   };
@@ -435,7 +442,7 @@ var Uebungen = (function () {
   /* ---------- 6. Bild beschriften ---------- */
 
   FORMATE["Bild beschriften"] = function (feld, u) {
-    if (!hatBild(u.bild)) { feld.innerHTML = wartetAufFoto(u.bild); return; }
+    if (!hatBild(u.bild)) { feld.innerHTML = wartetAufFoto(u.bild); geschafft(feld); return; }   // ohne Foto gibt es nichts zu lösen
     feld.innerHTML = '<div class="beschriften">' + bild(u.bild) + "</div>" + '<div class="woerter">' + gemischt(u.stellen).map(function (s) {
         return '<button class="wort" data-name="' + s.name + '">' + s.name + "</button>";
       }).join("") + "</div>" + MELDUNG + KNOPF;
@@ -467,7 +474,7 @@ var Uebungen = (function () {
       wort.insertAdjacentHTML("afterbegin", '<span class="paar-nr">' + nr + "</span>");
       if (fertig < u.stellen.length) { melde(feld, true, "Richtig, das ist: " + wort.dataset.name + "."); return; }
       melde(feld, true, "Richtig. Du kennst jetzt alle " + fertig + " Teile.");
-      zeigeKnopf(feld, "Nochmal üben", function () { FORMATE["Bild beschriften"](feld, u); });
+      geschafft(feld);
     }
     feld.querySelectorAll(".wort").forEach(function (wort) {
       wort.addEventListener("click", function () { waehle(gewaehlt === wort ? null : wort); });
@@ -481,5 +488,5 @@ var Uebungen = (function () {
     });
   };
 
-  return { starte: starte, FORMATE: FORMATE, melde: melde, ermutige: ermutige, zeigeKnopf: zeigeKnopf, MELDUNG: MELDUNG, KNOPF: KNOPF };
+  return { starte: starte, FORMATE: FORMATE, melde: melde, ermutige: ermutige, zeigeKnopf: zeigeKnopf, geschafft: geschafft, MELDUNG: MELDUNG, KNOPF: KNOPF };
 })();

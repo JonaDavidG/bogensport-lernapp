@@ -86,6 +86,7 @@ Uebungen.FORMATE["Video steuern"] = function (feld, u) {
     if (video) video.playbackRate = langsam ? 0.3 : 1;
   });
   zeichne();
+  Uebungen.geschafft(feld);   // beim Video gibt es nichts zu lösen
 };
 
 /* ---------- 8. Simulation: Sehnenschatten ---------- */
@@ -131,7 +132,7 @@ Uebungen.FORMATE["Simulation"] = function (feld, u) {
       Uebungen.zeigeKnopf(feld, "Nächster Schuss", function () { schuss++; feld.querySelector(".meldung").className = "meldung"; feld.querySelector(".meldung").innerHTML = ""; neuerSchuss(); });
     } else {
       Uebungen.melde(feld, true, "Geschafft. " + u.erklaerung);
-      Uebungen.zeigeKnopf(feld, "Nochmal üben", function () { Uebungen.FORMATE["Simulation"](feld, u); });
+      Uebungen.geschafft(feld);
     }
   }
   regler.addEventListener("input", zeichne);
@@ -240,5 +241,6 @@ Uebungen.FORMATE["Checkliste"] = function (feld) {
       });
     });
     feld.querySelector(".knopf").addEventListener("click", function () { nr = 0; zeigeFrage(); });
+    Uebungen.geschafft(feld);
   }
 };

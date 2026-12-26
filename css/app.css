@@ -420,13 +420,13 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
   color: var(--grau); padding: 2rem 1rem; min-height: 180px; margin: 0 0 1rem;
 }
 .uebung-kasten { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: 1rem; margin: 0 0 1rem; }
-.uebung-kasten .art { font-size: var(--fs-meta); font-weight: 700; color: var(--blau); margin: 0 0 .5rem; }
+.uebung-kasten .art { font-size: var(--fs-2); font-weight: 700; color: var(--blau); margin: 0 0 .5rem; }
 
 /* ---------- Übungen (js/uebungen.js) ---------- */
 .uebung-feld > :last-child { margin-bottom: 0; }
 .uebung-feld button { user-select: none; -webkit-user-select: none; }
 .zaehler, .klein { margin: 0 0 .5rem; color: var(--grau); font-size: var(--fs-meta); }
-.uebung-knopf:not(:empty) { margin-top: 1rem; }
+.uebung-knopf:not(:empty) { margin-top: 1rem; scroll-margin: 1rem; }
 /* Rückmeldung: Farbe, Symbol und Text */
 .meldung:not(:empty) { display: flex; gap: .5rem; margin-top: 1rem; padding: .75rem; border: 1px solid; border-radius: var(--radius); scroll-margin: 1rem; }
 .meldung span { color: var(--text); }
@@ -552,6 +552,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 
 /* Checkliste */
 .antworten { display: grid; gap: .5rem; }
+.antworten .knopf { font-weight: 400; }
 .antworten [aria-pressed="true"] { background: var(--blau-hauch); }
 .textknopf { display: flex; align-items: center; gap: .25rem; min-height: 44px; margin-top: .5rem; color: var(--blau); font-weight: 700; }
 .zahlfeld { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
