@@ -15,7 +15,7 @@
                  text    Liste von Bausteinen:
                            "Text"                     ein Absatz (lange Texte auf mehrere Absätze verteilen)
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
-                           {zwischentitel: "..."}     kleine Überschrift
+                           {zwischentitel: "..."}     kleine Überschrift, mit nummer: 1 steht davor die Zahl im Kreis
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
                            {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
@@ -118,7 +118,7 @@ var LEKTIONEN = [
       { titel: "Ist Bogenschießen gefährlich?",
         text: ["Ein ganz klares <b>NEIN.</b><br>Bogenschießen hat tatsächlich ein sehr geringes Verletzungsrisiko, sofern beim Schießen und im Training ein paar einfache Regeln beachtet werden."] },
       { titel: "Die wichtigsten Regeln",
-        text: [{ bild: "sicherStehen" }, { liste: [
+        text: [{ bild: "sicherStehen" }, { schritte: [
           "Richte den Bogen nie auf Menschen oder Tiere, auch nicht ohne Pfeil. Andere sehen nicht, dass keine Gefahr besteht.",
           "Lege den Pfeil erst auf die Sehne, wenn du sicher an deinem Platz stehst, niemals im Gehen.",
           "Schieße nie senkrecht in die Luft, denn du weißt nicht, wo der Pfeil landet.",
@@ -132,9 +132,9 @@ var LEKTIONEN = [
           "Überraschend, aber wahr: Die meisten Unfälle passieren nicht beim Schießen, sondern beim Pfeileholen.",
           { liste: [
             "Geh nicht direkt von vorne auf die Scheibe zu, weil im Boden Pfeile stecken können.",
-            "Stell dich neben die Scheibe, nie davor.",
+            "Stelle dich zum Ziehen der Pfeile seitlich neben die Zielscheibe.",
             "Halte die Scheibe mit einer Hand fest und zieh den Pfeil mit der anderen langsam und gerade heraus.",
-            "Schau vorher, ob jemand hinter dir steht."
+            "Prüfe vorher, dass niemand hinter dem Pfeil steht. Beim Herausziehen könntest du die Person sonst verletzen, zum Beispiel im Gesicht."
           ] }
         ] },
       { titel: "Kaputte Pfeile und zwei goldene Regeln",
@@ -385,28 +385,28 @@ var LEKTIONEN = [
           ], dauer: 24 } },
       { titel: "Schritte 1 bis 3: Vorbereiten",
         text: [
-          { zwischentitel: "1. Stand finden" }, { bild: "schritt1" },
+          { zwischentitel: "Stand finden", nummer: 1 }, { bild: "schritt1" },
           "Stell dich seitlich zum Ziel an die Schießlinie, die Füße etwa schulterbreit. Der Körper ist aufrecht und locker, die Schultern hängen entspannt.",
-          { zwischentitel: "2. Pfeil einnocken und Sehne greifen" }, { bild: "schritt2" },
+          { zwischentitel: "Pfeil einnocken und Sehne greifen", nummer: 2 }, { bild: "schritt2" },
           "Leg den Pfeil auf und steck ihn an die Sehne. Dann greifst du die Sehne mit drei Fingern: den Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter.",
           "Die Finger bilden einen Haken, während die Bogenhand den Griff nur locker hält.",
-          { zwischentitel: "3. Ziel anschauen" }, { bild: "schritt3" },
+          { zwischentitel: "Ziel anschauen", nummer: 3 }, { bild: "schritt3" },
           "Dreh nur den Kopf zum Ziel und prüf, ob Ziel und Umgebung frei sind. Dann suchst du dir im Ziel einen Punkt aus."] },
       { titel: "Schritte 4 bis 6: Ausziehen",
         text: [
-          { zwischentitel: "4. Vorspannen" }, { bild: "schritt4" },
+          { zwischentitel: "Vorspannen", nummer: 4 }, { bild: "schritt4" },
           "Zieh die Sehne ein kleines Stück, indem du die Schultern leicht nach hinten nimmst. Jetzt spürst du den Bogen deutlich in der Hand.",
-          { zwischentitel: "5. Bogen heben und ausziehen" }, { bild: "schritt5" },
+          { zwischentitel: "Bogen heben und ausziehen", nummer: 5 }, { bild: "schritt5" },
           "Heb den Bogen, ohne die Schultern mitzunehmen. Die Sehne ziehst du aus dem Rücken heraus und nicht nur mit dem Arm. Ein Merksatz hilft: „Schultern weg von den Ohren!“",
-          { zwischentitel: "6. Ankern und Zielen" }, { bild: "schritt6" },
+          { zwischentitel: "Ankern und Zielen", nummer: 6 }, { bild: "schritt6" },
           "Die Zughand stoppt immer an derselben Stelle im Gesicht, zum Beispiel mit dem Zeigefinger im Mundwinkel. Diese Stelle heißt Ankerpunkt.",
           "Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
       { titel: "Schritte 7 und 8: Lösen",
         text: [
-          { zwischentitel: "7. Lösen" }, { bild: "schritt7" },
+          { zwischentitel: "Lösen", nummer: 7 }, { bild: "schritt7" },
           "Entspann die Finger der Zughand, sodass die Sehne sie zur Seite schiebt. Du reißt also nicht und öffnest die Hand nicht aktiv.",
           "Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden.",
-          { zwischentitel: "8. Nachhalten" }, { bild: "schritt8" },
+          { zwischentitel: "Nachhalten", nummer: 8 }, { bild: "schritt8" },
           "Bleib nach dem Schuss in deiner Haltung, bis der Pfeil im Ziel steckt. Spür dabei nach: Wie hat sich der Schuss angefühlt?",
           { zwischentitel: "Hinweis" },
           "Die App erklärt dir den Ablauf. Ob du ihn richtig ausführst, kann aber nur jemand sehen, der dir zuschaut. Frag deshalb im Training nach."] },

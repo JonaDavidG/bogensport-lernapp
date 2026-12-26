@@ -201,7 +201,16 @@ h2:first-child { margin-top: 0; }
 p { margin: 0 0 1rem; }
 .aufzaehlung { margin: 0 0 1rem; padding-left: 1.25rem; }
 .aufzaehlung li + li { margin-top: .5rem; }
-ol.aufzaehlung { padding-left: 1.75rem; }
+/* Nummerierungen: weiße Zahl im blauen Kreis (Wunsch J, 26.12.2026) */
+ol.aufzaehlung { list-style: none; padding-left: 0; counter-reset: punkt; }
+ol.aufzaehlung li { position: relative; padding-left: 2.5rem; counter-increment: punkt; }
+ol.aufzaehlung li + li { margin-top: .75rem; }
+ol.aufzaehlung li::before { content: counter(punkt); position: absolute; left: 0; top: 0; }
+ol.aufzaehlung li::before, .nummer, .reihenfolge .schritt::before {
+  display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--blau); color: var(--auf-farbe); font-size: var(--fs-meta); font-weight: 700; line-height: 1;
+}
+.mit-nummer { display: flex; align-items: center; gap: .75rem; }
 main h3 { margin: 1.5rem 0 .5rem; font-size: var(--fs-3); line-height: 1.25; }
 
 /* Ausgewogene Zeilenumbrüche (Wunsch J, 22.12.2026):
@@ -302,12 +311,12 @@ p, li, dd { text-wrap: pretty; }
 /* ---------- Listen und Karten ---------- */
 .zeile { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .5rem .25rem; text-align: left; border-radius: var(--radius); text-decoration: none; color: inherit; }
 .zeile .txt { flex: 1; }
-.zeile .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.25; }
+.zeile .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; }
 .zeile .unter { color: var(--grau); font-size: var(--fs-meta); line-height: 1.3; }
 .klappe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: 1rem; overflow: hidden; }
 .klappe > button { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem; text-align: left; }
 .klappe > button .txt { flex: 1; }
-.klappe > button .name { font-weight: 700; font-size: var(--fs-3); }
+.klappe > button .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; }
 .klappe > button .unter { color: var(--grau); font-size: var(--fs-meta); }
 .klappe .pfeil-runter { color: var(--grau); transition: transform .2s; }
 .klappe.offen .pfeil-runter { transform: rotate(180deg); }
@@ -333,7 +342,7 @@ p, li, dd { text-wrap: pretty; }
 .werkzeug .hintergrund.glossar { right: -3.5rem; transform: scaleX(-1); }                       /* gespiegelt: leere Buchseite hinter dem Pfeil rechts */
 .werkzeug .hintergrund.spinewert { right: -1.25rem; bottom: -3.875rem; }                          /* Spitze endet über dem Pfeil rechts */
 .werkzeug .txt { flex: 1; }
-.werkzeug .name { font-weight: 700; font-size: var(--fs-3); line-height: 1.25; display: block; margin-bottom: .25rem; }
+.werkzeug .name { font-weight: 700; font-size: var(--fs-2); line-height: 1.25; display: block; margin-bottom: .25rem; }
 .werkzeug .unter { color: var(--grau); font-size: var(--fs-meta); }
 .werkzeug > svg.ic:last-child { color: var(--grau); }
 /* Glossar: Suche und Sortierung bleiben beim Scrollen oben stehen */
@@ -456,10 +465,12 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .reihenfolge { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: nr; }
 .reihenfolge li { display: flex; align-items: stretch; counter-increment: nr; }
 .reihenfolge .schritt { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem 0 .25rem .75rem; text-align: left; line-height: 1.25; }
-.reihenfolge .schritt::before { content: counter(nr); flex: none; width: 2.25rem; white-space: nowrap; color: var(--grau); font-weight: 700; }
+.reihenfolge .schritt::before { content: counter(nr); }   /* Kreis: siehe Nummerierungen oben */
 .reihenfolge .griff-ziehen { display: grid; place-items: center; width: 44px; color: var(--grau); touch-action: none; cursor: grab; }
-.reihenfolge .ist-richtig .schritt::before { content: counter(nr) " ✓"; color: var(--gruen); }   /* nicht nur Farbe (G-06) */
-.reihenfolge .ist-falsch .schritt::before { content: counter(nr) " ✗"; color: var(--rot); }
+.reihenfolge .ist-richtig .schritt::before { background: var(--gruen); }
+.reihenfolge .ist-falsch .schritt::before { background: var(--rot); }
+.reihenfolge .ist-richtig .schritt::after { content: "✓"; margin-left: auto; color: var(--gruen); font-weight: 700; }   /* nicht nur Farbe (G-06) */
+.reihenfolge .ist-falsch .schritt::after { content: "✗"; margin-left: auto; color: var(--rot); font-weight: 700; }
 .reihenfolge.geloest .griff-ziehen { visibility: hidden; }
 
 /* Zuordnung und Bild beschriften */

@@ -117,7 +117,9 @@ var AnsichtLektion = (function () {
 
   /* Ein Baustein des Textes, die Arten sind in js/daten-lektionen.js erklärt */
   function absatz(a) {
-    if (a.zwischentitel) return "<h3>" + a.zwischentitel + "</h3>";
+    if (a.zwischentitel) return a.nummer
+      ? '<h3 class="mit-nummer"><span class="nummer">' + a.nummer + "</span> " + a.zwischentitel + "</h3>"
+      : "<h3>" + a.zwischentitel + "</h3>";
     if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
     if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
