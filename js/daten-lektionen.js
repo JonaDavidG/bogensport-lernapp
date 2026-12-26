@@ -225,9 +225,9 @@ var LEKTIONEN = [
       { titel: "Warum Fachbegriffe?",
         text: [
           { bild: "training" },
-          "Im Training fallen viele neue Wörter. Am Anfang klingt manches wie eine Geheimsprache.",
-          "Mit den wichtigsten Begriffen verstehst du schneller, was gemeint ist, und kannst gezielter nachfragen.",
-          "Alle Begriffe findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."
+          "Im Training fallen viele neue Wörter. Diese Fachsprache kann am Anfang verwirren, und man kann sich nicht alles gleich merken.",
+          "Lass uns deshalb die wichtigsten Fachbegriffe durchgehen.",
+          "Diese und viele weitere findest du jederzeit im <a href=\"#werkzeug/glossar\">Glossar</a> im Tab Tools."
         ] },
       { titel: "Rund um den Bogen",
         text: [{ bild: "bogenHalten" }, { begriffe: [
