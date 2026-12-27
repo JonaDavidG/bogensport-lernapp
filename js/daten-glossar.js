@@ -181,7 +181,7 @@ var GLOSSAR = [
     { begriff: "Griff unter der Nocke", erklaerung: "Alle drei Finger greifen unter dem Pfeil. Beim Lang- und traditionellen Bogen erlaubt, aber nicht mit dem mediterranen Griff mischen.", quelle: "DSB 6.2.2.4.6 (S. 12); WA S. 31" },
     { begriff: "Daumentechnik", erklaerung: "Die Sehne wird mit dem Daumen gezogen, vor allem bei Reiterbogen und mit Daumenring.", quelle: "F&A S. 22, 57; WA S. 31" },
     { begriff: "Druckpunkt (in der Hand)", erklaerung: "Stelle, an der der Bogengriff gegen die Hand drückt: zwischen Daumen und Zeigefinger auf dem Daumenballen.", quelle: "F&A S. 90, 92, 102; WA S. 29" },
-    { begriff: "Vorauszug, Vorspannung", erklaerung: "Den Bogen vor dem Heben ganz leicht anziehen, indem man die Schultern etwas zurücknimmt.", quelle: "F&A S. 92" },
+    { begriff: "Vorauszug, Vorspannung", erklaerung: "Den Bogen ganz leicht anziehen, bevor man ihn voll auszieht.", quelle: "F&A S. 92; WA S. 104" },
     { begriff: "Ankerpunkt (Anker)", erklaerung: "Immer gleicher Punkt im Gesicht, an dem die Zughand im Vollauszug liegt.", quelle: "F&A S. 97, 140; WA S. 25" },
     { begriff: "Mundwinkelanker, Seitenanker", erklaerung: "Mundwinkelanker: Zeige- oder Mittelfinger liegt im Mundwinkel, reicht für den Anfang. Seitenanker: zusätzliche Kontaktpunkte an Wangen- und Kieferknochen.", quelle: "F&A S. 97–98" },
     { begriff: "Lösen (Abzug, Ablass)", erklaerung: "Loslassen der Sehne für den Schuss. Die Finger entspannen sich, die Sehne drückt sie zur Seite.", quelle: "F&A S. 99, 140; WA S. 28" },

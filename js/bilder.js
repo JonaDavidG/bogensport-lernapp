@@ -82,14 +82,15 @@ var FILME = {
   auflageDropAway: { text: "Drop-Away-Auflage klappt beim Schuss weg (Schleife)", datei: "", schleife: true },
 
   /* Schießablauf: je Schritt ein Video, das die Bewegung aus mehreren Ansichten zeigt */
-  schritt1: { text: "Stand finden, aus mehreren Ansichten", datei: "" },
-  schritt2: { text: "Einnocken und greifen, aus mehreren Ansichten", datei: "" },
-  schritt3: { text: "Ziel anschauen, aus mehreren Ansichten", datei: "" },
-  schritt4: { text: "Heben und vorspannen, aus mehreren Ansichten", datei: "" },
+  schritt1: { text: "Stand, aus mehreren Ansichten", datei: "" },
+  schritt2: { text: "Vorbereitung, aus mehreren Ansichten", datei: "" },
+  schritt3: { text: "Kopf drehen, aus mehreren Ansichten", datei: "" },
+  schritt4: { text: "Heben, aus mehreren Ansichten", datei: "" },
   schritt5: { text: "Ausziehen, aus mehreren Ansichten", datei: "" },
-  schritt6: { text: "Ankern und zielen, aus mehreren Ansichten", datei: "" },
-  schritt7: { text: "Lösen, aus mehreren Ansichten", datei: "" },
-  schritt8: { text: "Nachhalten, aus mehreren Ansichten", datei: "" }
+  schritt6: { text: "Ankern, aus mehreren Ansichten", datei: "" },
+  schritt7: { text: "Zielen, aus mehreren Ansichten", datei: "" },
+  schritt8: { text: "Dehnen und lösen, aus mehreren Ansichten", datei: "" },
+  schritt9: { text: "Nachhalten, aus mehreren Ansichten", datei: "" }
 };
 
 function film(name) {
