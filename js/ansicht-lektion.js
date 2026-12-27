@@ -30,6 +30,7 @@ var AnsichtLektion = (function () {
       (abschnitt.nummer
         ? '<h2 class="mit-nummer"><span class="nummer">' + abschnitt.nummer + "</span> " + abschnitt.titel + "</h2>"
         : "<h2>" + abschnitt.titel + "</h2>") +
+      (abschnitt.interaktion ? '<div class="uebung-feld interaktion"></div>' : "") +
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
       (abschnitt.karte ? lernkarte(abschnitt.karte) : "") +
@@ -50,6 +51,9 @@ var AnsichtLektion = (function () {
       feld.addEventListener("geschafft", function () { document.getElementById("weiter").className = "knopf primaer"; });
       Uebungen.starte(feld, abschnitt.uebung);
     }
+
+    /* Interaktion ohne Übung (Video steuern): steht ohne Kasten direkt unter der Überschrift (Wunsch J, 27.12.2026) */
+    if (abschnitt.interaktion) Uebungen.starte(App.inhalt.querySelector(".interaktion"), abschnitt.interaktion);
 
     if (abschnitt.karte) {
       var karte = App.inhalt.querySelector(".lernkarte");

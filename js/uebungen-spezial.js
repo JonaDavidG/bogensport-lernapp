@@ -10,6 +10,7 @@
 /* ---------- 7. Video steuern ---------- */
 
 /*
+  Keine Übung, sondern eine reine Interaktion: Es gibt nichts zu lösen (Feld "interaktion" in js/daten-lektionen.js).
   Steht in den Daten ein Film (film: "medien/….mp4"), wird er abgespielt.
   Sonst steht dort ein Platzhalter, und man blättert mit den Pfeilen durch die Schritte.
 */
@@ -86,7 +87,6 @@ Uebungen.FORMATE["Video steuern"] = function (feld, u) {
     if (video) video.playbackRate = langsam ? 0.3 : 1;
   });
   zeichne();
-  Uebungen.geschafft(feld);   // beim Video gibt es nichts zu lösen
 };
 
 /* ---------- 8. Simulation: Sehnenschatten ---------- */

@@ -26,6 +26,7 @@
                            {ampel: [...]}             Ampel mit drei Lichtern, daneben steht die Bedeutung
                  bild    (optional) Beschreibung eines Platzhalterbilds
                  karte   (optional) {begriff, erklaerung: ["Satz", ...], bild: "name"} Lernkarte zum Umdrehen, bild ist optional
+                 interaktion (optional) {art: "Video steuern", ...} steht ohne Kasten unter der Überschrift, es gibt nichts zu lösen
                  uebung  (optional) {art: "...", ...} Übung, die Angaben je Art stehen in js/uebungen.js
   Reihenfolge der Liste = empfohlener Lernweg (Namen und Reihenfolge: J, 25.12.2026).
   Die id einer Lektion nie ändern, sonst geht der gespeicherte Lernstand verloren.
@@ -498,7 +499,7 @@ var LEKTIONEN = [
     abschnitte: [
       { titel: "Warum ein fester Ablauf?",
         text: [{ bild: "training" },
-          "Ein guter Schuss gelingt, wenn du jedes Mal genau das Gleiche machst. Dafür gibt es einen festen Ablauf mit 8&nbsp;Schritten.",
+          "Ein guter Schuss gelingt, wenn du jedes Mal genau das Gleiche machst. Dafür lernen wir jetzt den Ablauf in 8&nbsp;Schritten.",
           { zwischentitel: "Was bringt dir das?" },
           { liste: [
             "Deine Pfeile landen näher beieinander.",
@@ -506,7 +507,7 @@ var LEKTIONEN = [
             "Mit der Zeit geht der Ablauf wie von selbst."
           ] },
           { zwischentitel: "Dein Trainer hilft dir" },
-          "Die App zeigt dir die Schritte. Die Bewegung selbst lernst du im Training.",
+          "Hier lernst du die Schritte zwar theoretisch, die Bewegung selbst lernst du aber am besten im Training in einem Verein.",
           "Dein Trainer sieht Fehler, die du selbst nicht bemerkst. Er ist deshalb dein wichtigster Ansprechpartner."] },
       { titel: "Stand finden", nummer: 1, // S. 83–85, 96
         text: [{ film: "schritt1" },
@@ -590,8 +591,7 @@ var LEKTIONEN = [
           ] },
           "Spür kurz nach: Wie hat sich der Schuss angefühlt?"] },
       { titel: "Alle Schritte zusammen",
-        text: [{ schritte: ["Stand finden", "Einnocken und greifen", "Körper ausrichten", "Heben und vorspannen", "Ausziehen", "Ankern und zielen", "Lösen", "Nachhalten"] }],
-        uebung: { art: "Video steuern", aufgabe: "Sieh dir den ganzen Ablauf an. Halte an, wo du möchtest, oder schau in Zeitlupe.",
+        interaktion: { art: "Video steuern",
           film: "", // Hier später den Pfad zum eigenen Video eintragen, z. B. "medien/schiessablauf.mp4"
           kapitel: [ // start = Sekunde im Video, an der der Schritt beginnt
             { name: "Stand finden", start: 0 },
@@ -602,7 +602,8 @@ var LEKTIONEN = [
             { name: "Ankern und zielen", start: 15 },
             { name: "Lösen", start: 18 },
             { name: "Nachhalten", start: 21 }
-          ], dauer: 24 } }
+          ], dauer: 24 },
+        text: [{ schritte: ["Stand finden", "Einnocken und greifen", "Körper ausrichten", "Heben und vorspannen", "Ausziehen", "Ankern und zielen", "Lösen", "Nachhalten"] }] }
     ]
   },
   {
