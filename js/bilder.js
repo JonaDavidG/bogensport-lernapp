@@ -47,6 +47,16 @@ var BILDER = {
   recurveAuflage: { text: "Pfeilauflage, Button und Klicker von Nahem", datei: "" },
   beschriftung:   { text: "Beschriftung am unteren Wurfarm", datei: "" },
 
+  /* Aufbau Compoundbogen (das Foto vom ganzen Bogen ist "compound" bei den Bogenarten) */
+  compoundMitte:   { text: "Mitte des Compoundbogens von der Seite: Visier, Peep, D-Loop und Pfeilauflage", datei: "" },
+  compoundRolle:   { text: "Rolle am Wurfarm mit Sehne und Kabeln", datei: "" },
+  compoundVisier:  { text: "Visier mit Scope und Wasserwaage", datei: "" },
+  compoundPeep:    { text: "Peep in der Sehne von Nahem", datei: "" },
+  compoundLoop:    { text: "D-Loop mit eingehängtem Release", datei: "" },
+  auflageKlinge:   { text: "Pfeil auf einer Klingen-Auflage", datei: "" },
+  auflageDropAway: { text: "Pfeil auf einer Drop-Away-Auflage", datei: "" },
+  auflageBuerste:  { text: "Pfeil in einer Bürsten-Auflage", datei: "" },
+
   /* Schießablauf */
   schritt1: { text: "Stand an der Schießlinie", datei: "" },
   schritt2: { text: "Pfeil eingenockt, drei Finger an der Sehne", datei: "" },
@@ -69,4 +79,15 @@ function bild(name, beschriften) {
   if (!hatBild(name)) return '<span class="platzhalter">Bild: ' + b.text + "</span>";
   var foto = '<img src="' + b.datei + '" alt="' + b.text + '" draggable="false">';
   return beschriften ? '<figure class="bild">' + foto + "<figcaption>" + b.text + "</figcaption></figure>" : foto;
+}
+
+/* Videos in den Abschnitten, z. B. datei: "medien/compound-zeitlupe.mp4" */
+var FILME = {
+  compoundSchuss: { text: "Schuss mit dem Compoundbogen in Zeitlupe", datei: "" }
+};
+
+function film(name) {
+  var f = FILME[name];
+  if (!f.datei) return '<span class="platzhalter">Video: ' + f.text + "</span>";
+  return '<div class="film abschnitt-film"><video src="' + f.datei + '" controls muted playsinline preload="metadata" aria-label="' + f.text + '"></video></div>';
 }

@@ -141,6 +141,7 @@ var AnsichtLektion = (function () {
     if (a.schritte) return '<ol class="aufzaehlung">' + a.schritte.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
     if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
+    if (a.film) return film(a.film);
     if (a.begriffe) return '<dl class="begriffe">' + a.begriffe.map(function (b) {
       return "<div><dt>" + b[0] + "</dt><dd>" + b[1] + "</dd></div>";
     }).join("") + "</dl>";

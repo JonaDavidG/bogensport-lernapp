@@ -337,14 +337,23 @@ var Uebungen = (function () {
 
   /* ---------- 2. Hotspot im Bild ---------- */
 
+  /* Zu jedem Bild gibt es eine oder mehrere Fragen ("Wo ist das Peep?"). Gefundene Teile bleiben im Bild markiert. */
   FORMATE["Hotspot im Bild"] = function (feld, u) {
-    var nr = 0;
-    function zeichne() {
-      var b = u.bilder[nr];
-      var bereit = hatBild(b.bild) && b.flaechen;
-      feld.innerHTML = (u.bilder.length > 1 ? '<p class="zaehler">Bild ' + (nr + 1) + " von " + u.bilder.length + "</p>" : "") +
-        (bereit ? '<div class="tippbild">' + bild(b.bild) + "</div>" : wartetAufFoto(b.bild)) + MELDUNG + KNOPF;
-      if (!bereit) { weiter(); return; }
+    var bildNr = 0, nr = 0, fragen;
+    var gefunden = 0;   // über alle Bilder gezählt
+    var alle = u.bilder.reduce(function (summe, b) { return summe + b.fragen.length; }, 0);
+
+    function zeigeBild() {
+      var b = u.bilder[bildNr];
+      nr = 0;
+      fragen = gemischt(b.fragen);
+      if (!hatBild(b.bild) || !b.flaechen) {
+        feld.innerHTML = '<p class="klein">Gesucht: ' + b.fragen.map(function (f) { return b.teile[f.teil]; }).join(", ") + "</p>" +
+          wartetAufFoto(b.bild) + KNOPF;
+        weiter();
+        return;
+      }
+      feld.innerHTML = '<p class="zaehler"></p><p class="gesucht" aria-live="polite"></p><div class="tippbild">' + bild(b.bild) + "</div>" + MELDUNG + KNOPF;
       var tippbild = feld.querySelector(".tippbild");
       // Über dem Foto liegen unsichtbare Knöpfe, ihr Name verrät die Lösung nicht
       Object.keys(b.flaechen).forEach(function (teil, i) {
@@ -353,25 +362,35 @@ var Uebungen = (function () {
           '" style="left:' + f[0] + "%;top:" + f[1] + "%;width:" + f[2] + "%;height:" + f[3] + '%"></button>');
       });
       tippbild.addEventListener("click", function (e) { antwort(e.target.dataset.teil); });
+      zeigeFrage();
+    }
+    function zeigeFrage() {
+      feld.querySelector(".zaehler").textContent = "Teil " + (gefunden + 1) + " von " + alle;
+      feld.querySelector(".gesucht").innerHTML = "<b>Wo ist " + u.bilder[bildNr].teile[fragen[nr].teil] + "?</b>";
+      feld.querySelector(".tippbild").classList.remove("geloest");
+      feld.querySelector(".uebung-knopf").innerHTML = "";
+      leereMeldung(feld);
     }
     function antwort(teil) {
-      var b = u.bilder[nr];
+      var b = u.bilder[bildNr];
       if (feld.querySelector(".tippbild.geloest")) return;
-      if (teil !== b.richtig) {
-        ermutige(feld, b.andere[teil]);
+      if (teil !== fragen[nr].teil) {
+        ermutige(feld, teil ? "Das ist " + b.teile[teil] + "." : "");
         return;
       }
+      gefunden++;
       feld.querySelector(".tippbild").classList.add("geloest");
       feld.querySelector('[data-teil="' + teil + '"]').classList.add("gefunden");
-      melde(feld, true, b.erklaerung);
+      melde(feld, true, "Richtig. " + fragen[nr].erklaerung);
       weiter();
     }
-    /* Knopf zum nächsten Bild, nach dem letzten ist die Übung geschafft */
+    /* Knopf zum nächsten Teil oder Bild, nach dem letzten ist die Übung geschafft */
     function weiter() {
-      if (nr === u.bilder.length - 1) { geschafft(feld); return; }
-      zeigeKnopf(feld, "Nächstes Bild", function () { nr++; zeichne(); });
+      if (feld.querySelector(".tippbild") && nr < fragen.length - 1) zeigeKnopf(feld, "Nächstes Teil", function () { nr++; zeigeFrage(); feld.querySelector(".gesucht").scrollIntoView({ block: "nearest" }); });
+      else if (bildNr < u.bilder.length - 1) zeigeKnopf(feld, "Nächstes Bild", function () { bildNr++; zeigeBild(); feld.closest(".uebung-kasten").scrollIntoView({ block: "nearest" }); });
+      else geschafft(feld);
     }
-    zeichne();
+    zeigeBild();
   };
 
   /* ---------- 3. Reihenfolge bilden ---------- */

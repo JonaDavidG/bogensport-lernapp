@@ -18,6 +18,7 @@
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
                            {zwischentitel: "..."}     kleine Überschrift, mit nummer: 1 steht davor die Zahl im Kreis
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
+                           {film: "name"}             Video oder Platzhalter aus js/bilder.js
                            {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
                            {begriffe: [["Wort", "Erklärung"]]}  Fachbegriffe, das Wort fett, die Erklärung darunter
@@ -50,12 +51,17 @@ function platzhalterAbschnitte(thema) {
   });
 }
 
-/* Was erscheint, wenn man am Recurvebogen ein anderes Teil antippt (für die Übungen "Hotspot im Bild") */
+/* Namen der Teile für die Übungen "Hotspot im Bild" */
 var RECURVE_TEILE = {
-  mittelteil: "Das ist das Mittelteil.", griff: "Das ist der Griff.", schussfenster: "Das ist das Schussfenster.",
-  wurfarm: "Das ist ein Wurfarm.", tip: "Das ist ein Tip.", sehne: "Das ist die Sehne.", mittelwicklung: "Das ist die Mittelwicklung.",
-  nockpunkt: "Das ist der Nockpunkt.", auflage: "Das ist die Pfeilauflage.", button: "Das ist der Button.", klicker: "Das ist der Klicker.",
-  visier: "Das ist das Visier.", stabilisator: "Das ist der Mittelstabilisator.", seitenstabilisator: "Das ist ein Seitenstabilisator.", pfeil: "Das ist der Pfeil."
+  mittelteil: "das Mittelteil", griff: "der Griff", schussfenster: "das Schussfenster",
+  wurfarm: "ein Wurfarm", tip: "ein Tip", sehne: "die Sehne", mittelwicklung: "die Mittelwicklung",
+  nockpunkt: "der Nockpunkt", auflage: "die Pfeilauflage", button: "der Button", klicker: "der Klicker",
+  visier: "das Visier", stabilisator: "der Mittelstabilisator", seitenstabilisator: "ein Seitenstabilisator", pfeil: "der Pfeil"
+};
+var COMPOUND_TEILE = {
+  griffstueck: "das Griffstück", wurfarm: "ein Wurfarm", rolle: "eine Rolle", sehne: "die Sehne", kabel: "ein Kabel",
+  kabelfuehrung: "die Kabelführung", visier: "das Visier", peep: "das Peep", dloop: "der D-Loop",
+  auflage: "die Pfeilauflage", stabilisator: "der Stabilisator", pfeil: "der Pfeil"
 };
 
 var LEKTIONEN = [
@@ -336,7 +342,9 @@ var LEKTIONEN = [
   },
   {
     id: "bestandteile-recurve", titel: "Aufbau Recurvebogen", untertitel: "Woraus ein Recurvebogen besteht", bereich: "aus",
-    abschnitte: [
+    // Fertiger Entwurf. Im Prototyp steht stattdessen der Compoundbogen (Wunsch J, 27.12.2026).
+    // Zum Einschalten "entwurf" in "abschnitte" umbenennen.
+    entwurf: [
       { titel: "Mittelteil und Griff",
         text: [{ bild: "recurveGanz" },
           "Ein moderner Recurvebogen besteht aus vielen Teilen. Wir gehen sie jetzt Schritt für Schritt durch.",
@@ -347,7 +355,7 @@ var LEKTIONEN = [
           ] }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist das Schussfenster?", bilder: [
           { bild: "recurveMitte",
-            richtig: "schussfenster", erklaerung: "Das ist das Schussfenster. Es liegt direkt über dem Griff.", andere: RECURVE_TEILE }] } },
+            teile: RECURVE_TEILE, fragen: [{ teil: "schussfenster", erklaerung: "Das ist das Schussfenster. Es liegt direkt über dem Griff." }] }] } },
       { titel: "Wurfarme",
         text: [{ begriffe: [
             ["Wurfarme", "Es gibt einen oberen und einen unteren. Sie biegen sich beim Ziehen und speichern die Kraft für den Schuss."],
@@ -364,7 +372,7 @@ var LEKTIONEN = [
           "Ziehst du weiter, brauchst du mehr Kraft."],
         uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist ein Tip?", bilder: [
           { bild: "recurveGanz",
-            richtig: "tip", erklaerung: "Das ist ein Tip. Hier hängt die Sehne in der Kerbe.", andere: RECURVE_TEILE }] } },
+            teile: RECURVE_TEILE, fragen: [{ teil: "tip", erklaerung: "Das ist ein Tip. Hier hängt die Sehne in der Kerbe." }] }] } },
       { titel: "Sehne",
         text: [{ begriffe: [
             ["Sehne", "Die Schnur, die du ziehst. An jedem Ende hat sie eine Schlaufe, das Sehnenöhrchen."],
@@ -373,7 +381,7 @@ var LEKTIONEN = [
           ] }],
         uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Nockpunkt?", bilder: [
           { bild: "recurveSehne",
-            richtig: "nockpunkt", erklaerung: "Das ist der Nockpunkt. Hier sitzt der Pfeil immer an derselben Stelle.", andere: RECURVE_TEILE }] } },
+            teile: RECURVE_TEILE, fragen: [{ teil: "nockpunkt", erklaerung: "Das ist der Nockpunkt. Hier sitzt der Pfeil immer an derselben Stelle." }] }] } },
       { titel: "Pfeilauflage, Button und Klicker",
         text: [{ begriffe: [
             ["Pfeilauflage", "Darauf liegt der Pfeil."],
@@ -383,7 +391,7 @@ var LEKTIONEN = [
           "Für den Anfang brauchst du nur die Pfeilauflage. Button und Klicker kommen oft erst später dazu."],
         uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Klicker?", bilder: [
           { bild: "recurveAuflage",
-            richtig: "klicker", erklaerung: "Das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist.", andere: RECURVE_TEILE }] } },
+            teile: RECURVE_TEILE, fragen: [{ teil: "klicker", erklaerung: "Das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist." }] }] } },
       { titel: "Visier und Stabilisatoren",
         text: [{ begriffe: [
             ["Visier", "Damit zielst du. Du stellst es für jede Entfernung neu ein."],
@@ -398,7 +406,89 @@ var LEKTIONEN = [
           ] } }
     ]
   },
-  { id: "bestandteile-compound", titel: "Aufbau Compoundbogen", untertitel: "Woraus ein Compoundbogen besteht", bereich: "aus" },
+  {
+    id: "bestandteile-compound", titel: "Aufbau Compoundbogen", untertitel: "Woraus ein Compoundbogen besteht", bereich: "aus",
+    ringe: [1, 3, 5, 6, 7],
+    abschnitte: [
+      { titel: "Die Teile im Überblick",
+        text: [{ bild: "compound" },
+          "Ein Compoundbogen hat mehr Teile als andere Bögen. Das sind die wichtigsten:",
+          { liste: [
+            "<b>Griffstück:</b> Hier hältst du den Bogen.",
+            "<b>Wurfarme:</b> Sie speichern die Kraft.",
+            "<b>Rollen und Kabel:</b> Sie nehmen dir Arbeit ab.",
+            "<b>Sehne:</b> Sie bringt den Pfeil in Bewegung.",
+            "<b>Pfeilauflage:</b> Darauf liegt der Pfeil.",
+            "<b>Visier und Peep:</b> Damit zielst du.",
+            "<b>Stabilisator:</b> Er hält den Bogen ruhig."
+          ] },
+          "Einige davon schauen wir uns jetzt genauer an."] },
+      { titel: "Rollen und Kabel",
+        text: [{ bild: "compoundRolle" },
+          { begriffe: [
+            ["Rollen (Cams)", "Sie sitzen an den Enden der Wurfarme und sind nicht ganz rund. Dadurch wirken sie wie Hebel."],
+            ["Kabel", "Sie verbinden die beiden Rollen miteinander."],
+            ["Kabelführung", "Sie hält die Kabel zur Seite, damit der Pfeil freie Bahn hat."]
+          ] },
+          { zwischentitel: "Was bringt dir das?" },
+          "Am Anfang des Auszugs brauchst du viel Kraft. Danach wird es plötzlich leichter, und du hältst nur noch einen kleinen Teil.",
+          "Das nennt man <b>Let-off</b>. So kannst du in Ruhe zielen."] },
+      { titel: "Visier und Peep",
+        text: [{ bild: "compoundVisier" },
+          { begriffe: [
+            ["Visier mit Scope", "Das Visier ist vorne am Griffstück befestigt. Das Scope ist eine kleine Lupe darin."],
+            ["Wasserwaage", "Sie sitzt am Scope und zeigt dir, ob du den Bogen gerade hältst."]
+          ] },
+          { bild: "compoundPeep" },
+          { begriffe: [
+            ["Peep", "Ein kleiner Ring, der in der Sehne sitzt. Du schaust durch sein Loch auf das Visier."]
+          ] },
+          "Beim Zielen bringst du also drei Dinge in eine Linie: Peep, Visier und Ziel."] },
+      { titel: "Sehne mit D-Loop",
+        text: [{ bild: "compoundLoop" },
+          { begriffe: [
+            ["D-Loop", "Eine kleine Schlaufe an der Sehne. Sie sieht aus wie ein D. Zwischen ihren Knoten steckst du den Pfeil auf."],
+            ["Release", "Ein kleines Gerät in deiner Hand. Du hängst es in den D-Loop ein, ziehst damit die Sehne und löst den Schuss aus."]
+          ] },
+          "Deine Finger berühren die Sehne dabei nicht."] },
+      { titel: "Welche Pfeilauflagen gibt es?",
+        text: ["Beim Compoundbogen gibt es vor allem drei Arten:",
+          { zwischentitel: "Klinge" },
+          { bild: "auflageKlinge" },
+          "Der Pfeil liegt auf einem schmalen, federnden Blech. Diese Auflage siehst du oft beim Schießen auf Scheiben.",
+          { zwischentitel: "Drop-Away" },
+          { bild: "auflageDropAway" },
+          "Diese Auflage klappt beim Schuss nach unten weg. So berührt der Pfeil sie kaum.",
+          { zwischentitel: "Bürste" },
+          { bild: "auflageBuerste" },
+          "Ein Ring aus Borsten umschließt den Pfeil. So kann er nicht herunterfallen."] },
+      { titel: "Der Schuss in Zeitlupe",
+        text: [{ film: "compoundSchuss" },
+          "In echt geht der Schuss viel zu schnell. In der Zeitlupe siehst du, was dabei passiert:",
+          { schritte: [
+            "Das Release gibt die Sehne frei.",
+            "Die Wurfarme schnellen zurück, und die Rollen drehen sich.",
+            "Die Sehne schiebt den Pfeil nach vorne.",
+            "Der Pfeil löst sich von der Sehne und fliegt los."
+          ] }] },
+      { titel: "Findest du alle Teile?",
+        text: [],
+        // Zwei Fotos, weil Peep und D-Loop auf dem Foto vom ganzen Bogen zu klein zum Antippen sind
+        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe auf das gesuchte Teil.", bilder: [
+          // Mit dem Foto ergänzen: flaechen: { rolle: [links, oben, breite, hoehe], ... } in Prozent des Bildes
+          { bild: "compound", teile: COMPOUND_TEILE, fragen: [
+            { teil: "rolle", erklaerung: "Die Rollen nehmen dir im vollen Auszug Arbeit ab." },
+            { teil: "wurfarm", erklaerung: "Die Wurfarme speichern die Kraft." },
+            { teil: "griffstueck", erklaerung: "Hier hältst du den Bogen." },
+            { teil: "stabilisator", erklaerung: "Der Stabilisator hält den Bogen ruhig." }] },
+          { bild: "compoundMitte", teile: COMPOUND_TEILE, fragen: [
+            { teil: "visier", erklaerung: "Im Visier sitzt das Scope, eine kleine Lupe." },
+            { teil: "peep", erklaerung: "Durch das Loch im Peep schaust du auf das Visier." },
+            { teil: "dloop", erklaerung: "In den D-Loop hängst du das Release ein." },
+            { teil: "auflage", erklaerung: "Auf der Pfeilauflage liegt der Pfeil." }] }
+        ] } }
+    ]
+  },
   { id: "zubehoer", titel: "Zubehör fürs Training", untertitel: "Zubehör, das du brauchst", bereich: "aus" },
   { id: "kontrolle", titel: "Ausrüstung prüfen", untertitel: "Ausrüstung vor dem Schießen prüfen", bereich: "sic" },
   { id: "orte", titel: "Orte zum Schießen", untertitel: "Wo du schießen kannst", bereich: "umg" },

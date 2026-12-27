@@ -460,7 +460,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 /* Hotspot im Bild */
 .tippbild { position: relative; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
 .tippbild img, .beschriften img { display: block; width: 100%; height: auto; }
-.tippflaeche { position: absolute; border-radius: var(--radius); }
+.tippflaeche { position: absolute; min-width: 44px; min-height: 44px; border-radius: var(--radius); }
 .tippflaeche:focus-visible { outline: 3px solid var(--blau); }
 .tippflaeche.gefunden { border: 4px solid var(--gruen); }
 
@@ -537,6 +537,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 /* Video steuern */
 .film { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; background: var(--hintergrund); }
 .film video { display: block; width: 100%; }
+.abschnitt-film { margin-bottom: 1rem; }
 .kapitel { margin: .75rem 0 0; min-height: 3em; }
 .film-knoepfe { display: grid; grid-template-columns: 44px 56px 44px 1fr; align-items: center; gap: .5rem; }
 .film-knoepfe .symbolknopf { width: 44px; height: 44px; }
