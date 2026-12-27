@@ -408,7 +408,7 @@ var LEKTIONEN = [
     abschnitte: [
       { titel: "Die Teile im Überblick",
         text: [{ bild: "compound" },
-          "Ein Compoundbogen hat mehr Teile als andere Bögen. Das sind die wichtigsten:",
+          "Ein Compoundbogen ist etwas anders aufgebaut als andere Bögen. Das sind die wichtigsten Teile:",
           { liste: [
             "<b>Griffstück:</b> Hier hältst du den Bogen.",
             "<b>Wurfarme:</b> Sie speichern die Kraft.",
@@ -492,6 +492,7 @@ var LEKTIONEN = [
   { id: "orte", titel: "Orte zum Schießen", untertitel: "Wo du schießen kannst", bereich: "umg" },
   {
     id: "schiessablauf", titel: "Der Schießablauf", untertitel: "Der Schuss Schritt für Schritt", bereich: "tec",
+    // Quellen: Forsch & Alles S. 87–104, World Archery Coaching Manual (Level 1) S. 83–231
     // Einleitung, dann je Schritt ein Abschnitt mit Video, zum Schluss die Übersicht (Wunsch J, 27.12.2026)
     abschnitte: [
       { titel: "Warum ein fester Ablauf?",
@@ -508,36 +509,49 @@ var LEKTIONEN = [
           "Dein Trainer sieht Fehler, die du selbst nicht bemerkst. Er ist deshalb dein wichtigster Ansprechpartner."] },
       { titel: "Stand finden", nummer: 1,
         text: [{ film: "schritt1" },
-          "Stell dich seitlich zum Ziel an die Schießlinie.",
+          "Stell dich seitlich zum Ziel. Ein Fuß steht vor der Schießlinie, einer dahinter. Deine Bogenhand ist auf der Seite zum Ziel.",
+          { zwischentitel: "Deine Füße" },
           { liste: [
-            "Deine Füße stehen etwa schulterbreit.", 
-            "Dein Körper ist aufrecht und locker.", 
+            "Sie stehen parallel und etwa schulterbreit.",
+            "Kein Fuß ist versetzt: Eine Linie an deinen Fußspitzen zeigt genau zum Ziel.",
+            "Dein Gewicht ist auf beide Füße gleich verteilt."
+          ] },
+          { zwischentitel: "Dein Körper" },
+          { liste: [
+            "Du stehst aufrecht und locker.",
             "Deine Schultern hängen entspannt."
-          ] }] },
+          ] },
+          "Stell dich bei jedem Pfeil genau gleich hin."] },
       { titel: "Einnocken und greifen", nummer: 2,
         text: [{ film: "schritt2" },
-          "Leg den Pfeil auf und steck ihn an die Sehne. Das nennt man Einnocken.",
+          "Fass den Pfeil hinten an der Nocke. Leg ihn auf und steck ihn an die Sehne. Das nennt man Einnocken.",
           "Dann greifst du die Sehne mit drei Fingern:",
           { liste: [
-            "Der Zeigefinger liegt über dem Pfeil.", 
+            "Der Zeigefinger liegt über dem Pfeil.",
             "Mittelfinger und Ringfinger liegen darunter."
           ] },
           "Die Finger bilden einen Haken. Die andere Hand hält den Griff nur locker."] },
       { titel: "Ziel anschauen", nummer: 3,
         text: [{ film: "schritt3" },
-          "Dreh nur den Kopf zum Ziel. Dein Körper bleibt seitlich stehen.",
+          "Dreh nur den Kopf zum Ziel. Schultern und Becken bleiben seitlich.",
           { liste: [
-            "Prüf, ob Ziel und Umgebung frei sind.", 
+            "Prüf, ob Ziel und Umgebung frei sind.",
+            "Lass beide Augen offen.",
             "Such dir im Ziel einen Punkt aus."
           ] }] },
       { titel: "Vorspannen", nummer: 4,
         text: [{ film: "schritt4" },
           "Zieh die Sehne ein kleines Stück. Nimm dafür die Schultern leicht nach hinten.",
-          "Jetzt spürst du den Bogen deutlich in der Hand."] },
+          "Jetzt spürst du den Bogen deutlich in der Hand. Prüf noch einmal deine Haltung, bevor du weitermachst."] },
       { titel: "Heben und ausziehen", nummer: 5,
         text: [{ film: "schritt5" },
           "Heb den Bogen, aber lass die Schultern unten.",
           "Zieh die Sehne mit der Kraft aus dem Rücken, nicht nur mit dem Arm.",
+          { liste: [
+            "Beide Hände bleiben etwa auf einer Höhe.",
+            "Dein Kopf bleibt ruhig: Die Sehne kommt zum Gesicht, nicht das Gesicht zur Sehne.",
+            "Atme beim Ausziehen ruhig aus."
+          ] },
           "Ein Merksatz hilft dir: <b>„Schultern weg von den Ohren!“</b>"] },
       { titel: "Ankern und zielen", nummer: 6,
         text: [{ film: "schritt6" },
@@ -548,13 +562,14 @@ var LEKTIONEN = [
         text: [{ film: "schritt7" },
           "Entspann die Finger der Zughand. Die Sehne schiebt sie dann von selbst zur Seite.",
           { liste: [
-            "Reiß die Hand nicht weg.", 
+            "Reiß die Hand nicht weg.",
             "Öffne die Finger nicht mit Absicht."
           ] },
+          "Deine Zughand bewegt sich dabei von allein ein Stück nach hinten.",
           "Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden."] },
       { titel: "Nachhalten", nummer: 8,
         text: [{ film: "schritt8" },
-          "Bleib in deiner Haltung, bis der Pfeil im Ziel steckt.",
+          "Bleib in deiner Haltung, bis der Pfeil im Ziel steckt. Nimm den Bogen nicht sofort herunter.",
           "Spür dabei nach: Wie hat sich der Schuss angefühlt?"] },
       { titel: "Alle Schritte zusammen",
         text: [{ schritte: ["Stand finden", "Einnocken und greifen", "Ziel anschauen", "Vorspannen", "Heben und ausziehen", "Ankern und zielen", "Lösen", "Nachhalten"] }],
