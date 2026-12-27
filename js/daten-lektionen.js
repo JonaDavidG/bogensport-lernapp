@@ -514,10 +514,10 @@ var LEKTIONEN = [
           { liste: [
             "Deine Füße stehen parallel und etwa schulterbreit.",
             "Kein Fuß ist versetzt: Eine Linie an deinen Fußspitzen zeigt genau zum Ziel.",
-            "Dein Gewicht ist auf beide Füße gleich verteilt, vorne etwas mehr als auf den Fersen."
+            "Dein Gewicht ist auf beide Füße gleichmäßig verteilt. Es ist etwas mehr auf den Zehen als auf den Fersen."
           ] },
           "So stehst du stabil. Stell dich bei jedem Pfeil genau gleich hin."] },
-      { titel: "Einnocken und greifen", nummer: 2, // S. 86–91, 132, 370
+      { titel: "Einnocken und greifen", nummer: 2, // S. 86–89, 132, 370
         text: [{ film: "schritt2" },
           "Erst wenn beide Füße richtig stehen, nimmst du einen Pfeil.",
           { zwischentitel: "Pfeil einnocken" },
@@ -528,13 +528,7 @@ var LEKTIONEN = [
             "Die Sehne liegt im vorderen Fingergelenk oder etwas tiefer.",
             "Dein Handrücken ist gerade. Daumen und kleiner Finger bleiben locker."
           ] },
-          "Ohne Visier legst du am Anfang oft alle drei Finger unter den Pfeil. Dein Trainer zeigt dir, was für dich passt.",
-          { zwischentitel: "Bogen halten" },
-          { liste: [
-            "Der Griff drückt zwischen Daumen und Zeigefinger in deine Hand.",
-            "Die Finger sind locker und umklammern den Griff nicht.",
-            "Dein Bogenarm ist gerade, aber nicht durchgedrückt."
-          ] }] },
+          "Ohne Visier legst du am Anfang oft alle drei Finger unter den Pfeil. Dein Trainer zeigt dir, was für dich passt."] },
       { titel: "Körper ausrichten", nummer: 3, // S. 96–97
         text: [{ film: "schritt3" },
           "Bring deinen Körper jetzt schon in die Haltung, in der du schießt.",
@@ -544,14 +538,22 @@ var LEKTIONEN = [
             "Lass die Schultern tief. Sie stehen genau über Hüfte und Füßen."
           ] },
           "Dreh dann den Kopf zum Ziel, bis Kinn und Nase dorthin zeigen. Dein Körper bleibt seitlich."] },
-      { titel: "Heben und vorspannen", nummer: 4, // S. 100–104, 231, 380
+      { titel: "Heben und vorspannen", nummer: 4, // S. 91, 100–104, 231, 380
         text: [{ film: "schritt4" },
           "Prüf zuerst, ob vor dir und hinter dem Ziel alles frei ist.",
-          "Heb dann beide Hände gleichzeitig an, bis dein Bogenarm zum Ziel zeigt. Atme dabei ein.",
+          { zwischentitel: "Bogen greifen" },
+          { liste: [
+            "Der Griff drückt zwischen Daumen und Zeigefinger in deine Hand.",
+            "Die Finger sind locker und umklammern den Griff nicht.",
+            "Dein Bogenarm ist gerade, aber nicht durchgedrückt."
+          ] },
+          { zwischentitel: "Bogen heben" },
+          "Heb beide Hände gleichzeitig an, bis dein Bogenarm zum Ziel zeigt. Atme dabei ein.",
           { liste: [
             "Beide Hände sind auf einer Höhe, etwa bei Nase und Augen.",
             "Deine Schultern bleiben tief."
           ] },
+          { zwischentitel: "Vorspannen" },
           "Zieh die Sehne jetzt ein kleines Stück. Das nennt man Vorspannen. Dabei richtest du Schultern und Pfeil noch einmal genau zum Ziel aus."] },
       { titel: "Ausziehen", nummer: 5, // S. 38, 111–112, 231
         text: [{ film: "schritt5" },
