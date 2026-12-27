@@ -13,7 +13,7 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 |---|---|
 | `index.html` | Rahmen der App, lädt alle Skripte |
 | `css/app.css` | Gestaltung (Farben, Schrift, Abstände) |
-| `js/daten-lektionen.js` | **Inhalte**: Wissensbereiche und Lektionen mit je 5 Abschnitten |
+| `js/daten-lektionen.js` | **Inhalte**: Wissensbereiche und Lektionen mit ihren Abschnitten |
 | `js/daten-glossar.js` | Glossar |
 | `js/daten-entfernungen.js` | Tabelle Entfernungen und Auflagen je Verband, Bogenart und Alter |
 | `js/uebungen.js`, `js/uebungen-spezial.js` | die 9 Übungsformate |
