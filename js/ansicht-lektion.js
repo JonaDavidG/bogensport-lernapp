@@ -173,9 +173,9 @@ var AnsichtLektion = (function () {
       "</span></button>";
   }
 
-  /* Rahmen der Übung. Das Feld darin füllt js/uebungen.js. Ohne "aufgabe" fällt der Kopf der Kachel weg. */
+  /* Rahmen der Übung. Das Feld darin füllt js/uebungen.js. Ohne "aufgabe" fällt der Kopf der Kachel weg, mit "titel" steht nur dieser Titel darüber. */
   function uebung(u) {
-    return '<div class="uebung-kasten">' + (u.aufgabe ? '<p class="art">Übung: ' + u.art + "</p><p>" + u.aufgabe + "</p>" : "") +
+    return '<div class="uebung-kasten">' + (u.titel ? '<p class="art">' + u.titel + "</p>" : "") + (u.aufgabe ? '<p class="art">Übung: ' + u.art + "</p><p>" + u.aufgabe + "</p>" : "") +
       '<div class="uebung-feld"></div></div>';
   }
 

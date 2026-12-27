@@ -199,101 +199,211 @@ Uebungen.FORMATE["Simulation"] = function (feld, u) {
 /* ---------- 9. Checkliste Bogenkauf ---------- */
 
 /*
-  Sechs Fragen, danach entsteht die persönliche Liste zum Abhaken.
-  Antworten und Häkchen bleiben im Browser gespeichert, damit die Liste im Laden noch da ist.
+  Höchstens sechs Fragen, danach entsteht die persönliche Liste zum Abhaken (Wunsch J, 27.12.2026).
+  Frage 5 (blank oder mit Visier) kommt nur bei Recurve und Compound. Frage 6 schlägt das passende Zubehör vor.
+  Alles bleibt im Browser gespeichert, damit die Liste im Laden noch da ist.
 */
 var KAUFFRAGEN = [
   { id: "hand", frage: "Mit welcher Hand ziehst du die Sehne?", antworten: [["rechts", "Rechts"], ["links", "Links"], ["unklar", "Weiß ich nicht"]] },
   { id: "person", frage: "Für wen ist der Bogen?", antworten: [["15", "Frau, eher wenig Kraft"], ["20", "Frau, normale Kraft"],
     ["20-mann", "Mann, eher wenig Kraft"], ["30", "Mann, normale Kraft"], ["jugend", "Jugendliche Person"]] },   // Zahl = Richtwert in lbs
-  { id: "auszug", frage: "Kennst du deine Auszugslänge?", zahl: "Zoll", min: 15, max: 35, antworten: [["unklar", "Nein, kenne ich nicht"]] },
+  { id: "auszug", frage: "Kennst du deine Auszugslänge?", zahl: "Zoll", min: 15, max: 35, schaetzen: true, antworten: [["unklar", "Nein, kenne ich nicht"]] },
   { id: "bogen", frage: "Weißt du schon, welche Bogenart?", antworten: [["Recurvebogen", "Recurve"], ["Langbogen", "Langbogen"], ["Compoundbogen", "Compound"], ["unklar", "Weiß ich nicht"]] },
-  { id: "miete", frage: "Willst du erst einmal mieten?", antworten: [["ja", "Ja"], ["nein", "Nein"]] },
-  { id: "geld", frage: "Wie viel willst du ausgeben?", schieber: true }
+  { id: "art", frage: "Wie willst du schießen?", nurBei: ["Recurvebogen", "Compoundbogen"],
+    antworten: [["blank", "Blank, ohne Visier"], ["visier", "Mit Visier und Anbauteilen"], ["unklar", "Weiß ich nicht"]] },
+  { id: "zubehoer", frage: "Welches Zubehör brauchst du?", zubehoer: true }
 ];
 
-/* Antworten → Punkte der Checkliste */
-function kaufliste(a) {
-  var liste = [];
-  liste.push({ rechts: "Rechtshandbogen", links: "Linkshandbogen", unklar: "Im Laden Hand und Auge testen lassen" }[a.hand]);
-  if (a.person === "jugend") liste.push("Zuggewicht im Laden nach Alter und Kraft bestimmen lassen, lieber schwächer");
-  else liste.push("Zuggewicht bis ca. " + parseInt(a.person, 10) + " lbs, lieber schwächer");
-  liste.push(a.auszug === "unklar" ? "Auszug im Laden mit Messpfeil messen lassen" : "Auszugslänge: " + a.auszug.replace(".", ",") + " Zoll");
-  liste.push(a.bogen === "unklar" ? "Take-Down-Recurve als Übungsbogen" : a.bogen);
-  if (a.miete === "ja") liste.push("Nach Mietbogen fragen, Anrechnung beim Kauf klären");
-  liste.push("Höchstens " + a.geld + " Euro ausgeben");
-  return liste.concat(["Bogen in der Hand halten und probeschießen", "Liegt der Griff gut in der Hand?", "Kann ich ihn ohne Mühe ziehen?", "Passende Pfeile gleich mitkaufen"]);
+/*
+  Zubehör für Frage 6: [Name, wozu, wichtig, fuer]
+    wichtig  true = schon angehakt
+    fuer     für welche Bögen, ohne Angabe für alle. Die Namen macht bogenTyp() aus den Fragen 4 und 5.
+  Quellen: Forsch & Alles S. 27, 31, 54-62, 116-117, 133; World Archery Coaching Manual S. 263-265 und Glossar S. 25-31;
+  DSB-Sportordnung Teil 6 S. 7-9 und 15. Tasche, Bogenständer, Pfeilröhre und die Auswahl der wichtigen Teile: Vorschlag, ohne Quelle.
+*/
+var RECURVE = ["recurve-blank", "recurve-visier"], COMPOUND = ["compound-blank", "compound-visier"];
+var MIT_VISIER = ["recurve-visier", "compound-visier"];
+var ZUBEHOER = [
+  { gruppe: "Zum Schießen", teile: [
+    ["Pfeile", "passend zu Bogen und Auszugslänge", true],
+    ["Tab oder Schießhandschuh", "schützt die Finger der Zughand", true, ["langbogen", "einstieg", "compound-blank"].concat(RECURVE)],
+    ["Release", "löst die Sehne für dich", true, ["compound-visier"]],
+    ["Armschutz", "schützt den Bogenarm vor der Sehne", true],
+    ["Köcher", "hält deine Pfeile", true],
+    ["Brustschutz", "hält lockere Kleidung von der Sehne weg", false],
+    ["Bogenschlinge oder Fingerschlinge", "fängt den Bogen nach dem Schuss auf", false, RECURVE.concat(COMPOUND)]
+  ] },
+  { gruppe: "Für den Bogen", teile: [
+    ["Pfeilauflage", "darauf liegt der Pfeil", true, ["einstieg"].concat(RECURVE, COMPOUND)],
+    ["Visier", "zum Zielen", true, ["recurve-visier"]],
+    ["Visier mit Scope", "Zielhilfe mit Lupe und Wasserwaage", true, ["compound-visier"]],
+    ["Peep", "kleines Loch in der Sehne zum Durchschauen", true, ["compound-visier"]],
+    ["D-Loop", "Schlaufe an der Sehne für das Release", true, ["compound-visier"]],
+    ["Stabilisator", "hält den Bogen beim Zielen ruhig", false, MIT_VISIER],
+    ["Button", "seitliche Anlage zum Einstellen des Pfeilflugs", false, RECURVE],
+    ["Klicker", "klickt, wenn du weit genug gezogen hast", false, ["recurve-visier"]],
+    ["Geräuschdämpfer", "macht die Sehne leiser", false, ["langbogen", "recurve-blank"]]
+  ] },
+  { gruppe: "Aufbauen und pflegen", teile: [
+    ["Spannschnur", "zum sicheren Aufspannen", true, ["langbogen", "einstieg"].concat(RECURVE)],
+    ["Sehnenchecker", "misst Standhöhe und Nockpunkt", true],
+    ["Sehnenwachs", "schützt die Fäden der Sehne", true],
+    ["Ersatzsehne", "falls eine Sehne kaputtgeht", false, ["langbogen", "einstieg"].concat(RECURVE)],
+    ["Multitool oder Inbusschlüssel", "zum Einstellen und Festschrauben", false],
+    ["Ersatzteile für Pfeile", "Spitzen, Nocken, Federn und Kleber", false]
+  ] },
+  { gruppe: "Für Training und Transport", teile: [
+    ["Bogentasche oder Bogenkoffer", "schützt den Bogen unterwegs", true],
+    ["Pfeilröhre", "schützt die Pfeile unterwegs", false],
+    ["Bogenständer", "zum Ablegen zwischen den Passen", false],
+    ["Pfeilzieher", "für Pfeile, die fest stecken", false],
+    ["Pfeilsucher", "Haken für Pfeile im Gras oder Laub", false],
+    ["Fernglas", "um Treffer auf große Entfernung zu sehen", false],
+    ["Zielscheibe und Pfeilfangnetz", "nur, wenn du einen eigenen Platz hast", false],
+    ["Übungsband", "zum Üben ohne Bogen", false],
+    ["Feste Schuhe, Regenschutz, Zeckenspray", "für draußen im Gelände", false]
+  ] }
+];
+
+/* Fragen 4 und 5 → Name für das Feld "fuer". Wer es noch nicht weiß, startet mit der einfachen Ausstattung. */
+function bogenTyp(a) {
+  if (a.bogen === "Langbogen") return "langbogen";
+  if (a.bogen === "Recurvebogen") return a.art === "visier" ? "recurve-visier" : "recurve-blank";
+  if (a.bogen === "Compoundbogen") return a.art === "blank" ? "compound-blank" : "compound-visier";   // Compound wird meist mit Visier geschossen
+  return "einstieg";   // Take-Down-Recurve als Übungsbogen
+}
+
+/* Alle Gruppen, aber nur mit den Teilen, die zu diesem Bogen passen */
+function passendesZubehoer(typ) {
+  return ZUBEHOER.map(function (g) {
+    return { gruppe: g.gruppe, teile: g.teile.filter(function (t) { return !t[3] || t[3].indexOf(typ) >= 0; }) };
+  }).filter(function (g) { return g.teile.length > 0; });
+}
+
+/* Antworten → Gruppen der Checkliste, jeweils mit ihren Punkten */
+function kaufliste(a, zubehoer) {
+  var bogen = [];
+  bogen.push(a.bogen === "unklar" ? "Take-Down-Recurve als Übungsbogen" : a.bogen + (a.art === "visier" ? " mit Visier" : a.art === "blank" ? ", blank geschossen" : ""));
+  if (a.art === "unklar" && a.bogen !== "Langbogen" && a.bogen !== "unklar") bogen.push("Beraten lassen: blank oder mit Visier schießen?");
+  bogen.push({ rechts: "Rechtshandbogen", links: "Linkshandbogen", unklar: "Im Laden Hand und Auge testen lassen" }[a.hand]);
+  // Beim Compoundbogen keine Zahl: Die Rollen nehmen einen Teil der Kraft ab, Richtwerte dafür nennen unsere Quellen nicht
+  if (a.bogen === "Compoundbogen") bogen.push("Zuggewicht im Laden bestimmen lassen, lieber schwächer");
+  else if (a.person === "jugend") bogen.push("Zuggewicht im Laden nach Alter und Kraft bestimmen lassen, lieber schwächer");
+  else bogen.push("Zuggewicht bis ca. " + parseInt(a.person, 10) + "&nbsp;lbs, lieber schwächer");
+  if (a.auszug === "unklar") bogen.push("Auszugslänge im Laden mit einem Messpfeil messen lassen");
+  else if (a.auszug.indexOf("geschätzt") === 0) {
+    bogen.push("Auszugslänge: etwa " + a.auszug.split(" ")[1] + "&nbsp;Zoll (geschätzt)");
+    bogen.push("Auszugslänge im Fachgeschäft noch einmal kontrollieren lassen");
+  } else bogen.push("Auszugslänge: " + a.auszug.replace(".", ",") + "&nbsp;Zoll");
+
+  var liste = [{ gruppe: "Dein Bogen", punkte: bogen },
+    { gruppe: "Im Laden ausprobieren", punkte: ["Bogen in der Hand halten und probeschießen", "Liegt der Griff gut in der Hand?", "Kann ich ihn ohne Mühe ziehen?"] }];
+  passendesZubehoer(bogenTyp(a)).forEach(function (g) {
+    var punkte = g.teile.map(function (t) { return t[0]; }).filter(function (name) { return zubehoer.indexOf(name) >= 0; });
+    if (punkte.length) liste.push({ gruppe: g.gruppe, punkte: punkte });
+  });
+  return liste;
 }
 
 Uebungen.FORMATE["Checkliste"] = function (feld) {
-  var stand = Speicher.einstellung("checkliste") || { antworten: {}, haken: [] };
+  var stand = Speicher.einstellung("checkliste") || {};
+  if (!stand.fertig) stand = { antworten: {}, zubehoer: [], haken: [] };   // auch Listen aus der ersten Fassung beginnen neu
   var nr = 0;
-  if (stand.antworten.geld) zeigeListe(); else zeigeFrage();
+  if (stand.fertig) zeigeListe(); else zeigeFrage();
 
   function sichere() { Speicher.setzeEinstellung("checkliste", stand); }
 
+  /* Frage 5 entfällt bei Langbogen und "Weiß ich nicht" */
+  function fragen() {
+    return KAUFFRAGEN.filter(function (f) { return !f.nurBei || !stand.antworten.bogen || f.nurBei.indexOf(stand.antworten.bogen) >= 0; });
+  }
+
   function zeigeFrage() {
-    var f = KAUFFRAGEN[nr];
+    var f = fragen()[nr];
     var bisher = stand.antworten[f.id];
-    var html = '<p class="zaehler">Frage ' + (nr + 1) + " von " + KAUFFRAGEN.length + "</p><p><b>" + f.frage + "</b></p>";
-    if (f.zahl) html += '<div class="zahlfeld"><input type="text" inputmode="decimal" id="kaufzahl" aria-label="' + f.frage + " Angabe in " + f.zahl + '" value="' + (bisher && bisher !== "unklar" ? bisher.replace(".", ",") : "") + '"><span>' + f.zahl + '</span><button class="knopf primaer">Weiter</button></div>' +
-      '<p class="fehler" role="alert" hidden>Gib eine Zahl von ' + f.min + " bis " + f.max + " ein.</p>";
-    if (f.schieber) html += '<p class="geldwert"></p><input class="regler" type="range" min="50" max="800" step="50" value="' + (bisher || 300) + '" aria-label="' + f.frage + '"><p class="geldhinweis" role="status"></p>' +
-      '<button class="knopf primaer">Checkliste zeigen</button>';
-    html += '<div class="antworten">' + (f.antworten || []).map(function (a) {
-      return '<button class="knopf sekundaer" data-antwort="' + a[0] + '" aria-pressed="' + (bisher === a[0]) + '">' + a[1] + "</button>";
-    }).join("") + "</div>" + (nr ? '<button class="textknopf">' + ICON.links + "Vorige Frage</button>" : "");
-    feld.innerHTML = html;
+    var bisherZahl = Number(bisher) ? bisher.replace(".", ",") : "";
+    feld.innerHTML = '<p class="zaehler">Frage ' + (nr + 1) + " von " + fragen().length + "</p><p><b>" + f.frage + "</b></p>" +
+      (f.zahl ? '<div class="zahlfeld"><input type="text" inputmode="decimal" id="kaufzahl" aria-label="' + f.frage + " Angabe in " + f.zahl + '" value="' + bisherZahl + '"><span>' + f.zahl + '</span><button class="knopf primaer">Weiter</button></div>' +
+        '<p class="fehler" role="alert" hidden>Gib eine Zahl von ' + f.min + " bis " + f.max + " ein.</p>" : "") +
+      (f.zubehoer ? zubehoerHtml() : "") +
+      '<div class="antworten">' +
+        (f.schaetzen ? '<button class="knopf sekundaer schaetzen" aria-expanded="false">Auszugslänge schätzen</button><div class="schaetzfeld" hidden></div>' : "") +
+        (f.antworten || []).map(function (a) {
+          return '<button class="knopf sekundaer" data-antwort="' + a[0] + '" aria-pressed="' + (bisher === a[0]) + '">' + a[1] + "</button>";
+        }).join("") + "</div>" + (nr ? '<button class="textknopf">' + ICON.links + "Vorige Frage</button>" : "");
 
     feld.querySelectorAll("[data-antwort]").forEach(function (k) {
       k.addEventListener("click", function () { antworte(k.dataset.antwort); });
     });
     if (nr) feld.querySelector(".textknopf").addEventListener("click", function () { nr--; zeigeFrage(); });
+    if (f.zahl) starteZahl(f);
+    if (f.schaetzen) starteSchaetzen();
+    if (f.zubehoer) feld.querySelector(".fertig").addEventListener("click", function () {
+      stand.zubehoer = [];
+      feld.querySelectorAll("[data-teil]:checked").forEach(function (k) { stand.zubehoer.push(k.dataset.teil); });
+      stand.fertig = true;
+      stand.haken = [];
+      sichere();
+      Feedback.richtig();
+      zeigeListe();
+      feld.scrollIntoView({ block: "start" });   // die Frage war lang, die Liste soll oben beginnen
+    });
+  }
 
-    if (f.zahl) {
-      var eingabe = document.getElementById("kaufzahl");
-      var pruefe = function () {
-        var wert = Number(eingabe.value.trim().replace(",", "."));
-        var gut = wert >= f.min && wert <= f.max;
-        feld.querySelector(".fehler").hidden = gut;
-        if (gut) antworte(String(wert)); else eingabe.focus();
-      };
-      feld.querySelector(".zahlfeld button").addEventListener("click", pruefe);
-      eingabe.addEventListener("keydown", function (e) { if (e.key === "Enter") pruefe(); });
-    }
-    if (f.schieber) {
-      var regler = feld.querySelector(".regler");
-      var zeige = function () {
-        feld.querySelector(".geldwert").textContent = regler.value + " Euro";
-        feld.querySelector(".geldhinweis").textContent = regler.value < 200 ? "Ordentliche Bögen gibt es ab etwa 200 Euro. Frag auch nach einem Mietbogen." : "Damit bekommst du einen ordentlichen ersten Bogen.";
-        regler.style.setProperty("--anteil", (regler.value - 50) / 750 * 100 + "%");
-      };
-      regler.addEventListener("input", zeige);
-      zeige();
-      feld.querySelector(".knopf.primaer").addEventListener("click", function () { antworte(regler.value); });
-    }
+  function starteZahl(f) {
+    var eingabe = document.getElementById("kaufzahl");
+    var pruefe = function () {
+      var wert = Number(eingabe.value.trim().replace(",", "."));
+      var gut = wert >= f.min && wert <= f.max;
+      feld.querySelector(".fehler").hidden = gut;
+      if (gut) antworte(String(wert)); else eingabe.focus();
+    };
+    feld.querySelector(".zahlfeld button").addEventListener("click", pruefe);
+    eingabe.addEventListener("keydown", function (e) { if (e.key === "Enter") pruefe(); });
+  }
+
+  /* Das Mini-Tool aus Abschnitt 4 klappt unter dem Knopf auf. Geschätzte Werte werden gemerkt als "geschätzt 27". */
+  function starteSchaetzen() {
+    var knopf = feld.querySelector(".schaetzen");
+    var platz = feld.querySelector(".schaetzfeld");
+    knopf.addEventListener("click", function () {
+      platz.hidden = !platz.hidden;
+      knopf.setAttribute("aria-expanded", !platz.hidden);
+      if (platz.innerHTML) return;
+      platz.innerHTML = '<div class="uebung-feld minitool"></div><button class="knopf primaer">Wert übernehmen</button>';
+      Uebungen.starte(platz.firstChild, { art: "Auszugslänge schätzen" });
+      platz.lastChild.addEventListener("click", function () { antworte("geschätzt " + schaetzeAuszug(platz.querySelector(".regler").value)); });
+    });
+  }
+
+  function zubehoerHtml() {
+    return "<p>Das Wichtigste ist schon angehakt.</p>" + passendesZubehoer(bogenTyp(stand.antworten)).map(function (g) {
+      return '<p class="kaufgruppe">' + g.gruppe + '</p><ul class="kaufliste auswahl">' + g.teile.map(function (t) {
+        return '<li><label><input type="checkbox" data-teil="' + t[0] + '"' + (t[2] ? " checked" : "") + "><span>" + t[0] + '<span class="wozu">' + t[1] + "</span></span></label></li>";
+      }).join("") + "</ul>";
+    }).join("") + '<button class="knopf primaer fertig">Checkliste erstellen</button>';
   }
 
   function antworte(wert) {
-    stand.antworten[KAUFFRAGEN[nr].id] = wert;
-    if (nr < KAUFFRAGEN.length - 1) { nr++; zeigeFrage(); return; }
-    stand.haken = [];
-    sichere();
-    Feedback.richtig();
-    zeigeListe();
+    var id = fragen()[nr].id;
+    stand.antworten[id] = wert;
+    if (id === "bogen") delete stand.antworten.art;   // Frage 5 gehört zur neuen Bogenart
+    nr++;
+    zeigeFrage();
   }
 
   function zeigeListe() {
-    var liste = kaufliste(stand.antworten);
-    feld.innerHTML = '<p><b>Deine Checkliste für den Laden</b></p><ul class="kaufliste">' + liste.map(function (punkt, i) {
-      return '<li><label><input type="checkbox" data-punkt="' + i + '"' + (stand.haken.indexOf(i) >= 0 ? " checked" : "") + "><span>" + punkt + "</span></label></li>";
-    }).join("") + '</ul><p class="klein">Die Liste bleibt auf deinem Gerät gespeichert. Du findest sie auch im Tab Tools.</p>' +
+    feld.innerHTML = "<p><b>Deine Checkliste für den Laden</b></p>" + kaufliste(stand.antworten, stand.zubehoer).map(function (g) {
+      return '<p class="kaufgruppe">' + g.gruppe + '</p><ul class="kaufliste">' + g.punkte.map(function (punkt) {
+        return '<li><label><input type="checkbox" value="' + punkt + '"><span>' + punkt + "</span></label></li>";
+      }).join("") + "</ul>";
+    }).join("") + '<p class="klein">Die Liste bleibt auf deinem Gerät gespeichert. Du findest sie auch im Tab Tools.</p>' +
       '<button class="knopf sekundaer">Fragen neu beantworten</button>';
-    feld.querySelectorAll("[data-punkt]").forEach(function (k) {
+    feld.querySelectorAll("input").forEach(function (k) {
+      k.checked = stand.haken.indexOf(k.value) >= 0;
       k.addEventListener("change", function () {
-        var i = Number(k.dataset.punkt);
-        stand.haken = stand.haken.filter(function (h) { return h !== i; });
-        if (k.checked) stand.haken.push(i);
+        stand.haken = stand.haken.filter(function (h) { return h !== k.value; });
+        if (k.checked) stand.haken.push(k.value);
         sichere();
       });
     });
@@ -313,6 +423,9 @@ var BOGENLAENGEN = [   // [Auszugslänge bis … Zoll, Länge des Bogens in Zoll
   [18, 48], [20.5, 52], [23.5, 62], [25.5, 64], [27.5, 66], [29.5, 68], [31, 70], [Infinity, 72]
 ];
 
+/* Körpergröße oder Armspannweite in cm → Auszugslänge in ganzen Zoll (1 Zoll = 2,54 cm) */
+function schaetzeAuszug(cm) { return Math.round(cm / 2.5 / 2.54); }
+
 Uebungen.FORMATE["Auszugslänge schätzen"] = function (feld) {
   feld.innerHTML = '<label class="regler-name">Deine Körpergröße: <span class="groesse"></span>' +
       '<input class="regler" type="range" min="110" max="210" step="1" value="170"></label>' +
@@ -323,7 +436,7 @@ Uebungen.FORMATE["Auszugslänge schätzen"] = function (feld) {
 
   function rechne() {
     var cm = Number(regler.value);
-    var zoll = Math.round(cm / 2.5 / 2.54);   // 1 Zoll = 2,54 cm
+    var zoll = schaetzeAuszug(cm);
     var bogen = BOGENLAENGEN.find(function (zeile) { return zoll <= zeile[0]; })[1];
     feld.querySelector(".groesse").innerHTML = cm + "&nbsp;cm";
     feld.querySelector(".auszug").innerHTML = zoll + "&nbsp;Zoll (" + Math.round(cm / 2.5) + "&nbsp;cm)";

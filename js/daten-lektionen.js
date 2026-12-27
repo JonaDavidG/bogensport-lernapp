@@ -693,10 +693,9 @@ var LEKTIONEN = [
           { minitool: "Auszugslänge schätzen" },
           "Genau misst du deine Auszugslänge im Fachgeschäft mit einem Messpfeil. Mit etwas Übung wird sie oft noch länger."] },
       { titel: "Preis und Bogenart",
-        text: ["Ordentliche Bögen gibt es ab etwa 200 Euro.",
-          "Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an.",
-          { bild: "takedown" }],
-        uebung: { art: "Checkliste", aufgabe: "Beantworte sechs kurze Fragen. Aus deinen Antworten entsteht deine persönliche Checkliste für den Ladenbesuch." } }
+        text: ["Ordentliche Bögen gibt es bereits ab ca. 200&nbsp;Euro.",
+          "Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an."],
+        uebung: { art: "Checkliste", titel: "Checkliste erstellen" } }
     ]
   },
   { id: "reparatur", titel: "Kleine Reparaturen", untertitel: "Kleine Schäden selbst reparieren", bereich: "pfl" },

@@ -38,7 +38,6 @@ var BILDER = {
   recurve:       { text: "Einfacher Recurvebogen", datei: "" },
   olympisch:     { text: "Olympischer Recurvebogen", datei: "" },
   compound:      { text: "Compoundbogen mit Rollen (Cams)", datei: "" },
-  takedown:      { text: "Take-Down-Recurve: Mittelteil und zwei Wurfarme", datei: "" },
 
   /* Aufbau Recurvebogen */
   recurveGanz:    { text: "Ganzer Recurvebogen von der Seite", datei: "" },
