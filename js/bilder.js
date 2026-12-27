@@ -53,7 +53,6 @@ var BILDER = {
   compoundPeep:    { text: "Peep in der Sehne von Nahem", datei: "" },
   compoundLoop:    { text: "D-Loop mit eingehängtem Release", datei: "" },
   auflageKlinge:   { text: "Pfeil auf einer Klingen-Auflage", datei: "" },
-  auflageDropAway: { text: "Pfeil auf einer Drop-Away-Auflage", datei: "" },
   auflageBuerste:  { text: "Pfeil in einer Bürsten-Auflage", datei: "" },
 
   /* Schießablauf */
@@ -80,13 +79,20 @@ function bild(name, beschriften) {
   return beschriften ? '<figure class="bild">' + foto + "<figcaption>" + b.text + "</figcaption></figure>" : foto;
 }
 
-/* Videos in den Abschnitten, z. B. datei: "medien/compound-zeitlupe.mp4" */
+/*
+  Videos in den Abschnitten, z. B. datei: "medien/compound-zeitlupe.mp4"
+  schleife: true = läuft ohne Ton von selbst immer wieder, Antippen hält an
+*/
 var FILME = {
-  compoundSchuss: { text: "Schuss mit dem Compoundbogen in Zeitlupe", datei: "" }
+  compoundSchuss:  { text: "Schuss mit dem Compoundbogen in Zeitlupe", datei: "" },
+  auflageDropAway: { text: "Drop-Away-Auflage klappt beim Schuss weg (Schleife)", datei: "", schleife: true }
 };
 
 function film(name) {
   var f = FILME[name];
   if (!f.datei) return '<span class="platzhalter">Video: ' + f.text + "</span>";
-  return '<div class="film abschnitt-film"><video src="' + f.datei + '" controls muted playsinline preload="metadata" aria-label="' + f.text + '"></video></div>';
+  // Wer in den Geräteeinstellungen weniger Bewegung wählt, startet auch die Schleife selbst
+  var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var art = f.schleife && !ruhig ? 'autoplay loop onclick="this.paused ? this.play() : this.pause()"' : "controls";
+  return '<div class="film abschnitt-film"><video src="' + f.datei + '" ' + art + ' muted playsinline preload="metadata" aria-label="' + f.text + '"></video></div>';
 }

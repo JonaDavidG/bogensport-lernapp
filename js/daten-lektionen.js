@@ -453,7 +453,7 @@ var LEKTIONEN = [
           { bild: "auflageKlinge" },
           "Der Pfeil liegt auf einem schmalen, federnden Blech. Diese Auflage siehst du oft beim Schießen auf Scheiben.",
           { zwischentitel: "Drop-Away" },
-          { bild: "auflageDropAway" },
+          { film: "auflageDropAway" },
           "Diese Auflage klappt beim Schuss nach unten weg. So berührt der Pfeil sie kaum.",
           { zwischentitel: "Bürste" },
           { bild: "auflageBuerste" },
