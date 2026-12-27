@@ -60,7 +60,7 @@ var BILDER = {
   schritt8: { text: "Haltung direkt nach dem Schuss", datei: "" },
 
   /* Richtig zielen */
-  sehnenschatten: { text: "Blick durch den Bogen auf die Scheibe", datei: "" }
+  pfeilspitze: { text: "Blick über die Pfeilspitze auf das Ziel (nah und weit)", datei: "" }
 };
 
 function hatBild(name) { return BILDER[name].datei !== ""; }

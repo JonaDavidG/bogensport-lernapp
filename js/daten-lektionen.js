@@ -619,29 +619,37 @@ var LEKTIONEN = [
           { zwischentitel: "Zielen und Visieren" },
           "Zielen kannst du allein mit Kopf und Körper. Zum Visieren brauchst du dagegen ein Hilfsmittel, zum Beispiel ein Visier am Bogen.",
           "Welchen Weg du nutzt, hängt vor allem von deinem Bogen ab."] },
+      // Bewusst zielen: Forsch & Alles S. 84-85, World Archery Coaching Manual S. 250-251. Pfeilspitze bei Blankbogen und Langbogen: Wunsch J, 27.12.2026
       { titel: "Bewusst zielen",
         text: ["Dabei nutzt du einen festen Bezugspunkt, zum Beispiel die Pfeilspitze oder ein Visier.",
-          { liste: [
-            "<b>Mit der Pfeilspitze:</b> Je nach Entfernung hältst du die Spitze über oder unter das Ziel.",
-            "<b>Mit Visier:</b> Du stellst das Visier für jede Entfernung ein und hältst den Punkt auf das Ziel."
-          ] },
-          "Das klappt nur mit einem sehr gleichmäßigen Ablauf und wenn du Entfernungen gut schätzen kannst."],
-        bild: "Blick über die Pfeilspitze auf das Ziel (nah und weit)" },
+          { zwischentitel: "Mit der Pfeilspitze" },
+          "So zielst du oft mit Blankbögen und Langbögen. Je nach Entfernung hältst du die Spitze über oder unter das Ziel.",
+          { bild: "pfeilspitze" },
+          { zwischentitel: "Mit Visier" },
+          "Du stellst das Visier für jede Entfernung ein und hältst den Punkt auf das Ziel.",
+          { zwischentitel: "Was du dafür brauchst" },
+          "Bewusstes Zielen klappt nur mit einem sehr gleichmäßigen Ablauf und wenn du Entfernungen gut schätzen kannst."] },
+      // Forsch & Alles S. 86, World Archery Coaching Manual S. 250 (Übung und Wiederholung)
       { titel: "Intuitiv zielen",
         text: ["Hier schaust du nur auf den Punkt, den du treffen willst, mit beiden Augen offen. An Pfeil und Bogen denkst du nicht.",
-          "Dein Körper lernt aus vielen Schüssen, wohin er zielen muss, ähnlich wie beim Werfen eines Balls. Das klappt oft schon bei Anfängern erstaunlich gut."] },
+          "Dein Körper lernt aus vielen Schüssen, wohin er zielen muss, ähnlich wie beim Werfen eines Balls.",
+          "Das klappt oft schon bei Anfängern erstaunlich gut. Bis du diese Technik routiniert anwenden kannst, brauchst du aber viel Übung und viele Wiederholungen."] },
+      // Zweiter Tipp: Wunsch J, 27.12.2026, passt zu "Target Panic" im World Archery Coaching Manual S. 241-242
       { titel: "Tipps für den Anfang",
         text: [{ liste: [
           "Konzentrier dich zuerst auf den Ablauf, nicht auf das Treffen.",
-          "Zielen passiert nebenbei: Wenn sich alles richtig anfühlt, lass los.",
+          "Verfall nicht in Panik, sobald dein Visier in der Mitte der Zielscheibe ist. Achte auf einen sauberen Ablauf, statt auf den „richtigen“ Moment zum Loslassen zu warten.",
           "Probier ruhig verschiedene Wege aus. Dein Trainer hilft dir, den passenden zu finden."
         ] }] },
+      // World Archery Coaching Manual S. 105, 134, 141, 183. Vergleich mit Kimme und Korn: J, 27.12.2026
       { titel: "Sehnenschatten",
         text: ["Wenn du mit Visier schießt, siehst du im vollen Auszug die Sehne als hellen, unscharfen Strich vor dem Bogen.",
           "Die Sehne selbst bewegt sich dabei nicht. Sie scheint nur zu wandern, wenn dein Auge an einer anderen Stelle ist, etwa weil du den Kopf neigst.",
-          "Steht der Strich also immer an derselben Stelle, ist auch deine Kopfhaltung gleich, und deine Schüsse werden gleichmäßiger."],
-        uebung: { art: "Simulation", aufgabe: "Neige den Kopf mit dem Regler und beobachte den unscharfen Strich. Bring ihn vor jedem Schuss an die gestrichelte Stelle.",
-          schuesse: 3, erklaerung: "Dreimal dieselbe Stelle heißt: dreimal dieselbe Kopfhaltung." } }
+          "Du weißt schon: Beim Bogenschießen soll der Ablauf immer gleich sein. Deshalb solltest du auch den Sehnenschatten immer an derselben Stelle sehen.",
+          "So funktioniert das Visieren wie bei einem Gewehr mit Kimme und Korn: Der Sehnenschatten ist hinten die Kimme, dein Visier ist vorne das Korn.",
+          "Viele Schützen „legen“ den Sehnenschatten deshalb zum Beispiel an die Kante des Griffstücks."],
+        uebung: { art: "Simulation", aufgabe: "Bring das Visier in die Mitte der Zielscheibe und den Sehnenschatten an die Kante des Griffstücks.",
+          schuesse: 3, erklaerung: "Visier und Sehnenschatten waren jedes Mal an derselben Stelle. So landen deine Pfeile nah beieinander." } }
     ]
   },
   { id: "aufwaermen", titel: "Richtig aufwärmen", untertitel: "Den Körper auf das Training vorbereiten", bereich: "kg" },

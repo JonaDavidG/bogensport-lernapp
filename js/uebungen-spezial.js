@@ -2,7 +2,7 @@
   Übungen, die nur in einer Lektion vorkommen
   -------------------------------------------
   7. Video steuern     Lektion Schießablauf
-  8. Simulation        Lektion Zielen (Sehnenschatten)
+  8. Simulation        Lektion Zielen (Visier und Sehnenschatten)
   9. Checkliste        Lektion Auswahl Bogen und Werkzeug "Checkliste Bogenkauf"
   Die übrigen Formate und die gemeinsamen Bausteine stehen in js/uebungen.js.
 */
@@ -89,53 +89,109 @@ Uebungen.FORMATE["Video steuern"] = function (feld, u) {
   zeichne();
 };
 
-/* ---------- 8. Simulation: Sehnenschatten ---------- */
+/* ---------- 8. Simulation: Visier und Sehnenschatten ---------- */
 
 /*
-  Der helle Strich ist die unscharfe Sehne, die gestrichelte Linie ihre richtige Stelle.
-  Neigt man den Kopf nach rechts, wandert die nahe Sehne scheinbar nach links und umgekehrt (Rechtshand, voller Auszug).
-  Vereinfachte Darstellung, die Werte sind nicht gemessen. Dahinter liegt später das Foto "sehnenschatten" aus js/bilder.js.
+  Blick durch einen Rechtshandbogen im vollen Auszug. Drei Regler (Wunsch J, 27.12.2026):
+    "x"     Visier links/rechts      "y"  Visier hoch/tief (senkrecht, rechts neben dem Bild)
+    "sehne" Sehnenschatten links/rechts
+  Die Zielscheibe bleibt fest in der Mitte. Visier und Griffstück gehören zum Bogen und bewegen sich zusammen.
+  Alle Werte sind Abstände von der richtigen Stelle, in Prozent der Bildbreite. 0 ist genau richtig.
+  Steht der Sehnenschatten zu weit rechts, landet der Pfeil links und umgekehrt (World Archery Coaching Manual S. 183).
+  Wie weit er abweicht, ist nicht gemessen, sondern vereinfacht.
 */
 Uebungen.FORMATE["Simulation"] = function (feld, u) {
-  var JE_GRAD = 1.25;      // so weit wandert der Strich je Grad Kopfneigung, in Prozent der Bildbreite
+  var GENAU = 2.5;          // so weit darf jeder Regler daneben liegen
+  var ABWEICHUNG = 0.8;     // so stark verschiebt der Sehnenschatten den Treffer
   var schuss = 1;
-  feld.innerHTML = '<p class="zaehler"></p><div class="sehnenbild">' + bild("sehnenschatten") +
-    '<span class="sehne"></span><span class="richtige-stelle"></span></div>' +
-    '<label class="regler-name">Kopf neigen<input class="regler" type="range" min="-12" max="12" step="0.5"></label>' +
-    '<div class="regler-enden" aria-hidden="true"><span>links</span><span>rechts</span></div>' + Uebungen.MELDUNG + Uebungen.KNOPF;
-  var regler = feld.querySelector(".regler");
 
-  function zeichne() {
-    var grad = Number(regler.value);
-    feld.querySelector(".sehne").style.left = 58 - grad * JE_GRAD + "%";   // 58 % = richtige Stelle, siehe .richtige-stelle in css/app.css
-    regler.style.setProperty("--anteil", (grad + 12) / 24 * 100 + "%");
-    regler.setAttribute("aria-valuetext", grad === 0 ? "gerade" : Math.abs(grad) + " Grad nach " + (grad < 0 ? "links" : "rechts"));
+  function reglerHtml(name, beschriftung) {
+    return '<input class="regler' + (name === "y" ? " senkrecht" : "") + '" data-name="' + name + '" type="range" min="-20" max="20" step="0.5" aria-label="' + beschriftung + '">';
   }
+  feld.innerHTML = '<p class="zaehler"></p>' +
+    '<div class="visierbild"><div class="blick">' +
+      '<svg class="scheibe-fern" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#1F5FA8"/><circle cx="50" cy="50" r="40" fill="#C62828"/><circle cx="50" cy="50" r="20" fill="#F5C518"/></svg>' +
+      '<div class="bogen" aria-hidden="true"><span class="griffstueck">Griffstück</span><span class="visierarm"></span><span class="visierring"></span><span class="sehne"></span></div>' +
+      '<div class="einschlaege" aria-hidden="true"></div></div>' +
+      '<div class="hoehe"><span aria-hidden="true">Visier</span>' + reglerHtml("y", "Visier hoch und tief") + "</div></div>" +
+    '<p class="regler-name" aria-hidden="true">Visier</p>' + reglerHtml("x", "Visier links und rechts") +
+    '<p class="regler-name" aria-hidden="true">Sehnenschatten</p>' + reglerHtml("sehne", "Sehnenschatten links und rechts") +
+    '<p class="klein">So sieht es mit einem Rechtshandbogen aus.</p>' + Uebungen.MELDUNG + Uebungen.KNOPF;
+
+  var bogen = feld.querySelector(".bogen");
+  var einschlaege = feld.querySelector(".einschlaege");
+  var regler = feld.querySelectorAll(".regler");
+
+  function wert(name) { return Number(feld.querySelector('[data-name="' + name + '"]').value); }
+
+  /* Bild und Regler zeigen den aktuellen Stand */
+  function zeichne() {
+    bogen.style.transform = "translate(" + wert("x") + "%, " + -wert("y") + "%)";   // hoch ist im Browser minus
+    feld.querySelector(".sehne").style.left = 70 + wert("sehne") + "%";              // 70 % = Kante des Griffstücks, siehe css/app.css
+    regler.forEach(function (r) {
+      var zahl = Number(r.value);
+      var richtung = r.dataset.name === "y" ? ["tief", "hoch"] : ["links", "rechts"];
+      r.style.setProperty("--anteil", (zahl - r.min) / (r.max - r.min) * 100 + "%");
+      r.setAttribute("aria-valuetext", Math.abs(zahl) <= GENAU ? "an der richtigen Stelle" : Math.abs(zahl) + " zu weit " + richtung[zahl < 0 ? 0 : 1]);
+    });
+  }
+
+  /* Vor jedem Schuss stehen alle drei Regler zufällig daneben */
   function neuerSchuss() {
     feld.querySelector(".zaehler").textContent = "Schuss " + schuss + " von " + u.schuesse;
-    regler.value = (Math.random() < .5 ? -1 : 1) * (5 + Math.floor(Math.random() * 6));   // Kopf steht jedes Mal anders schief
-    regler.disabled = false;
+    regler.forEach(function (r) {
+      var versatz = Math.floor(Math.random() * 17) - 8;   // die richtige Stelle liegt nicht immer in der Mitte des Reglers
+      r.min = -20 + versatz;
+      r.max = 20 + versatz;
+      r.value = (Math.random() < .5 ? -1 : 1) * (6 + Math.floor(Math.random() * 7));
+      r.disabled = false;
+    });
+    bogen.classList.remove("geloest");
+    leereMeldung();
     zeichne();
     var platz = feld.querySelector(".uebung-knopf");
     platz.innerHTML = '<button class="knopf sekundaer">Schuss lösen</button>';
     platz.firstChild.addEventListener("click", loese);
   }
+
+  function leereMeldung() {
+    var m = feld.querySelector(".meldung");
+    m.className = "meldung";
+    m.innerHTML = "";
+  }
+
+  /* Ein falscher Treffer verschwindet, sobald man weiterprobiert. Die richtigen bleiben auf der Scheibe stehen. */
+  function entferneFehlschuss() {
+    var fehlschuss = einschlaege.querySelector(".daneben");
+    if (!fehlschuss) return;
+    fehlschuss.remove();
+    bogen.classList.remove("geloest");
+    leereMeldung();
+  }
+
   function loese() {
-    var grad = Number(regler.value);
-    if (Math.abs(grad) > 1) {
-      Uebungen.ermutige(feld);
-      return;
-    }
-    regler.disabled = true;
+    entferneFehlschuss();
+    var x = Math.max(-46, Math.min(46, wert("x") - wert("sehne") * ABWEICHUNG));   // Treffer bleibt im Bild
+    var visierGut = Math.abs(wert("x")) <= GENAU && Math.abs(wert("y")) <= GENAU;
+    var sehneGut = Math.abs(wert("sehne")) <= GENAU;
+    var gut = visierGut && sehneGut;
+    einschlaege.insertAdjacentHTML("beforeend", '<span class="einschlag' + (gut ? "" : " daneben") + '" style="left:' + (50 + x) + "%;top:" + (50 - wert("y")) + '%"></span>');
+    bogen.classList.add("geloest");   // Bogen wird blass, damit man den Treffer sieht
+    if (!gut) { Uebungen.ermutige(feld); return; }
+
+    regler.forEach(function (r) { r.disabled = true; });
     if (schuss < u.schuesse) {
-      Uebungen.melde(feld, true, "Gut, der Strich steht an der richtigen Stelle.");
-      Uebungen.zeigeKnopf(feld, "Nächster Schuss", function () { schuss++; feld.querySelector(".meldung").className = "meldung"; feld.querySelector(".meldung").innerHTML = ""; neuerSchuss(); });
+      Uebungen.melde(feld, true, "Richtig. Dein Pfeil steckt in der Mitte.");
+      Uebungen.zeigeKnopf(feld, "Nächster Schuss", function () { schuss++; neuerSchuss(); });
     } else {
       Uebungen.melde(feld, true, "Geschafft. " + u.erklaerung);
       Uebungen.geschafft(feld);
     }
   }
-  regler.addEventListener("input", zeichne);
+
+  regler.forEach(function (r) {
+    r.addEventListener("input", function () { entferneFehlschuss(); zeichne(); });
+  });
   neuerSchuss();
 };
 
