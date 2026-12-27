@@ -48,7 +48,6 @@ var BILDER = {
   beschriftung:   { text: "Beschriftung am unteren Wurfarm", datei: "" },
 
   /* Aufbau Compoundbogen (das Foto vom ganzen Bogen ist "compound" bei den Bogenarten) */
-  compoundMitte:   { text: "Mitte des Compoundbogens von der Seite: Visier, Peep, D-Loop und Pfeilauflage", datei: "" },
   compoundRolle:   { text: "Rolle am Wurfarm mit Sehne und Kabeln", datei: "" },
   compoundVisier:  { text: "Visier mit Scope und Wasserwaage", datei: "" },
   compoundPeep:    { text: "Peep in der Sehne von Nahem", datei: "" },

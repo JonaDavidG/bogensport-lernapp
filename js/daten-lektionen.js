@@ -353,9 +353,8 @@ var LEKTIONEN = [
             ["Griff", "Hier hältst du den Bogen. Er ist oft für die linke oder die rechte Hand geformt."],
             ["Schussfenster", "Der Ausschnitt über dem Griff. Dadurch siehst du frei auf das Ziel."]
           ] }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist das Schussfenster?", bilder: [
-          { bild: "recurveMitte",
-            teile: RECURVE_TEILE, fragen: [{ teil: "schussfenster", erklaerung: "Das ist das Schussfenster. Es liegt direkt über dem Griff." }] }] } },
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist das Schussfenster?", bild: "recurveMitte", teile: RECURVE_TEILE,
+          fragen: [{ teil: "schussfenster", erklaerung: "Das ist das Schussfenster. Es liegt direkt über dem Griff." }] } },
       { titel: "Wurfarme",
         text: [{ begriffe: [
             ["Wurfarme", "Es gibt einen oberen und einen unteren. Sie biegen sich beim Ziehen und speichern die Kraft für den Schuss."],
@@ -370,18 +369,16 @@ var LEKTIONEN = [
             "<b>@&nbsp;28\":</b> Das gilt, wenn du die Sehne 28&nbsp;Zoll weit ziehst."
           ] },
           "Ziehst du weiter, brauchst du mehr Kraft."],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist ein Tip?", bilder: [
-          { bild: "recurveGanz",
-            teile: RECURVE_TEILE, fragen: [{ teil: "tip", erklaerung: "Das ist ein Tip. Hier hängt die Sehne in der Kerbe." }] }] } },
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist ein Tip?", bild: "recurveGanz", teile: RECURVE_TEILE,
+          fragen: [{ teil: "tip", erklaerung: "Das ist ein Tip. Hier hängt die Sehne in der Kerbe." }] } },
       { titel: "Sehne",
         text: [{ begriffe: [
             ["Sehne", "Die Schnur, die du ziehst. An jedem Ende hat sie eine Schlaufe, das Sehnenöhrchen."],
             ["Mittelwicklung", "Ein zusätzlicher Faden um die Mitte der Sehne. Er schützt sie vor Abnutzung."],
             ["Nockpunkt", "Die Stelle, an der du den Pfeil auf die Sehne steckst. Oft zeigt sie ein kleiner Ring."]
           ] }],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Nockpunkt?", bilder: [
-          { bild: "recurveSehne",
-            teile: RECURVE_TEILE, fragen: [{ teil: "nockpunkt", erklaerung: "Das ist der Nockpunkt. Hier sitzt der Pfeil immer an derselben Stelle." }] }] } },
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Nockpunkt?", bild: "recurveSehne", teile: RECURVE_TEILE,
+          fragen: [{ teil: "nockpunkt", erklaerung: "Das ist der Nockpunkt. Hier sitzt der Pfeil immer an derselben Stelle." }] } },
       { titel: "Pfeilauflage, Button und Klicker",
         text: [{ begriffe: [
             ["Pfeilauflage", "Darauf liegt der Pfeil."],
@@ -389,9 +386,8 @@ var LEKTIONEN = [
             ["Klicker", "Ein dünnes Plättchen, das auf dem Pfeil liegt. Es klickt, sobald du weit genug gezogen hast."]
           ] },
           "Für den Anfang brauchst du nur die Pfeilauflage. Button und Klicker kommen oft erst später dazu."],
-        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Klicker?", bilder: [
-          { bild: "recurveAuflage",
-            teile: RECURVE_TEILE, fragen: [{ teil: "klicker", erklaerung: "Das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist." }] }] } },
+        uebung: { art: "Hotspot im Bild", aufgabe: "Wo ist der Klicker?", bild: "recurveAuflage", teile: RECURVE_TEILE,
+          fragen: [{ teil: "klicker", erklaerung: "Das ist der Klicker. Er klickt, sobald die Pfeilspitze unter ihm durchgerutscht ist." }] } },
       { titel: "Visier und Stabilisatoren",
         text: [{ begriffe: [
             ["Visier", "Damit zielst du. Du stellst es für jede Entfernung neu ein."],
@@ -473,20 +469,22 @@ var LEKTIONEN = [
           ] }] },
       { titel: "Findest du alle Teile?",
         text: [],
-        // Zwei Fotos, weil Peep und D-Loop auf dem Foto vom ganzen Bogen zu klein zum Antippen sind
-        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe auf das gesuchte Teil.", bilder: [
-          // Mit dem Foto ergänzen: flaechen: { rolle: [links, oben, breite, hoehe], ... } in Prozent des Bildes
-          { bild: "compound", teile: COMPOUND_TEILE, fragen: [
+        uebung: { art: "Hotspot im Bild", aufgabe: "Tippe auf das gesuchte Teil.", bild: "compound", teile: COMPOUND_TEILE,
+          // Mitte jedes Teils in Prozent vom linken und oberen Bildrand. Geschätzt: mit dem echten Foto anpassen!
+          stellen: {
+            rolle: [[62, 7], [62, 93]], wurfarm: [[46, 17], [46, 83]], griffstueck: [[36, 57]], stabilisator: [[14, 68]],
+            visier: [[13, 36]], auflage: [[40, 45]], peep: [[80, 34]], dloop: [[80, 46]]
+          },
+          fragen: [
             { teil: "rolle", erklaerung: "Die Rollen nehmen dir im vollen Auszug Arbeit ab." },
             { teil: "wurfarm", erklaerung: "Die Wurfarme speichern die Kraft." },
             { teil: "griffstueck", erklaerung: "Hier hältst du den Bogen." },
-            { teil: "stabilisator", erklaerung: "Der Stabilisator hält den Bogen ruhig." }] },
-          { bild: "compoundMitte", teile: COMPOUND_TEILE, fragen: [
+            { teil: "stabilisator", erklaerung: "Er hält den Bogen ruhig." },
             { teil: "visier", erklaerung: "Im Visier sitzt das Scope, eine kleine Lupe." },
-            { teil: "peep", erklaerung: "Durch das Loch im Peep schaust du auf das Visier." },
-            { teil: "dloop", erklaerung: "In den D-Loop hängst du das Release ein." },
-            { teil: "auflage", erklaerung: "Auf der Pfeilauflage liegt der Pfeil." }] }
-        ] } }
+            { teil: "peep", erklaerung: "Durch sein Loch schaust du auf das Visier." },
+            { teil: "dloop", erklaerung: "Hier hängst du das Release ein." },
+            { teil: "auflage", erklaerung: "Darauf liegt der Pfeil." }
+          ] } }
     ]
   },
   { id: "zubehoer", titel: "Zubehör fürs Training", untertitel: "Zubehör, das du brauchst", bereich: "aus" },

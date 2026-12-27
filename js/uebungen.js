@@ -337,60 +337,108 @@ var Uebungen = (function () {
 
   /* ---------- 2. Hotspot im Bild ---------- */
 
-  /* Zu jedem Bild gibt es eine oder mehrere Fragen ("Wo ist das Peep?"). Gefundene Teile bleiben im Bild markiert. */
+  /*
+    Ein Bild, nacheinander werden mehrere Teile gesucht (Ablauf: Wunsch J, 27.12.2026):
+    1. Bild antippen: Ein blauer Kreis erscheint, "Bestätigen" wird zum Hauptknopf.
+    2. Bestätigen: Liegt der Kreis nah genug am Teil, wird er grün, und es geht weiter. Sonst wird er rot, und man probiert es noch einmal.
+    Mit der Tastatur: Pfeiltasten bewegen den Kreis.
+  */
   FORMATE["Hotspot im Bild"] = function (feld, u) {
-    var bildNr = 0, nr = 0, fragen;
-    var gefunden = 0;   // über alle Bilder gezählt
-    var alle = u.bilder.reduce(function (summe, b) { return summe + b.fragen.length; }, 0);
+    var NAH_GENUG = 9;   // erlaubter Abstand zum Teil, in Prozent der Bildbreite
+    var fragen = gemischt(u.fragen), nr = 0;
+    var x = null, y = null;   // Mitte des Kreises in Prozent des Bildes, null = noch kein Kreis
 
-    function zeigeBild() {
-      var b = u.bilder[bildNr];
-      nr = 0;
-      fragen = gemischt(b.fragen);
-      if (!hatBild(b.bild) || !b.flaechen) {
-        feld.innerHTML = '<p class="klein">Gesucht: ' + b.fragen.map(function (f) { return b.teile[f.teil]; }).join(", ") + "</p>" +
-          wartetAufFoto(b.bild) + KNOPF;
-        weiter();
-        return;
-      }
-      feld.innerHTML = '<p class="zaehler"></p><p class="gesucht" aria-live="polite"></p><div class="tippbild">' + bild(b.bild) + "</div>" + MELDUNG + KNOPF;
-      var tippbild = feld.querySelector(".tippbild");
-      // Über dem Foto liegen unsichtbare Knöpfe, ihr Name verrät die Lösung nicht
-      Object.keys(b.flaechen).forEach(function (teil, i) {
-        var f = b.flaechen[teil];
-        tippbild.insertAdjacentHTML("beforeend", '<button class="tippflaeche" data-teil="' + teil + '" aria-label="Stelle ' + (i + 1) +
-          '" style="left:' + f[0] + "%;top:" + f[1] + "%;width:" + f[2] + "%;height:" + f[3] + '%"></button>');
+    if (!u.stellen) { feld.innerHTML = wartetAufFoto(u.bild) + KNOPF; geschafft(feld); return; }
+
+    feld.innerHTML = '<p class="zaehler"></p><p class="gesucht" aria-live="polite"></p>' +
+      '<div class="tippbild" tabindex="0" role="group" aria-label="Bild. Mit den Pfeiltasten bewegst du den Kreis.">' +
+      (hatBild(u.bild) ? bild(u.bild) : testbild()) + '<span class="kreis" hidden></span></div>' + MELDUNG + KNOPF;
+    var tippbild = feld.querySelector(".tippbild");
+    var kreis = feld.querySelector(".kreis");
+
+    /* Ohne Foto: leere Fläche mit den Namen der Teile, damit sich die Übung schon ausprobieren lässt */
+    function testbild() {
+      var namen = "";
+      Object.keys(u.stellen).forEach(function (teil) {
+        u.stellen[teil].forEach(function (s) {
+          namen += '<span style="left:' + s[0] + "%;top:" + s[1] + '%">' + u.teile[teil].replace(/^\S+ /, "") + "</span>";
+        });
       });
-      tippbild.addEventListener("click", function (e) { antwort(e.target.dataset.teil); });
-      zeigeFrage();
+      return '<div class="testbild">' + namen + "</div>";
     }
+
     function zeigeFrage() {
-      feld.querySelector(".zaehler").textContent = "Teil " + (gefunden + 1) + " von " + alle;
-      feld.querySelector(".gesucht").innerHTML = "<b>Wo ist " + u.bilder[bildNr].teile[fragen[nr].teil] + "?</b>";
-      feld.querySelector(".tippbild").classList.remove("geloest");
-      feld.querySelector(".uebung-knopf").innerHTML = "";
+      x = y = null;
+      kreis.hidden = true;
+      tippbild.classList.remove("geloest");
+      feld.querySelector(".zaehler").textContent = fragen.length > 1 ? "Teil " + (nr + 1) + " von " + fragen.length : "";
+      feld.querySelector(".gesucht").innerHTML = "<b>Wo ist " + u.teile[fragen[nr].teil] + "?</b>";
       leereMeldung(feld);
+      zeigeBestaetigen();
     }
-    function antwort(teil) {
-      var b = u.bilder[bildNr];
-      if (feld.querySelector(".tippbild.geloest")) return;
-      if (teil !== fragen[nr].teil) {
-        ermutige(feld, teil ? "Das ist " + b.teile[teil] + "." : "");
+
+    /* Blass und nicht antippbar, solange kein Kreis im Bild liegt */
+    function zeigeBestaetigen() {
+      var platz = feld.querySelector(".uebung-knopf");
+      platz.innerHTML = '<button class="knopf ' + (x === null ? 'sekundaer" disabled' : 'primaer"') + ">Bestätigen</button>";
+      platz.firstChild.addEventListener("click", pruefe);
+    }
+
+    function setzeKreis(neuX, neuY) {
+      if (tippbild.classList.contains("geloest")) return;
+      x = Math.min(100, Math.max(0, neuX));
+      y = Math.min(100, Math.max(0, neuY));
+      kreis.hidden = false;
+      kreis.className = "kreis";
+      kreis.innerHTML = "";
+      kreis.style.left = x + "%";
+      kreis.style.top = y + "%";
+      leereMeldung(feld);
+      zeigeBestaetigen();
+      zeigeGanz(feld.querySelector(".uebung-knopf"));   // rückt nur nach, wenn der Knopf noch verdeckt ist
+    }
+
+    /* Ein Teil kann mehrere Stellen haben, z. B. die obere und die untere Rolle */
+    function liegtRichtig() {
+      var hoehe = tippbild.clientHeight / tippbild.clientWidth;   // damit der Abstand nach oben und zur Seite gleich zählt
+      return u.stellen[fragen[nr].teil].some(function (s) {
+        return Math.hypot(x - s[0], (y - s[1]) * hoehe) <= NAH_GENUG;
+      });
+    }
+
+    function pruefe() {
+      var richtig = liegtRichtig();
+      kreis.className = "kreis " + (richtig ? "richtig" : "falsch");
+      kreis.innerHTML = richtig ? ICON.richtig : ICON.falsch;
+      if (!richtig) {
+        x = y = null;   // erst wieder neu tippen, dann bestätigen
+        zeigeBestaetigen();
+        ermutige(feld);
         return;
       }
-      gefunden++;
-      feld.querySelector(".tippbild").classList.add("geloest");
-      feld.querySelector('[data-teil="' + teil + '"]').classList.add("gefunden");
+      tippbild.classList.add("geloest");
       melde(feld, true, "Richtig. " + fragen[nr].erklaerung);
-      weiter();
+      if (nr === fragen.length - 1) { geschafft(feld); return; }
+      zeigeKnopf(feld, "Weiter", function () {
+        nr++;
+        zeigeFrage();
+        zeigeGanz(feld.querySelector(".gesucht"));
+      });
     }
-    /* Knopf zum nächsten Teil oder Bild, nach dem letzten ist die Übung geschafft */
-    function weiter() {
-      if (feld.querySelector(".tippbild") && nr < fragen.length - 1) zeigeKnopf(feld, "Nächstes Teil", function () { nr++; zeigeFrage(); feld.querySelector(".gesucht").scrollIntoView({ block: "nearest" }); });
-      else if (bildNr < u.bilder.length - 1) zeigeKnopf(feld, "Nächstes Bild", function () { bildNr++; zeigeBild(); feld.closest(".uebung-kasten").scrollIntoView({ block: "nearest" }); });
-      else geschafft(feld);
-    }
-    zeigeBild();
+
+    tippbild.addEventListener("click", function (e) {
+      var r = tippbild.getBoundingClientRect();
+      setzeKreis((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+    });
+    tippbild.addEventListener("keydown", function (e) {
+      var schritt = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+      if (!schritt) return;
+      e.preventDefault();
+      if (kreis.hidden) setzeKreis(50, 50);
+      else setzeKreis(parseFloat(kreis.style.left) + schritt[0], parseFloat(kreis.style.top) + schritt[1]);
+    });
+
+    zeigeFrage();
   };
 
   /* ---------- 3. Reihenfolge bilden ---------- */

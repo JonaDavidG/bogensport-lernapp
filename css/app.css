@@ -460,9 +460,22 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 /* Hotspot im Bild */
 .tippbild { position: relative; border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
 .tippbild img, .beschriften img { display: block; width: 100%; height: auto; }
-.tippflaeche { position: absolute; min-width: 44px; min-height: 44px; border-radius: var(--radius); }
-.tippflaeche:focus-visible { outline: 3px solid var(--blau); }
-.tippflaeche.gefunden { border: 4px solid var(--gruen); }
+.tippbild { cursor: pointer; touch-action: manipulation; }
+.tippbild:focus-visible { outline: 3px solid var(--blau); }
+/* Durchsichtiger Kreis an der angetippten Stelle: blau = gesetzt, grün = richtig, rot = falsch */
+.kreis {
+  --farbe: var(--blau);
+  position: absolute; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border: 3px solid var(--farbe); border-radius: 50%; color: var(--farbe); pointer-events: none;
+  background: color-mix(in srgb, var(--farbe) 30%, transparent);
+}
+.kreis[hidden] { display: none; }
+.kreis.richtig { --farbe: var(--gruen); }
+.kreis.falsch { --farbe: var(--rot); }
+.kreis svg { background: var(--flaeche); border-radius: 50%; }
+/* Ersatz für das Foto: Fläche mit den Namen der Teile */
+.testbild { position: relative; aspect-ratio: 3 / 4; background: var(--platzhalter); color: var(--grau); font-size: var(--fs-meta); }
+.testbild span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
 
 /* Reihenfolge bilden */
 .reihenfolge { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: nr; }
