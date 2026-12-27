@@ -61,12 +61,13 @@ App.istFertig = function (lektion) {
   return Speicher.erledigt(lektion.id) >= lektion.abschnitte.length;
 };
 /*
-  Volle Ringe der Zielscheibe (0–5). Bei 5 Abschnitten füllt jeder Abschnitt einen Ring.
-  Hat eine Lektion mehr Abschnitte, steht in "ringe", nach welchem Abschnitt der jeweilige Ring voll ist.
+  Volle Ringe der Zielscheibe (0–5): Je 20 % der erledigten Abschnitte kommt ein Ring dazu (Wunsch J, 27.12.2026).
+  Ausnahme: Hat eine Lektion das Feld "ringe", steht dort, nach welchem Abschnitt der jeweilige Ring voll ist.
 */
 App.ringe = function (lektion) {
   var erledigt = Speicher.erledigt(lektion.id);
-  return (lektion.ringe || [1, 2, 3, 4, 5]).filter(function (abschnitt) { return erledigt >= abschnitt; }).length;
+  if (lektion.ringe) return lektion.ringe.filter(function (abschnitt) { return erledigt >= abschnitt; }).length;
+  return Math.min(5, Math.floor(erledigt * 5 / lektion.abschnitte.length));
 };
 /* Empfohlene Lektion = erste Lektion im Lernweg, die noch nicht fertig ist */
 App.empfohlen = function () {

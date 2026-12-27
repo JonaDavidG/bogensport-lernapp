@@ -10,7 +10,7 @@
     titel      Name auf dem Lernpfad
     untertitel ein Satz, worum es geht
     bereich    Kürzel des Wissensbereichs (siehe BEREICHE)
-    ringe      (nur bei mehr als 5 Abschnitten) nach welchem Abschnitt die 5 Ringe der Zielscheibe voll sind
+    ringe      (optional) eigene Einteilung der 5 Ringe statt je 20 % ein Ring, siehe App.ringe in js/app.js
     abschnitte meist 5 Abschnitte, jeder mit:
                  titel   Überschrift
                  nummer  (optional) Zahl im Kreis vor der Überschrift
@@ -405,7 +405,6 @@ var LEKTIONEN = [
   },
   {
     id: "bestandteile-compound", titel: "Aufbau Compoundbogen", untertitel: "Woraus ein Compoundbogen besteht", bereich: "aus",
-    ringe: [1, 3, 5, 6, 7],
     abschnitte: [
       { titel: "Die Teile im Überblick",
         text: [{ bild: "compound" },
@@ -494,7 +493,6 @@ var LEKTIONEN = [
   {
     id: "schiessablauf", titel: "Der Schießablauf", untertitel: "Der Schuss Schritt für Schritt", bereich: "tec",
     // Einleitung, dann je Schritt ein Abschnitt mit Video, zum Schluss die Übersicht (Wunsch J, 27.12.2026)
-    ringe: [1, 4, 7, 9, 10],
     abschnitte: [
       { titel: "Warum ein fester Ablauf?",
         text: [{ bild: "training" },
