@@ -85,8 +85,8 @@ var FILME = {
   schritt1: { text: "Stand finden, aus mehreren Ansichten", datei: "" },
   schritt2: { text: "Einnocken und greifen, aus mehreren Ansichten", datei: "" },
   schritt3: { text: "Ziel anschauen, aus mehreren Ansichten", datei: "" },
-  schritt4: { text: "Vorspannen, aus mehreren Ansichten", datei: "" },
-  schritt5: { text: "Heben und ausziehen, aus mehreren Ansichten", datei: "" },
+  schritt4: { text: "Heben und vorspannen, aus mehreren Ansichten", datei: "" },
+  schritt5: { text: "Ausziehen, aus mehreren Ansichten", datei: "" },
   schritt6: { text: "Ankern und zielen, aus mehreren Ansichten", datei: "" },
   schritt7: { text: "Lösen, aus mehreren Ansichten", datei: "" },
   schritt8: { text: "Nachhalten, aus mehreren Ansichten", datei: "" }
