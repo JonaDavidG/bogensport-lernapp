@@ -55,6 +55,9 @@ var AnsichtLektion = (function () {
     /* Interaktion ohne Übung (Video steuern): steht ohne Kasten direkt unter der Überschrift (Wunsch J, 27.12.2026) */
     if (abschnitt.interaktion) Uebungen.starte(App.inhalt.querySelector(".interaktion"), abschnitt.interaktion);
 
+    /* Kleine Werkzeuge mitten im Text (Wunsch J, 27.12.2026) */
+    App.inhalt.querySelectorAll("[data-minitool]").forEach(function (platz) { Uebungen.starte(platz, { art: platz.dataset.minitool }); });
+
     if (abschnitt.karte) {
       var karte = App.inhalt.querySelector(".lernkarte");
       karte.addEventListener("click", function () {
@@ -148,6 +151,7 @@ var AnsichtLektion = (function () {
     if (a.bilder) return '<div class="bilderreihe">' + a.bilder.map(function (name) { return bild(name); }).join("") + "</div>";
     if (a.bild) return bild(a.bild, true);
     if (a.film) return film(a.film);
+    if (a.minitool) return '<div class="uebung-kasten minitool"><p class="art">' + a.minitool + '</p><div class="uebung-feld" data-minitool="' + a.minitool + '"></div></div>';
     if (a.begriffe) return '<dl class="begriffe">' + a.begriffe.map(function (b) {
       return "<div><dt>" + b[0] + "</dt><dd>" + b[1] + "</dd></div>";
     }).join("") + "</dl>";

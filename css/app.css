@@ -590,6 +590,13 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .regler.senkrecht::-webkit-slider-thumb { margin-top: 0; margin-left: -10px; }
 .uebung-feld .regler-name { margin: 0; font-weight: 700; }
 
+/* Mini-Tool Auszugslänge */
+.minitool { margin-bottom: 1rem; }
+.schaetzung { margin: .5rem 0 1rem; padding: 1rem; border-radius: var(--radius); background: var(--blau-hauch); }
+.schaetzung p { margin: 0; }
+.schaetzung p + p { margin-top: .5rem; }
+.minitool .klein { margin-bottom: 0; }
+
 /* Checkliste */
 .antworten { display: grid; gap: .5rem; }
 .antworten .knopf { font-weight: 400; }

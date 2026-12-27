@@ -4,6 +4,7 @@
   7. Video steuern     Lektion Schießablauf
   8. Simulation        Lektion Zielen (Visier und Sehnenschatten)
   9. Checkliste        Lektion Auswahl Bogen und Werkzeug "Checkliste Bogenkauf"
+  Dazu das Mini-Tool   Lektion Auswahl Bogen: Auszugslänge schätzen
   Die übrigen Formate und die gemeinsamen Bausteine stehen in js/uebungen.js.
 */
 
@@ -299,4 +300,37 @@ Uebungen.FORMATE["Checkliste"] = function (feld) {
     feld.querySelector(".knopf").addEventListener("click", function () { nr = 0; zeigeFrage(); });
     Uebungen.geschafft(feld);
   }
+};
+
+/* ---------- Mini-Tool: Auszugslänge schätzen ---------- */
+
+/*
+  Faustformel: Auszugslänge = Armspannweite : 2,5 (Einsmann 2024, outdoorlife.com, dort nur "rough starting point").
+  Statt der Spannweite genügt die Körpergröße: Bei Erwachsenen sind beide fast gleich (Supare et al. 2015, Verhältnis 0,98 bis 0,99).
+  Bogenlänge zur Auszugslänge: World Archery Coaching Manual S. 256 (Recurvebogen).
+*/
+var BOGENLAENGEN = [   // [Auszugslänge bis … Zoll, Länge des Bogens in Zoll]
+  [18, 48], [20.5, 52], [23.5, 62], [25.5, 64], [27.5, 66], [29.5, 68], [31, 70], [Infinity, 72]
+];
+
+Uebungen.FORMATE["Auszugslänge schätzen"] = function (feld) {
+  feld.innerHTML = '<label class="regler-name">Deine Körpergröße: <span class="groesse"></span>' +
+      '<input class="regler" type="range" min="110" max="210" step="1" value="170"></label>' +
+    '<div class="schaetzung" aria-live="polite"><p>Auszugslänge: etwa <b class="auszug"></b></p>' +
+    '<p>Recurvebogen: ab etwa <b class="bogenlaenge"></b> Länge</p></div>' +
+    '<p class="klein">Kennst du deine Armspannweite, stell sie statt der Körpergröße ein. Das ist genauer.</p>';
+  var regler = feld.querySelector(".regler");
+
+  function rechne() {
+    var cm = Number(regler.value);
+    var zoll = Math.round(cm / 2.5 / 2.54);   // 1 Zoll = 2,54 cm
+    var bogen = BOGENLAENGEN.find(function (zeile) { return zoll <= zeile[0]; })[1];
+    feld.querySelector(".groesse").innerHTML = cm + "&nbsp;cm";
+    feld.querySelector(".auszug").innerHTML = zoll + "&nbsp;Zoll (" + Math.round(cm / 2.5) + "&nbsp;cm)";
+    feld.querySelector(".bogenlaenge").innerHTML = bogen + "&nbsp;Zoll";
+    regler.style.setProperty("--anteil", (cm - 110) + "%");   // Regler geht von 110 bis 210
+    regler.setAttribute("aria-valuetext", cm + " Zentimeter");
+  }
+  regler.addEventListener("input", rechne);
+  rechne();
 };

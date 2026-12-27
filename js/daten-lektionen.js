@@ -19,6 +19,7 @@
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
                            {zwischentitel: "..."}     kleine Überschrift, mit nummer: 1 steht davor die Zahl im Kreis
                            {bild: "name"}             Bild oder Platzhalter aus js/bilder.js
+                           {minitool: "Name"}         kleines Werkzeug im Text, der Name steht in js/uebungen-spezial.js
                            {film: "name"}             Video oder Platzhalter aus js/bilder.js
                            {bilder: ["name", ...]}    mehrere kleine Bilder nebeneinander
                            {webseite: "https://...", name: "...", hinweis: "..."}  Knopf zu einer anderen Webseite
@@ -668,20 +669,29 @@ var LEKTIONEN = [
       { titel: "Der erste Bogen ist nicht der letzte",
         text: ["Welcher Bogen wirklich zu dir passt, merkst du erst beim Schießen, also mach dir nicht zu viel Druck.",
           "Der beste Bogen ist der, mit dem du gut zurechtkommst und den du gern in die Hand nimmst. Die besten technischen Werte muss er dafür nicht haben."] },
-      { titel: "Fehler Nr. 1: Ein zu starker Bogen",
+      { titel: "Der häufigste Fehler: Ein zu starker Bogen",
         text: ["Bogenschießen ist ein Gefühls- und Koordinationssport. Mit zu viel Zuggewicht kämpfst du gegen den Bogen und lernst keine saubere Technik.",
           "Auch der hundertste Pfeil sollte sich noch leicht ziehen lassen. Steigere das Zuggewicht erst später und langsam, denn Sehnen und Bänder brauchen Zeit.",
           "Richtwerte für den Anfang:",
           { liste: ["<b>Frauen:</b> bis ca. 15–20 lbs", "<b>Männer:</b> bis ca. 20–30 lbs"] },
           "25 lbs entsprechen etwa 11 kg auf der Zughand."] },
-      { titel: "Fehler Nr. 2: Online kaufen, ohne zu testen",
-        text: ["Halte den Bogen vorher in der Hand und schieß ein paar Pfeile damit. Kauf ihn im Fachgeschäft, auf einer Messe oder beim Bogenbauer, am besten gleich mit passenden Pfeilen.",
-          "Willst du erst testen, kannst du einen Bogen mieten. Oft wird die Miete später beim Kauf angerechnet."] },
+      // Leihen: Wunsch J, 27.12.2026, dazu Forsch & Alles S. 38 (Mieten statt kaufen)
+      { titel: "Nicht gleich kaufen",
+        text: ["Wenn du die Möglichkeit hast, leih dir zuerst in einem Verein einen Bogen aus. Lern erst einmal, mit ihm umzugehen.",
+          "Auch in vielen Fachgeschäften kannst du ganze Bogensets ausleihen. Oft wird die Miete später beim Kauf angerechnet.",
+          "Das lohnt sich gerade am Anfang: Du startest mit einem leichten Bogen und willst dein Zuggewicht später vielleicht noch erhöhen.",
+          { zwischentitel: "Wenn du dann kaufst" },
+          "Kauf keinen Bogen online, ohne ihn zu testen. Halte ihn vorher in der Hand und schieß ein paar Pfeile damit.",
+          "Das geht im Fachgeschäft, auf einer Messe oder beim Bogenbauer. Kauf am besten gleich passende Pfeile dazu."] },
       { titel: "Rechts oder links?",
         text: ["Deine geschicktere Hand zieht die Sehne. Als Rechtshänder hältst du den Bogen also links und brauchst einen Rechtshandbogen.",
           { zwischentitel: "Auszugslänge" },
           "Das ist der Abstand von der Vorderkante des Bogens bis zur Sehne im vollen Auszug. Bei den meisten Menschen liegt er zwischen 26 und 28 Zoll.",
-          "Wer groß ist, braucht entsprechend einen längeren Bogen."] },
+          "Wer groß ist, braucht entsprechend einen längeren Bogen.",
+          { zwischentitel: "Grob schätzen" },
+          "Deine Arme sind ausgestreckt von Fingerspitze zu Fingerspitze etwa so lang, wie du groß bist. Teilst du diese Länge durch 2,5, kennst du ungefähr deine Auszugslänge.",
+          { minitool: "Auszugslänge schätzen" },
+          "Genau misst du deine Auszugslänge im Fachgeschäft mit einem Messpfeil. Mit etwas Übung wird sie oft noch länger."] },
       { titel: "Preis und Bogenart",
         text: ["Ordentliche Bögen gibt es ab etwa 200 Euro.",
           "Weißt du noch nicht, was du willst, ist ein dreiteiliger Recurve-Übungsbogen (Take-Down) ein guter Start. Er verzeiht Fehler, und wenn du stärker wirst, baust du einfach kräftigere Wurfarme an.",
