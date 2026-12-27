@@ -13,6 +13,7 @@
     ringe      (nur bei mehr als 5 Abschnitten) nach welchem Abschnitt die 5 Ringe der Zielscheibe voll sind
     abschnitte meist 5 Abschnitte, jeder mit:
                  titel   Überschrift
+                 nummer  (optional) Zahl im Kreis vor der Überschrift
                  text    Liste von Bausteinen:
                            "Text"                     ein Absatz (lange Texte auf mehrere Absätze verteilen)
                            {liste: [...]}             Aufzählung, {schritte: [...]} nummerierte Liste
@@ -492,57 +493,85 @@ var LEKTIONEN = [
   { id: "orte", titel: "Orte zum Schießen", untertitel: "Wo du schießen kannst", bereich: "umg" },
   {
     id: "schiessablauf", titel: "Der Schießablauf", untertitel: "Der Schuss Schritt für Schritt", bereich: "tec",
+    // Einleitung, dann je Schritt ein Abschnitt mit Video, zum Schluss die Übersicht (Wunsch J, 27.12.2026)
+    ringe: [1, 4, 7, 9, 10],
     abschnitte: [
       { titel: "Warum ein fester Ablauf?",
-        text: ["Ein guter Schuss gelingt dann, wenn du jedes Mal genau das Gleiche machst. Diesen immer gleichen Ablauf nennt man Schusstechnik.",
-          "Hier lernst du die einzelnen Schritte kennen. Die Bewegung selbst übst du aber im Training, denn dein Trainer sieht Fehler, die du selbst nicht bemerkst."],
+        text: [{ bild: "training" },
+          "Ein guter Schuss gelingt, wenn du jedes Mal genau das Gleiche machst. Dafür gibt es einen festen Ablauf mit 8&nbsp;Schritten.",
+          { zwischentitel: "Was bringt dir das?" },
+          { liste: [
+            "Deine Pfeile landen näher beieinander.",
+            "Du merkst leichter, was du verändert hast.",
+            "Mit der Zeit geht der Ablauf wie von selbst."
+          ] },
+          { zwischentitel: "Dein Trainer hilft dir" },
+          "Die App zeigt dir die Schritte. Die Bewegung selbst lernst du im Training.",
+          "Dein Trainer sieht Fehler, die du selbst nicht bemerkst. Er ist deshalb dein wichtigster Ansprechpartner."] },
+      { titel: "Stand finden", nummer: 1,
+        text: [{ film: "schritt1" },
+          "Stell dich seitlich zum Ziel an die Schießlinie.",
+          { liste: [
+            "Deine Füße stehen etwa schulterbreit.", 
+            "Dein Körper ist aufrecht und locker.", 
+            "Deine Schultern hängen entspannt."
+          ] }] },
+      { titel: "Einnocken und greifen", nummer: 2,
+        text: [{ film: "schritt2" },
+          "Leg den Pfeil auf und steck ihn an die Sehne. Das nennt man Einnocken.",
+          "Dann greifst du die Sehne mit drei Fingern:",
+          { liste: [
+            "Der Zeigefinger liegt über dem Pfeil.", 
+            "Mittelfinger und Ringfinger liegen darunter."
+          ] },
+          "Die Finger bilden einen Haken. Die andere Hand hält den Griff nur locker."] },
+      { titel: "Ziel anschauen", nummer: 3,
+        text: [{ film: "schritt3" },
+          "Dreh nur den Kopf zum Ziel. Dein Körper bleibt seitlich stehen.",
+          { liste: [
+            "Prüf, ob Ziel und Umgebung frei sind.", 
+            "Such dir im Ziel einen Punkt aus."
+          ] }] },
+      { titel: "Vorspannen", nummer: 4,
+        text: [{ film: "schritt4" },
+          "Zieh die Sehne ein kleines Stück. Nimm dafür die Schultern leicht nach hinten.",
+          "Jetzt spürst du den Bogen deutlich in der Hand."] },
+      { titel: "Heben und ausziehen", nummer: 5,
+        text: [{ film: "schritt5" },
+          "Heb den Bogen, aber lass die Schultern unten.",
+          "Zieh die Sehne mit der Kraft aus dem Rücken, nicht nur mit dem Arm.",
+          "Ein Merksatz hilft dir: <b>„Schultern weg von den Ohren!“</b>"] },
+      { titel: "Ankern und zielen", nummer: 6,
+        text: [{ film: "schritt6" },
+          "Deine Zughand stoppt immer an derselben Stelle im Gesicht. Zum Beispiel liegt der Zeigefinger im Mundwinkel.",
+          "Diese Stelle heißt <b>Ankerpunkt</b>.",
+          "Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
+      { titel: "Lösen", nummer: 7,
+        text: [{ film: "schritt7" },
+          "Entspann die Finger der Zughand. Die Sehne schiebt sie dann von selbst zur Seite.",
+          { liste: [
+            "Reiß die Hand nicht weg.", 
+            "Öffne die Finger nicht mit Absicht."
+          ] },
+          "Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden."] },
+      { titel: "Nachhalten", nummer: 8,
+        text: [{ film: "schritt8" },
+          "Bleib in deiner Haltung, bis der Pfeil im Ziel steckt.",
+          "Spür dabei nach: Wie hat sich der Schuss angefühlt?"] },
+      { titel: "Alle Schritte zusammen",
+        text: [{ schritte: ["Stand finden", "Einnocken und greifen", "Ziel anschauen", "Vorspannen", "Heben und ausziehen", "Ankern und zielen", "Lösen", "Nachhalten"] }],
         uebung: { art: "Video steuern", aufgabe: "Sieh dir den ganzen Ablauf an. Halte an, wo du möchtest, oder schau in Zeitlupe.",
           film: "", // Hier später den Pfad zum eigenen Video eintragen, z. B. "medien/schiessablauf.mp4"
           kapitel: [ // start = Sekunde im Video, an der der Schritt beginnt
             { name: "Stand finden", start: 0 },
-            { name: "Einnocken und Sehne greifen", start: 3 },
+            { name: "Einnocken und greifen", start: 3 },
             { name: "Ziel anschauen", start: 6 },
             { name: "Vorspannen", start: 9 },
-            { name: "Bogen heben und ausziehen", start: 12 },
-            { name: "Ankern und Zielen", start: 15 },
+            { name: "Heben und ausziehen", start: 12 },
+            { name: "Ankern und zielen", start: 15 },
             { name: "Lösen", start: 18 },
             { name: "Nachhalten", start: 21 }
-          ], dauer: 24 } },
-      { titel: "Schritte 1 bis 3: Vorbereiten",
-        text: [
-          { zwischentitel: "Stand finden", nummer: 1 }, { bild: "schritt1" },
-          "Stell dich seitlich zum Ziel an die Schießlinie, die Füße etwa schulterbreit. Der Körper ist aufrecht und locker, die Schultern hängen entspannt.",
-          { zwischentitel: "Pfeil einnocken und Sehne greifen", nummer: 2 }, { bild: "schritt2" },
-          "Leg den Pfeil auf und steck ihn an die Sehne. Dann greifst du die Sehne mit drei Fingern: den Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter.",
-          "Die Finger bilden einen Haken, während die Bogenhand den Griff nur locker hält.",
-          { zwischentitel: "Ziel anschauen", nummer: 3 }, { bild: "schritt3" },
-          "Dreh nur den Kopf zum Ziel und prüf, ob Ziel und Umgebung frei sind. Dann suchst du dir im Ziel einen Punkt aus."] },
-      { titel: "Schritte 4 bis 6: Ausziehen",
-        text: [
-          { zwischentitel: "Vorspannen", nummer: 4 }, { bild: "schritt4" },
-          "Zieh die Sehne ein kleines Stück, indem du die Schultern leicht nach hinten nimmst. Jetzt spürst du den Bogen deutlich in der Hand.",
-          { zwischentitel: "Bogen heben und ausziehen", nummer: 5 }, { bild: "schritt5" },
-          "Heb den Bogen, ohne die Schultern mitzunehmen. Die Sehne ziehst du aus dem Rücken heraus und nicht nur mit dem Arm. Ein Merksatz hilft: „Schultern weg von den Ohren!“",
-          { zwischentitel: "Ankern und Zielen", nummer: 6 }, { bild: "schritt6" },
-          "Die Zughand stoppt immer an derselben Stelle im Gesicht, zum Beispiel mit dem Zeigefinger im Mundwinkel. Diese Stelle heißt Ankerpunkt.",
-          "Halte die Spannung und richte den Pfeil auf das Ziel aus."] },
-      { titel: "Schritte 7 und 8: Lösen",
-        text: [
-          { zwischentitel: "Lösen", nummer: 7 }, { bild: "schritt7" },
-          "Entspann die Finger der Zughand, sodass die Sehne sie zur Seite schiebt. Du reißt also nicht und öffnest die Hand nicht aktiv.",
-          "Zwischen Ankern und Lösen vergehen höchstens etwa drei Sekunden.",
-          { zwischentitel: "Nachhalten", nummer: 8 }, { bild: "schritt8" },
-          "Bleib nach dem Schuss in deiner Haltung, bis der Pfeil im Ziel steckt. Spür dabei nach: Wie hat sich der Schuss angefühlt?",
-          { zwischentitel: "Hinweis" },
-          "Die App erklärt dir den Ablauf. Ob du ihn richtig ausführst, kann aber nur jemand sehen, der dir zuschaut. Frag deshalb im Training nach."] },
-      { titel: "Mit Visier (olympischer Recurve)",
-        text: ["Beim Recurve mit Visier kommen einige Schritte hinzu. World Archery teilt den Ablauf so ein:",
-          { schritte: [
-            "Stand", "Pfeil einnocken", "Sehne greifen: ein Finger über, zwei unter dem Pfeil", "Bogenhand und Ellbogen einstellen",
-            "Körper aufrichten und vorspannen", "Bogen heben", "Vorspannen", "Ausziehen",
-            "Ankern: Die Zughand liegt unter dem Kinn, die Sehne berührt das Kinn.",
-            "Im Vollauszug weiter aus dem Rücken arbeiten, bis der Klicker klickt", "Zielen mit dem Visier", "Lösen", "Nachhalten"
-          ] }] }
+          ], dauer: 24 } }
     ]
   },
   {

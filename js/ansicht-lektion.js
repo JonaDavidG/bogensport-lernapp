@@ -27,7 +27,9 @@ var AnsichtLektion = (function () {
     App.inhalt.innerHTML =
       '<p class="kicker">' + App.bereichName(l.bereich) + "</p>" +
       App.titel(l.titel) +
-      "<h2>" + abschnitt.titel + "</h2>" +
+      (abschnitt.nummer
+        ? '<h2 class="mit-nummer"><span class="nummer">' + abschnitt.nummer + "</span> " + abschnitt.titel + "</h2>"
+        : "<h2>" + abschnitt.titel + "</h2>") +
       abschnitt.text.map(absatz).join("") +
       (abschnitt.bild ? '<div class="platzhalter">Bild: ' + abschnitt.bild + "</div>" : "") +
       (abschnitt.karte ? lernkarte(abschnitt.karte) : "") +

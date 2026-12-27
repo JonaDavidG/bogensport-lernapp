@@ -55,13 +55,7 @@ var BILDER = {
   auflageKlinge:   { text: "Pfeil auf einer Klingen-Auflage", datei: "" },
   auflageBuerste:  { text: "Pfeil in einer Bürsten-Auflage", datei: "" },
 
-  /* Schießablauf */
-  schritt1: { text: "Stand an der Schießlinie", datei: "" },
-  schritt2: { text: "Pfeil eingenockt, drei Finger an der Sehne", datei: "" },
-  schritt3: { text: "Kopf ist zum Ziel gedreht", datei: "" },
-  schritt4: { text: "Sehne leicht vorgespannt", datei: "" },
-  schritt5: { text: "Bogen gehoben, Sehne wird ausgezogen", datei: "" },
-  schritt6: { text: "Zughand am Ankerpunkt", datei: "" },
+  /* Schießablauf (Lernkarten bei den Fachbegriffen, die Lektion selbst hat Videos) */
   schritt7: { text: "Finger lösen die Sehne", datei: "" },
   schritt8: { text: "Haltung direkt nach dem Schuss", datei: "" },
 
@@ -85,7 +79,17 @@ function bild(name, beschriften) {
 */
 var FILME = {
   compoundSchuss:  { text: "Schuss mit dem Compoundbogen in Zeitlupe", datei: "" },
-  auflageDropAway: { text: "Drop-Away-Auflage klappt beim Schuss weg (Schleife)", datei: "", schleife: true }
+  auflageDropAway: { text: "Drop-Away-Auflage klappt beim Schuss weg (Schleife)", datei: "", schleife: true },
+
+  /* Schießablauf: je Schritt ein Video, das die Bewegung aus mehreren Ansichten zeigt */
+  schritt1: { text: "Stand finden, aus mehreren Ansichten", datei: "" },
+  schritt2: { text: "Einnocken und greifen, aus mehreren Ansichten", datei: "" },
+  schritt3: { text: "Ziel anschauen, aus mehreren Ansichten", datei: "" },
+  schritt4: { text: "Vorspannen, aus mehreren Ansichten", datei: "" },
+  schritt5: { text: "Heben und ausziehen, aus mehreren Ansichten", datei: "" },
+  schritt6: { text: "Ankern und zielen, aus mehreren Ansichten", datei: "" },
+  schritt7: { text: "Lösen, aus mehreren Ansichten", datei: "" },
+  schritt8: { text: "Nachhalten, aus mehreren Ansichten", datei: "" }
 };
 
 function film(name) {
