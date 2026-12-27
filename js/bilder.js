@@ -81,15 +81,15 @@ var FILME = {
   compoundSchuss:  { text: "Schuss mit dem Compoundbogen in Zeitlupe", datei: "" },
   auflageDropAway: { text: "Drop-Away-Auflage klappt beim Schuss weg (Schleife)", datei: "", schleife: true },
 
-  /* Schießablauf: je Schritt ein Video, das die Bewegung aus mehreren Ansichten zeigt */
-  schritt1: { text: "Stand finden, aus mehreren Ansichten", datei: "" },
-  schritt2: { text: "Einnocken und greifen, aus mehreren Ansichten", datei: "" },
-  schritt3: { text: "Körper ausrichten, aus mehreren Ansichten", datei: "" },
-  schritt4: { text: "Heben und vorspannen, aus mehreren Ansichten", datei: "" },
-  schritt5: { text: "Ausziehen, aus mehreren Ansichten", datei: "" },
-  schritt6: { text: "Ankern und zielen, aus mehreren Ansichten", datei: "" },
-  schritt7: { text: "Lösen, aus mehreren Ansichten", datei: "" },
-  schritt8: { text: "Nachhalten, aus mehreren Ansichten", datei: "" }
+  /* Schießablauf: je Schritt ein Video, das die Aufnahmen nacheinander zeigt (Ansichten: J, 27.12.2026) */
+  schritt1: { text: "Stand finden: von vorne, von oben und die Füße von Nahem", datei: "" },
+  schritt2: { text: "Einnocken und greifen: von vorne, von oben und Einnocken und Griff an der Sehne von Nahem", datei: "" },
+  schritt3: { text: "Körper ausrichten: von vorne, von oben und von hinten", datei: "" },
+  schritt4: { text: "Heben und vorspannen: von vorne, von oben und der Griff am Bogen von Nahem", datei: "" },
+  schritt5: { text: "Ausziehen: von vorne, von oben und Rücken und Schultern von Nahem", datei: "" },
+  schritt6: { text: "Ankern und zielen: von vorne, von oben und Hand und Sehne am Gesicht von Nahem", datei: "" },
+  schritt7: { text: "Lösen: von vorne, von oben und die Finger von Nahem", datei: "" },
+  schritt8: { text: "Nachhalten: von vorne, von oben und die Bogenhand von Nahem", datei: "" }
 };
 
 function film(name) {

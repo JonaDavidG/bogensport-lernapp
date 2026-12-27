@@ -581,7 +581,7 @@ var LEKTIONEN = [
             "Öffne die Hand nicht mit Absicht. Die Finger bleiben leicht gekrümmt.",
             "Deine Hand gleitet von allein nach hinten, dicht am Kiefer oder Hals entlang."
           ] }] },
-      { titel: "Nachhalten", nummer: 8, // S. 37, 222, 231
+      { titel: "Nachhalten", nummer: 8, // S. 37, 222–225, 231, 389–390
         text: [{ film: "schritt8" },
           "Der Schuss ist mit dem Lösen noch nicht zu Ende. Bleib in deiner Haltung, während der Pfeil fliegt.",
           { liste: [
@@ -589,7 +589,11 @@ var LEKTIONEN = [
             "Dein Blick bleibt auf dem Ziel.",
             "Danach atmest du ganz aus."
           ] },
-          "Spür kurz nach: Wie hat sich der Schuss angefühlt?"] },
+          { zwischentitel: "Mit Bogenschlinge oder Fingerschlinge" },
+          "Lass deine Bogenhand offen und locker. Die Schlinge fängt den Bogen auf, du musst ihn nicht festhalten.",
+          "So gibt es weniger Ausreißer. Das sind Pfeile, die weit neben den anderen landen.",
+          { zwischentitel: "Nachspüren" },
+          "Wie hat sich der Schuss angefühlt?"] },
       { titel: "Alle Schritte zusammen",
         interaktion: { art: "Video steuern",
           film: "", // Hier später den Pfad zum eigenen Video eintragen, z. B. "medien/schiessablauf.mp4"
