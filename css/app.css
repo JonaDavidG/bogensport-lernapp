@@ -108,7 +108,8 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
    Links ins Internet behalten das Menü. Android: siehe js/festhalten.js */
 html { -webkit-touch-callout: none; }
 a[href^="http"] { -webkit-touch-callout: default; }
-a, button, summary { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+a, button, summary, label, .kopf, .fuss, .tabs, .station, .tippbild, .begriff, .wort, .reihenfolge li { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+input, textarea { -webkit-user-select: text; user-select: text; } /* sonst könnte man auf dem iPhone nichts eintippen */
 a { color: var(--blau); }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
 svg.ic { width: 1.5rem; height: 1.5rem; flex: none; }
