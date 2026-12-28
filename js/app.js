@@ -15,6 +15,7 @@
     #lektion/<id>/fertig       ansicht-lektion.js (Abschluss mit Lob)
     #einstellungen             ansicht-einstellungen.js
     #installieren              ansicht-installieren.js (Anleitung: App auf das Handy holen)
+    #onboarding/<Seite>        ansicht-onboarding.js (drei kurze Seiten beim ersten Öffnen)
 */
 
 var App = {
@@ -201,12 +202,12 @@ App.ersetze = function (adresse) {
 /*
   Wohin führen Zurück-Pfeil und Zurückwischen?
   Einstellungen: dorthin, wo man das Zahnrad angetippt hat (auch mitten in eine Lektion oder ein Tool).
-  Installationsanleitung: zu den Einstellungen, wenn man von dort kommt.
+  Installationsanleitung und Onboarding: zu den Einstellungen, wenn man von dort kommt.
   Lektion und Tool: zum Tab, von dem aus man sie geöffnet hat.
 */
 App.zurueckZiel = function () {
   var vorher = history.state && history.state.vorher;
-  if (App.aktuelleAnsicht === "installieren") return vorher === "#einstellungen" ? vorher : "#lernpfad";
+  if (App.aktuelleAnsicht === "installieren" || App.aktuelleAnsicht === "onboarding") return vorher === "#einstellungen" ? vorher : "#lernpfad";
   return App.aktuelleAnsicht === "einstellungen" && vorher ? vorher : "#" + App.letzterTab;
 };
 
@@ -243,8 +244,8 @@ App.zeichne = function (adresse) {
   if (istTab) App.letzterTab = ziel;
   if (ziel === "werkzeug") App.letzterTab = "tools";   // auch wenn die Seite dort neu geladen wird
   // Tab-Farbe: Unterseiten erben die Farbe ihres Tabs, Einstellungen bleiben neutral
-  var ohneTabs = ziel === "lektion" || ziel === "installieren";
-  App.blatt.dataset.tab = ziel === "einstellungen" || ziel === "installieren" ? "" : (ziel === "lektion" ? "lernpfad" : App.letzterTab);
+  var ohneTabs = ["lektion", "installieren", "onboarding"].indexOf(ziel) >= 0;
+  App.blatt.dataset.tab = ["einstellungen", "installieren", "onboarding"].indexOf(ziel) >= 0 ? "" : (ziel === "lektion" ? "lernpfad" : App.letzterTab);
   App.tabs.hidden = ohneTabs;
   App.blatt.classList.toggle("ohne-tabs", ohneTabs);
   var offenerDialog = App.rahmen.querySelector(".dialog");
@@ -259,6 +260,7 @@ App.zeichne = function (adresse) {
   else if (ziel === "werkzeug") AnsichtTools.zeigeWerkzeug(teile[1]);
   else if (ziel === "einstellungen") AnsichtEinstellungen.zeige();
   else if (ziel === "installieren") AnsichtInstallieren.zeige();
+  else if (ziel === "onboarding") AnsichtOnboarding.zeige(teile[1]);
   else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), teile[2]);
   else location.replace("#lernpfad");
 };
@@ -306,6 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
   new MutationObserver(App.haltWoerterZusammen).observe(App.rahmen, { childList: true, subtree: true });
   Wischen.starte();
   if (AnsichtInstallieren.beimStartNoetig()) history.replaceState(null, "", "#installieren");
+  if (AnsichtOnboarding.beimStartNoetig()) history.replaceState(null, "", "#onboarding/1");
   App.merkeVorher();
   App.zeige();
 });

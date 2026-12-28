@@ -22,7 +22,7 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/suche.js` | Fehlertolerante Suche im Glossar |
 | `js/zielscheibe.js` | Fortschritts-Zielscheibe |
 | `js/feedback.js` | Ton und Vibration bei Übungen |
-| `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion (mit Sperrseite), Einstellungen, Installationsanleitung |
+| `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion (mit Sperrseite), Einstellungen, Installationsanleitung, Onboarding |
 | `js/wischen.js` | Wischen vom Bildschirmrand: Tabs wechseln, aus Lektionen hinaus |
 | `js/app.js` | Steuerung: welche Ansicht gezeigt wird |
 | `js/icons.js` | Icons |

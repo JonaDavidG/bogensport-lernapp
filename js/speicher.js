@@ -8,6 +8,7 @@
     vibration    true/false
     modus        "hell" oder "dunkel"
     anleitungGesehen  true, sobald jemand die Installationsanleitung mit "Im Browser weitermachen" geschlossen hat
+    onboardingGesehen true, sobald das Onboarding beendet oder übersprungen wurde
     checkliste   { antworten, zubehoer, haken, fertig } der Checkliste Bogenkauf (fehlt, solange sie niemand ausgefüllt hat)
 */
 var Speicher = (function () {

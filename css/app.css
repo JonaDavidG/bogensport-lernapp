@@ -419,6 +419,16 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .sperr-symbol svg.ic { width: 5rem; height: 5rem; }
 .abschluss-text .sperr-hinweis { margin-top: 1.5rem; }
 
+/* Onboarding */
+.onboarding .app-symbol { width: 6rem; height: 6rem; border: 1px solid var(--linie); border-radius: 1.25rem; margin-bottom: 1.5rem; }
+.onboarding .abschluss-text p + p { margin-top: 1rem; }
+.onboarding-scheibe { width: 9rem; margin: 0 auto 1.5rem; }
+.onboarding-scheibe .scheibe { width: 100%; height: auto; overflow: visible; }
+.onboarding-tools { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.onboarding-tools li { display: grid; justify-items: center; align-content: start; gap: .25rem; font-size: var(--fs-meta); font-weight: 700; line-height: 1.3; }
+.onboarding-tools svg.ic { width: 2.5rem; height: 2.5rem; color: var(--blau); }
+@media (max-height: 640px) { .onboarding .app-symbol { width: 4rem; height: 4rem; margin-bottom: 1rem; } .onboarding-scheibe { width: 6rem; margin-bottom: 1rem; } }
+
 /* Installationsanleitung */
 .installieren .app-symbol { display: block; width: 4.5rem; height: 4.5rem; border: 1px solid var(--linie); border-radius: 1rem; margin-bottom: 1rem; }
 .installieren ol svg.ic { vertical-align: -.375rem; color: var(--blau); }

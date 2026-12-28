@@ -31,6 +31,7 @@ var AnsichtEinstellungen = (function () {
       "<h2>Informationen</h2>" +
       '<div class="gruppe">' +
         (AnsichtInstallieren.istInstalliert() ? "" : '<a class="eintrag" href="#installieren"><span class="txt">Als App auf das Handy holen</span>' + ICON.rechts + "</a>") +
+        '<a class="eintrag" href="#onboarding/1"><span class="txt">Einführung ansehen</span>' + ICON.rechts + "</a>" +
         klappe("ueber", "Über diese App", "<p>Diese App entsteht im Rahmen einer Bachelorarbeit an der Technischen Hochschule Ulm. Sie hilft dir beim Einstieg in den Bogensport. Dein Lernstand bleibt nur auf deinem Gerät gespeichert.</p>") +
         klappe("quellen", "Quellen", '<ul class="aufzaehlung">' + QUELLEN.map(function (q) { return "<li>" + q + "</li>"; }).join("") + "</ul>") +
         klappe("impressum", "Impressum und Datenschutz", "<p>Die App speichert keine persönlichen Daten auf einem Server. Name und Kontakt der verantwortlichen Person folgen.</p>") +
