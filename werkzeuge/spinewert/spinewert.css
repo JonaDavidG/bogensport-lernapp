@@ -41,7 +41,8 @@ button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color
    Links ins Internet behalten das Menü. Android: siehe ../../js/festhalten.js */
 html { -webkit-touch-callout: none; }
 a[href^="http"] { -webkit-touch-callout: default; }
-a, button, summary { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+a, button, summary, label { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+input, textarea { -webkit-user-select: text; user-select: text; } /* sonst könnte man auf dem iPhone nichts eintippen */
 
 body {
   margin: 0;
