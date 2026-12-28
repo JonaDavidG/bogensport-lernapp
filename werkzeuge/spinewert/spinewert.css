@@ -37,6 +37,11 @@ html.in-app { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 * { box-sizing: border-box; }
 button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Gedrückt halten: kein iPhone-Menü ("Öffnen", "Link kopieren") und kein markierter Text (Wunsch J, 28.12.2026).
+   Links ins Internet behalten das Menü. Android: siehe ../../js/festhalten.js */
+html { -webkit-touch-callout: none; }
+a[href^="http"] { -webkit-touch-callout: default; }
+a, button, summary { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 
 body {
   margin: 0;
