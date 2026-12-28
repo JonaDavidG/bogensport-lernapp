@@ -5,7 +5,7 @@ Jeder Stand, der online geht, wird hier eingetragen. Ältere Stände bleiben im 
 
 | Version | Datum | Was ist neu? |
 | --- | --- | --- |
-| [Version 3](https://github.com/JonaDavidG/bogensport-lernapp/tree/COMMIT) | 28.12.2026 | Kein Menü mehr, wenn man Knöpfe und Felder gedrückt hält |
+| [Version 3](https://github.com/JonaDavidG/bogensport-lernapp/tree/4d23df32f26948f6e3a2f77a951d83a5ad996d99) | 28.12.2026 | Kein Menü mehr, wenn man Knöpfe und Felder gedrückt hält |
 | [Version 2](https://github.com/JonaDavidG/bogensport-lernapp/tree/d6ff17f54c38225bc71606b89ddd50b0b04702f1) | 28.12.2026 | Die Seite lässt sich nicht mehr über ihr Ende hinaus ziehen |
 | [Version 1](https://github.com/JonaDavidG/bogensport-lernapp/tree/99bebc508e3a639d446629f893f5d76977add0f5) | 28.12.2026 | Erster Stand online: Lernpfad, 9 Lektionen, Tools, Sperrseite, Installationsanleitung, Onboarding |
 
