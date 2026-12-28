@@ -92,7 +92,7 @@ html[data-modus="dunkel"] {
 
 /* ---------- Grundlagen ---------- */
 * { box-sizing: border-box; min-width: 0; }
-html, body { height: 100%; overscroll-behavior-x: none; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; } /* die Seite selbst bleibt fest, nur main scrollt (siehe js/festhalten.js) */
 .app, main { touch-action: pan-y pinch-zoom; } /* waagerechtes Wischen übernimmt js/wischen.js */
 body {
   margin: 0;
@@ -134,7 +134,7 @@ header.kopf .titel { flex: 1; margin: 0; } /* Titel der drei Tabs steht auf Höh
 .blatt.unten::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #000; opacity: var(--dunkel); }
 .ausrollen, .blatt.ausrollen::after { transition: transform .25s ease-out, opacity .25s ease-out; }
 main {
-  flex: 1; min-height: 0; overflow-y: auto;
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: none;
   position: relative; /* Bezugspunkt für die Positionen im Lernpfad */
   padding: .5rem 1.5rem 1.5rem;
   -webkit-overflow-scrolling: touch;

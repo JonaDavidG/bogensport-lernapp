@@ -1,0 +1,33 @@
+/*
+  Festhalten (Wunsch J, 28.12.2026)
+  ---------------------------------
+  Auf dem iPhone kann man eine Seite über ihr Ende hinaus ziehen, danach federt sie zurück.
+  In der App soll das nicht gehen: Sie bewegt sich nur, wenn es wirklich etwas zu scrollen gibt.
+  Den ersten Teil erledigt "overscroll-behavior: none" in css/app.css. Das iPhone beachtet es aber nur
+  bei Bereichen, die scrollen können. Kopfzeile, Tabs und kurze Seiten hält deshalb dieses Skript fest.
+  Der Spinewert-Rechner nutzt dieselbe Datei.
+*/
+(function () {
+  var start = null;   // hier hat der Finger aufgesetzt
+
+  /* Kann der Bereich unter dem Finger noch in diese Richtung scrollen? weg > 0 = Finger zieht nach unten */
+  function kannScrollen(element, weg) {
+    for (var el = element; el && el !== document.documentElement; el = el.parentElement) {
+      if (!/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+      if (weg > 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+    }
+    return false;
+  }
+
+  document.addEventListener("touchstart", function (e) {
+    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (e) {
+    if (!start || e.touches.length > 1 || !e.cancelable) return;                    // zwei Finger = vergrößern
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;        // vergrößerte Seite darf man verschieben
+    if (e.target.type === "range") return;                                          // Regler bewegen sich selbst
+    var x = e.touches[0].clientX - start.x, y = e.touches[0].clientY - start.y;
+    if (Math.abs(y) > Math.abs(x) && !kannScrollen(e.target, y)) e.preventDefault();
+  }, { passive: false });                                                           // sonst ignoriert der Browser preventDefault
+})();
