@@ -1,0 +1,13 @@
+# Versionen
+
+Jeder Stand, der online geht, wird hier eingetragen. Ältere Stände bleiben im Verlauf von GitHub erhalten.
+Über den Link sieht man den kompletten Stand und kann ihn unter „Code > Download ZIP“ herunterladen.
+
+| Version | Datum | Was ist neu? |
+| --- | --- | --- |
+| [Version 2](https://github.com/JonaDavidG/bogensport-lernapp/tree/d6ff17f54c38225bc71606b89ddd50b0b04702f1) | 28.12.2026 | Die Seite lässt sich nicht mehr über ihr Ende hinaus ziehen |
+| [Version 1](https://github.com/JonaDavidG/bogensport-lernapp/tree/99bebc508e3a639d446629f893f5d76977add0f5) | 28.12.2026 | Erster Stand online: Lernpfad, 9 Lektionen, Tools, Sperrseite, Installationsanleitung, Onboarding |
+
+## Einen alten Stand zurückholen
+
+Der alte Stand kommt als neue Version wieder nach vorn. Dabei wird nichts gelöscht.

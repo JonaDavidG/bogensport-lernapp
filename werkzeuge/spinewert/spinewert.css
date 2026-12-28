@@ -31,6 +31,9 @@ html[data-modus="dunkel"] {
 /* In der App: Kopfzeile mit Zurück kommt von der App */
 .in-app .zurueck { display: none; }
 .in-app .seite { padding-top: 0; }
+/* Nur der Inhalt scrollt und federt am Ende nicht nach (siehe js/festhalten.js) */
+html.in-app { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.in-app body { height: 100%; overflow-y: auto; overscroll-behavior: none; }
 
 * { box-sizing: border-box; }
 button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

@@ -24,6 +24,7 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/feedback.js` | Ton und Vibration bei Übungen |
 | `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion (mit Sperrseite), Einstellungen, Installationsanleitung, Onboarding |
 | `js/wischen.js` | Wischen vom Bildschirmrand: Tabs wechseln, aus Lektionen hinaus |
+| `js/festhalten.js` | verhindert, dass sich die Seite über ihr Ende hinaus ziehen lässt |
 | `js/app.js` | Steuerung: welche Ansicht gezeigt wird |
 | `js/icons.js` | Icons |
 | `app.webmanifest`, `symbole/` | Name und Symbol der installierten App (noch Platzhalter) |
