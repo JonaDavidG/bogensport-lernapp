@@ -30,4 +30,9 @@
     var x = e.touches[0].clientX - start.x, y = e.touches[0].clientY - start.y;
     if (Math.abs(y) > Math.abs(x) && !kannScrollen(e.target, y)) e.preventDefault();
   }, { passive: false });                                                           // sonst ignoriert der Browser preventDefault
+
+  /* Gedrückt halten auf Android: kein Menü mit "Link kopieren" (iPhone: siehe css/app.css). Links ins Internet behalten es. */
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.closest("a, button, img") && !e.target.closest('a[href^="http"]')) e.preventDefault();
+  });
 })();
