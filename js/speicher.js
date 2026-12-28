@@ -7,6 +7,7 @@
     ton          true/false
     vibration    true/false
     modus        "hell" oder "dunkel"
+    anleitungGesehen  true, sobald jemand die Installationsanleitung mit "Im Browser weitermachen" geschlossen hat
     checkliste   { antworten, zubehoer, haken, fertig } der Checkliste Bogenkauf (fehlt, solange sie niemand ausgefüllt hat)
 */
 var Speicher = (function () {

@@ -413,6 +413,17 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 .abschluss-text p { margin-bottom: 0; font-size: var(--fs-2); line-height: 1.3; text-wrap: balance; }
 .abschluss-text .aufruf { color: var(--blau); margin-top: 1.5rem; font-weight: 700; } /* nur wenn alle Lektionen fertig sind */
 .abschluss-knoepfe { display: grid; gap: .5rem; }
+
+/* Sperrseite: Lektion ist noch nicht erstellt */
+.sperr-symbol { color: var(--grau); margin-bottom: 1.5rem; }
+.sperr-symbol svg.ic { width: 5rem; height: 5rem; }
+.abschluss-text .sperr-hinweis { margin-top: 1.5rem; }
+
+/* Installationsanleitung */
+.installieren .app-symbol { display: block; width: 4.5rem; height: 4.5rem; border: 1px solid var(--linie); border-radius: 1rem; margin-bottom: 1rem; }
+.installieren ol svg.ic { vertical-align: -.375rem; color: var(--blau); }
+.installieren ol li { min-height: 2rem; }
+.geraetewahl { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.5rem; }
 @media (max-height: 640px) { .abschluss-scheibe { width: 7rem; margin-bottom: 1rem; } }
 .platzhalter {
   display: grid; place-items: center; text-align: center;
@@ -653,6 +664,7 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 
 /* ---------- Einstellungen ---------- */
 .gruppe { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); margin-bottom: .5rem; }
+.gruppe a.eintrag { color: inherit; text-decoration: none; }
 .gruppe .eintrag { display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; min-height: 56px; width: 100%; text-align: left; }
 .gruppe .eintrag + .eintrag { border-top: 1px solid var(--linie); }
 .gruppe .eintrag .txt { flex: 1; }

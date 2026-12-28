@@ -12,6 +12,7 @@ var AnsichtLektion = (function () {
 
   /* schritt: Nummer des Abschnitts oder "fertig" (aus der Adresse) */
   function zeige(l, schritt) {
+    if (l.gesperrt) { zeigeSperrseite(l); return; }
     var anzahl = l.abschnitte.length;
     if (schritt === "fertig" && App.istFertig(l)) { zeigeAbschluss(l); return; }
     var nr = Math.min(Math.max(parseInt(schritt, 10) || 1, 1), anzahl);
@@ -73,6 +74,31 @@ var AnsichtLektion = (function () {
       Speicher.abschnittErledigt(l.id, nr);
       if (nr === anzahl) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
       App.ersetze("#lektion/" + l.id + "/" + (nr < anzahl ? nr + 1 : "fertig"));
+    });
+  }
+
+  /* Sperrseite für Lektionen, die noch nicht erstellt sind (Wunsch J, 28.12.2026). Es wird kein Fortschritt gespeichert. */
+  function zeigeSperrseite(l) {
+    var naechste = App.naechsteVerfuegbare(l); // null, wenn alle erstellten Lektionen fertig sind
+
+    App.setzeKopf(true);
+    App.kopf.classList.add("lektion");
+    App.inhalt.className = "abschluss";
+    App.inhalt.innerHTML =
+      '<div class="abschluss-mitte">' +
+        '<div class="sperr-symbol">' + ICON.sanduhr + "</div>" +
+        '<div class="abschluss-text">' + App.titel(l.titel) +
+        "<p>Diese Lektion ist noch nicht erstellt.</p>" +
+        '<p class="sperr-hinweis">' + (naechste
+          ? "Weiter geht es mit:<br><b>" + naechste.titel + "</b>"
+          : "Du hast alle Lektionen geschafft, die es schon gibt.") + "</p></div></div>";
+
+    App.setzeFuss('<div class="abschluss-knoepfe">' +
+      (naechste ? '<button class="knopf primaer" id="naechste">Zur nächsten Lektion' + ICON.rechts + "</button>" : "") +
+      '<a class="knopf ' + (naechste ? "sekundaer" : "primaer") + '" href="#lernpfad">Zurück zur Übersicht</a></div>');
+    if (naechste) document.getElementById("naechste").addEventListener("click", function () {
+      App.auswahl = naechste.id;
+      App.ersetze("#lektion/" + naechste.id + "/" + (Speicher.erledigt(naechste.id) + 1));
     });
   }
 

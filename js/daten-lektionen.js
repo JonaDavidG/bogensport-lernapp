@@ -705,5 +705,8 @@ var LEKTIONEN = [
 
 /* Lektionen ohne eigene Abschnitte bekommen Platzhalter (bis die Miro-Texte übernommen sind) */
 LEKTIONEN.forEach(function (l) {
-  if (!l.abschnitte) l.abschnitte = platzhalterAbschnitte(l.untertitel);
+  if (!l.abschnitte) {
+    l.abschnitte = platzhalterAbschnitte(l.untertitel);
+    l.gesperrt = true;   // noch nicht erstellt: Die App zeigt dann die Sperrseite (siehe js/ansicht-lektion.js)
+  }
 });

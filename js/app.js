@@ -14,6 +14,7 @@
     #lektion/<id>/<Abschnitt>  ansicht-lektion.js
     #lektion/<id>/fertig       ansicht-lektion.js (Abschluss mit Lob)
     #einstellungen             ansicht-einstellungen.js
+    #installieren              ansicht-installieren.js (Anleitung: App auf das Handy holen)
 */
 
 var App = {
@@ -69,9 +70,22 @@ App.ringe = function (lektion) {
   if (lektion.ringe) return lektion.ringe.filter(function (abschnitt) { return erledigt >= abschnitt; }).length;
   return Math.min(5, Math.floor(erledigt * 5 / lektion.abschnitte.length));
 };
-/* Empfohlene Lektion = erste Lektion im Lernweg, die noch nicht fertig ist */
+/*
+  Sperrseite (Wunsch J, 28.12.2026): Lektionen mit l.gesperrt sind noch nicht erstellt.
+  Übersprungen = gesperrt, und danach ist schon eine Lektion angefangen.
+  Ohne diese Regel würde "Weiterlernen" immer wieder auf dieselbe Sperrseite führen.
+*/
+App.uebersprungen = function (lektion) {
+  return !!lektion.gesperrt && LEKTIONEN.slice(App.nummer(lektion)).some(function (l) { return !l.gesperrt && Speicher.erledigt(l.id) > 0; });
+};
+/* Empfohlene Lektion = erste Lektion im Lernweg, die noch nicht fertig und nicht übersprungen ist */
 App.empfohlen = function () {
-  return LEKTIONEN.find(function (l) { return !App.istFertig(l); }) || null;
+  return LEKTIONEN.find(function (l) { return !App.istFertig(l) && !App.uebersprungen(l); }) || null;
+};
+/* Nächste Lektion, die es schon gibt und die noch nicht fertig ist: erst dahinter suchen, dann von vorn */
+App.naechsteVerfuegbare = function (lektion) {
+  var n = App.nummer(lektion);
+  return LEKTIONEN.slice(n).concat(LEKTIONEN.slice(0, n)).find(function (l) { return !l.gesperrt && !App.istFertig(l); }) || null;
 };
 App.anzahlFertig = function () {
   return LEKTIONEN.filter(App.istFertig).length;
@@ -187,10 +201,12 @@ App.ersetze = function (adresse) {
 /*
   Wohin führen Zurück-Pfeil und Zurückwischen?
   Einstellungen: dorthin, wo man das Zahnrad angetippt hat (auch mitten in eine Lektion oder ein Tool).
+  Installationsanleitung: zu den Einstellungen, wenn man von dort kommt.
   Lektion und Tool: zum Tab, von dem aus man sie geöffnet hat.
 */
 App.zurueckZiel = function () {
   var vorher = history.state && history.state.vorher;
+  if (App.aktuelleAnsicht === "installieren") return vorher === "#einstellungen" ? vorher : "#lernpfad";
   return App.aktuelleAnsicht === "einstellungen" && vorher ? vorher : "#" + App.letzterTab;
 };
 
@@ -227,9 +243,10 @@ App.zeichne = function (adresse) {
   if (istTab) App.letzterTab = ziel;
   if (ziel === "werkzeug") App.letzterTab = "tools";   // auch wenn die Seite dort neu geladen wird
   // Tab-Farbe: Unterseiten erben die Farbe ihres Tabs, Einstellungen bleiben neutral
-  App.blatt.dataset.tab = ziel === "einstellungen" ? "" : (ziel === "lektion" ? "lernpfad" : App.letzterTab);
-  App.tabs.hidden = ziel === "lektion";
-  App.blatt.classList.toggle("ohne-tabs", ziel === "lektion");
+  var ohneTabs = ziel === "lektion" || ziel === "installieren";
+  App.blatt.dataset.tab = ziel === "einstellungen" || ziel === "installieren" ? "" : (ziel === "lektion" ? "lernpfad" : App.letzterTab);
+  App.tabs.hidden = ohneTabs;
+  App.blatt.classList.toggle("ohne-tabs", ohneTabs);
   var offenerDialog = App.rahmen.querySelector(".dialog");
   if (offenerDialog) offenerDialog.remove();
   App.inhalt.className = "";
@@ -241,6 +258,7 @@ App.zeichne = function (adresse) {
   else if (ziel === "tools") AnsichtTools.zeige();
   else if (ziel === "werkzeug") AnsichtTools.zeigeWerkzeug(teile[1]);
   else if (ziel === "einstellungen") AnsichtEinstellungen.zeige();
+  else if (ziel === "installieren") AnsichtInstallieren.zeige();
   else if (ziel === "lektion" && App.lektion(teile[1])) AnsichtLektion.zeige(App.lektion(teile[1]), teile[2]);
   else location.replace("#lernpfad");
 };
@@ -287,6 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("touchstart", function () {}, { passive: true }); // sonst zeigt Safari auf dem iPhone keine Tipp-Rückmeldung (:active)
   new MutationObserver(App.haltWoerterZusammen).observe(App.rahmen, { childList: true, subtree: true });
   Wischen.starte();
+  if (AnsichtInstallieren.beimStartNoetig()) history.replaceState(null, "", "#installieren");
   App.merkeVorher();
   App.zeige();
 });

@@ -174,9 +174,9 @@ var AnsichtLernpfad = (function () {
     var punkte = Array.prototype.map.call(pfad.querySelectorAll(".knoten"), function (k) {
       return { x: k.offsetLeft + k.offsetWidth / 2, y: k.closest(".station").offsetTop + k.offsetHeight / 2 };
     });
-    // grün bis zur empfohlenen Lektion (alles davor ist lückenlos fertig)
+    // grün bis zur empfohlenen Lektion (alles davor ist fertig oder übersprungen, weil noch nicht erstellt)
     var fertigBis = 0;
-    while (fertigBis < LEKTIONEN.length && App.istFertig(LEKTIONEN[fertigBis])) fertigBis++;
+    while (fertigBis < LEKTIONEN.length && (App.istFertig(LEKTIONEN[fertigBis]) || App.uebersprungen(LEKTIONEN[fertigBis]))) fertigBis++;
     var grau = "", gruen = "", n = punkte.length;
     // Startpunkt des Pfads: unten in der Mitte, direkt über der Knopfleiste. Von dort geht es zu Lektion 1.
     punkte.push({ x: pfad.offsetWidth / 2, y: pfad.offsetHeight });
