@@ -738,8 +738,25 @@ main.abschluss.bewegt { overflow: visible; z-index: 1; } /* Scheibe startet oben
 }
 
 /* Bewegung reduzieren: keine Übergänge, keine Tiefenwirkung im Lernpfad */
+/* Hinweis, wenn das Handy quer gehalten wird (js/hochformat.js) */
+.drehhinweis {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  padding: 1.5rem; background: var(--hintergrund); color: var(--text); text-align: center;
+}
+.drehhinweis[hidden] { display: none; }
+.drehhinweis p { margin: 0; }
+.drehhinweis-titel { font-size: var(--fs-2); line-height: 1.25; font-weight: 700; font-style: italic; margin-top: .5rem !important; }
+.drehhinweis-symbol .ic { width: 4rem; height: 4rem; color: var(--blau); transform: rotate(-90deg); animation: drehen 2.4s ease-in-out infinite; }
+@keyframes drehen {
+  0%, 25% { transform: rotate(-90deg); }
+  50%, 85% { transform: rotate(0deg); }
+  100% { transform: rotate(-90deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+  .drehhinweis-symbol .ic { animation: none; transform: none; }
 }
 
 /* Sehr schmale Handys: kleinere Titel und Abstände, damit auch lange Wörter ganz in eine Zeile passen */
