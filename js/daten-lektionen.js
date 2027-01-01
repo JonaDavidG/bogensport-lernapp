@@ -182,7 +182,7 @@ var LEKTIONEN = [
     ]
   },
   {
-    id: "verhalten", titel: "Regeln am Schießplatz", untertitel: "Verhalten auf dem Schießplatz", bereich: "umg",
+    id: "verhalten", titel: "Regeln am Schießplatz", untertitel: "Verhalten auf dem Schießplatz", bereich: "sic",   // Wissensbereich wie Thesis Kap. 1.2 (J, 01.01.2027)
     abschnitte: [
       { titel: "Auf dem Schießplatz",
         text: [
@@ -655,7 +655,7 @@ var LEKTIONEN = [
   },
   { id: "aufwaermen", titel: "Richtig aufwärmen", untertitel: "Den Körper auf das Training vorbereiten", bereich: "kg" },
   { id: "atmung", titel: "Atmung beim Schuss", untertitel: "Wann du ein- und ausatmest", bereich: "kg" },
-  { id: "wertung", titel: "Treffer werten", untertitel: "Treffer richtig auswerten", bereich: "tec" },
+  { id: "wertung", titel: "Treffer werten", untertitel: "Treffer richtig auswerten", bereich: "umg" },   // Wissensbereich wie Thesis Kap. 1.2 (J, 01.01.2027)
   { id: "fehler", titel: "Häufige Fehler", untertitel: "Häufige Fehler erkennen und vermeiden", bereich: "tec" },
   { id: "uebungen", titel: "Übungen ohne Bogen", untertitel: "Muskeln und Haltung stärken", bereich: "kg" },
   { id: "konzentration", titel: "Konzentration", untertitel: "Konzentriert von Schuss zu Schuss", bereich: "kg" },
