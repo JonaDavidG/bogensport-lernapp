@@ -5,6 +5,7 @@ Jeder Stand, der online geht, wird hier eingetragen. Ältere Stände bleiben im 
 
 | Version | Datum | Was ist neu? |
 | --- | --- | --- |
+| [Version 7](https://github.com/JonaDavidG/bogensport-lernapp/tree/dda4bce70cfaff8e7aa3fc17a1f1a4baafd6fb03) | 01.01.2027 | Hält man das Handy quer, bleibt die App im Hochformat stehen (statt des Hinweises aus Version 6) |
 | [Version 6](https://github.com/JonaDavidG/bogensport-lernapp/tree/954b88040fd804c83b74bc70720cb1a8f80b6174) | 01.01.2027 | Hält man das Handy quer, erscheint der Hinweis „Dreh dein Handy“ |
 | [Version 5](https://github.com/JonaDavidG/bogensport-lernapp/tree/f0b45ceba523b0f5e3132809e57b909237b06133) | 01.01.2027 | „Regeln am Schießplatz“ gehört jetzt zu Kontrolle und Sicherheit, „Treffer werten“ zu Schießumgebung (wie in der Thesis, Kap. 1.2) |
 | [Version 4](https://github.com/JonaDavidG/bogensport-lernapp/tree/5f3a036e86025bf578a611836fbb0f0f77132817) | 28.12.2026 | Text in Knöpfen, Tabs, Karten und auf dem Lernpfad lässt sich nicht mehr markieren |
