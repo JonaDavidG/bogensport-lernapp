@@ -72,7 +72,7 @@ var AnsichtLektion = (function () {
     if (nr > 1) document.getElementById("zurueck").addEventListener("click", function () { App.ersetze("#lektion/" + l.id + "/" + (nr - 1)); });
     document.getElementById("weiter").addEventListener("click", function () {
       Speicher.abschnittErledigt(l.id, nr);
-      if (nr === anzahl) startplatz = App.kopf.querySelector(".scheibe").getBoundingClientRect();
+      if (nr === anzahl) startplatz = Hochformat.rechteck(App.kopf.querySelector(".scheibe"));
       App.ersetze("#lektion/" + l.id + "/" + (nr < anzahl ? nr + 1 : "fertig"));
     });
   }
@@ -142,7 +142,7 @@ var AnsichtLektion = (function () {
     var scheibe = App.inhalt.querySelector(".abschluss-scheibe");
     if (!start || !scheibe.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    var ziel = scheibe.getBoundingClientRect();
+    var ziel = Hochformat.rechteck(scheibe);   // Lage im Inhalt, auch wenn er zurückgedreht ist (js/hochformat.js)
     var oben = "translate(" + (start.left - ziel.left) + "px, " + (start.top - ziel.top) + "px) scale(" + start.width / ziel.width + ")";
     var sanft = "cubic-bezier(.3, .9, .3, 1)";
 

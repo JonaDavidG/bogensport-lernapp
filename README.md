@@ -25,7 +25,7 @@ Lernanwendung für Einsteiger im Bogensport, welche im Rahmen meiner Digital Med
 | `js/ansicht-*.js` | je eine Ansicht: Lernpfad, Fortschritt, Tools, Entfernungen, Glossar, Lektion (mit Sperrseite), Einstellungen, Installationsanleitung, Onboarding |
 | `js/wischen.js` | Wischen vom Bildschirmrand: Tabs wechseln, aus Lektionen hinaus |
 | `js/festhalten.js` | verhindert, dass sich die Seite über ihr Ende hinaus ziehen lässt |
-| `js/hochformat.js` | Hinweis „Dreh dein Handy“, wenn ein Handy quer gehalten wird |
+| `js/hochformat.js` | Hält man ein Handy quer, dreht sich der Inhalt zurück: Die App bleibt im Hochformat stehen |
 | `js/app.js` | Steuerung: welche Ansicht gezeigt wird |
 | `js/icons.js` | Icons |
 | `app.webmanifest`, `symbole/` | Name und Symbol der installierten App (noch Platzhalter) |

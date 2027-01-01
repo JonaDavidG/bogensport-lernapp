@@ -30,12 +30,15 @@ var Wischen = (function () {
 
   /* ---------- Finger ---------- */
 
+  /* Lage des Fingers im Inhalt (hält man das Handy quer, ist der Inhalt zurückgedreht, siehe js/hochformat.js) */
+  function lage(t) { return Hochformat.punkt(t.clientX, t.clientY); }
+
   function beginn(e) {
     if (geste && geste.rolltAus) { e.preventDefault(); return; }
     if (e.touches.length > 1) { abbrechen(); finger = null; return; }   // zwei Finger = vergrößern
-    var t = e.touches[0], app = App.rahmen.getBoundingClientRect();
+    var t = lage(e.touches[0]), app = Hochformat.rechteck(App.rahmen);
     var istTab = TABS.indexOf(App.aktuelleAnsicht) >= 0;
-    var links = t.clientX - app.left < RAND, rechts = app.right - t.clientX < RAND;
+    var links = t.x - app.left < RAND, rechts = app.right - t.x < RAND;
     finger = null;
     if (e.target.closest(".dialog, input")) return;
     if (!links && !(rechts && istTab)) return;
@@ -43,24 +46,24 @@ var Wischen = (function () {
     // Am Rand hat der iPhone-Browser eine eigene Zurück-Geste. preventDefault schaltet sie für diese Berührung ab,
     // leider auch das Antippen und Scrollen. Beides machen wir deshalb unten selbst.
     e.preventDefault();
-    finger = { x: t.clientX, y: t.clientY, letztesX: t.clientX, letztesY: t.clientY, zeit: e.timeStamp, tempo: 0,
+    finger = { x: t.x, y: t.y, letztesX: t.x, letztesY: t.y, zeit: e.timeStamp, tempo: 0,
       richtung: links ? -1 : 1, art: "", element: e.target };
   }
 
   function bewegung(e) {
     if (!finger) return;
-    var t = e.touches[0];
-    var x = (t.clientX - finger.x) * -finger.richtung;   // Weg vom Rand zur Mitte, immer positiv
+    var t = lage(e.touches[0]);
+    var x = (t.x - finger.x) * -finger.richtung;   // Weg vom Rand zur Mitte, immer positiv
     if (!finger.art) {
-      if (Math.hypot(t.clientX - finger.x, t.clientY - finger.y) < 8) return;
-      finger.art = Math.abs(t.clientY - finger.y) > Math.abs(x) ? "scrollen" : "wischen";
+      if (Math.hypot(t.x - finger.x, t.y - finger.y) < 8) return;
+      finger.art = Math.abs(t.y - finger.y) > Math.abs(x) ? "scrollen" : "wischen";
       if (finger.art === "wischen") starteGeste(finger.richtung);
     }
-    if (finger.art === "scrollen") scrolle(finger.letztesY - t.clientY);
+    if (finger.art === "scrollen") scrolle(finger.letztesY - t.y);
     if (finger.art === "wischen" && geste) schiebe(x / geste.breite);
     // Tempo in Pixeln je Millisekunde, positiv = zur Mitte
-    if (e.timeStamp > finger.zeit) finger.tempo = (t.clientX - finger.letztesX) * -finger.richtung / (e.timeStamp - finger.zeit);
-    finger.letztesX = t.clientX; finger.letztesY = t.clientY; finger.zeit = e.timeStamp;
+    if (e.timeStamp > finger.zeit) finger.tempo = (t.x - finger.letztesX) * -finger.richtung / (e.timeStamp - finger.zeit);
+    finger.letztesX = t.x; finger.letztesY = t.y; finger.zeit = e.timeStamp;
   }
 
   function scrolle(weg) {

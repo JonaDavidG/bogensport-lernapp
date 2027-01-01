@@ -113,7 +113,7 @@ var Uebungen = (function () {
       var startX = e.clientX, startY = e.clientY, kopie = null;
 
       function zielUnter(x, y) {
-        var el = document.elementFromPoint(x, y);
+        var el = document.elementFromPoint(x, y);   // rechnet selbst mit, wenn der Inhalt zurückgedreht ist (js/hochformat.js)
         return el && el.closest(ziele);
       }
       function markiere(ziel) {
@@ -131,8 +131,9 @@ var Uebungen = (function () {
           document.body.appendChild(kopie);
           element.classList.add("wird-gezogen");
         }
-        kopie.style.left = e.clientX - element.offsetWidth / 2 + "px";
-        kopie.style.top = e.clientY - element.offsetHeight - 8 + "px"; // etwas über dem Finger, damit man das Ziel sieht
+        var p = Hochformat.punkt(e.clientX, e.clientY);   // Lage im Inhalt, auch wenn er zurückgedreht ist (js/hochformat.js)
+        kopie.style.left = p.x - element.offsetWidth / 2 + "px";
+        kopie.style.top = p.y - element.offsetHeight - 8 + "px"; // etwas über dem Finger, damit man das Ziel sieht
         markiere(zielUnter(e.clientX, e.clientY));
       }
       function ende(e) {
@@ -176,7 +177,7 @@ var Uebungen = (function () {
     function beginn(e) {
       var zeile = e.target.closest("li");
       if (!zeile || karte || e.button > 0 || !e.isPrimary || liste.classList.contains("geloest")) return;
-      finger = start = { x: e.clientX, y: e.clientY };
+      finger = start = Hochformat.punkt(e.clientX, e.clientY);   // Lage im Inhalt, siehe js/hochformat.js
       document.addEventListener("pointermove", bewegen);
       document.addEventListener("pointerup", ende);
       document.addEventListener("pointercancel", ende);
@@ -189,7 +190,7 @@ var Uebungen = (function () {
       karte = zeile;
       ersterPlatz = karte.offsetTop;
       ersterScroll = App.inhalt.scrollTop;
-      var r = karte.getBoundingClientRect();
+      var r = Hochformat.rechteck(karte);
       karte.style.transformOrigin = start.x - r.left + "px " + (start.y - r.top) + "px";   // kippt um den Finger
       karte.classList.remove("landet");
       karte.classList.add("getragen");
@@ -199,7 +200,7 @@ var Uebungen = (function () {
     }
 
     function bewegen(e) {
-      finger = { x: e.clientX, y: e.clientY };
+      finger = Hochformat.punkt(e.clientX, e.clientY);
       if (karte) { setze(); return; }
       // Bewegt sich der Finger, bevor die Karte aufgenommen ist, möchte man scrollen
       if (Math.hypot(finger.x - start.x, finger.y - start.y) > 8) ende();
@@ -226,7 +227,7 @@ var Uebungen = (function () {
     /* Läuft, solange die Karte in der Hand ist: Am Rand scrollt die Seite mit, je näher, desto schneller */
     function scrolleAmRand() {
       if (!karte || !karte.isConnected) return;
-      var r = App.inhalt.getBoundingClientRect();
+      var r = Hochformat.rechteck(App.inhalt);
       var tempo = Math.max(0, finger.y - (r.bottom - RAND)) - Math.max(0, r.top + RAND - finger.y);
       if (tempo) {
         App.inhalt.scrollTop += Math.max(-10, Math.min(10, tempo / 6));
@@ -262,12 +263,12 @@ var Uebungen = (function () {
 
   /* Elemente gleiten weich an ihren neuen Platz, wenn aendern() die Reihenfolge ändert */
   function gleite(elemente, aendern) {
-    var vorher = elemente.map(function (el) { return el.getBoundingClientRect().top; });
+    var vorher = elemente.map(function (el) { return Hochformat.rechteck(el).top; });
     aendern();
     if (!elemente[0].animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     elemente.forEach(function (el, i) {
       el.getAnimations().forEach(function (a) { if (a.id === "gleiten") a.cancel(); });
-      var weg = vorher[i] - el.getBoundingClientRect().top;
+      var weg = vorher[i] - Hochformat.rechteck(el).top;
       if (weg) el.animate([{ translate: "0 " + weg + "px" }, { translate: "0 0" }], { id: "gleiten", duration: 180, easing: "ease-out" });
     });
   }
@@ -427,8 +428,8 @@ var Uebungen = (function () {
     }
 
     tippbild.addEventListener("click", function (e) {
-      var r = tippbild.getBoundingClientRect();
-      setzeKreis((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+      var r = Hochformat.rechteck(tippbild), p = Hochformat.punkt(e.clientX, e.clientY);   // auch quer gehalten richtig
+      setzeKreis((p.x - r.left) / r.width * 100, (p.y - r.top) / r.height * 100);
     });
     tippbild.addEventListener("keydown", function (e) {
       var schritt = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];

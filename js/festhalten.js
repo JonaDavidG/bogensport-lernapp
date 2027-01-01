@@ -10,6 +10,10 @@
 (function () {
   var start = null;   // hier hat der Finger aufgesetzt
 
+  /* Lage des Fingers im Inhalt. Hält man das Handy quer, ist der Inhalt zurückgedreht (js/hochformat.js).
+     Im Spinewert-Rechner gibt es Hochformat nicht: Dort dreht sich die Seite mit, in der er steckt. */
+  function lage(t) { return window.Hochformat ? Hochformat.punkt(t.clientX, t.clientY) : { x: t.clientX, y: t.clientY }; }
+
   /* Kann der Bereich unter dem Finger noch in diese Richtung scrollen? weg > 0 = Finger zieht nach unten */
   function kannScrollen(element, weg) {
     for (var el = element; el && el !== document.documentElement; el = el.parentElement) {
@@ -20,14 +24,14 @@
   }
 
   document.addEventListener("touchstart", function (e) {
-    start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    start = e.touches.length === 1 ? lage(e.touches[0]) : null;
   }, { passive: true });
 
   document.addEventListener("touchmove", function (e) {
     if (!start || e.touches.length > 1 || !e.cancelable) return;                    // zwei Finger = vergrößern
     if (window.visualViewport && window.visualViewport.scale > 1.01) return;        // vergrößerte Seite darf man verschieben
     if (e.target.type === "range") return;                                          // Regler bewegen sich selbst
-    var x = e.touches[0].clientX - start.x, y = e.touches[0].clientY - start.y;
+    var jetzt = lage(e.touches[0]), x = jetzt.x - start.x, y = jetzt.y - start.y;
     if (Math.abs(y) > Math.abs(x) && !kannScrollen(e.target, y)) e.preventDefault();
   }, { passive: false });                                                           // sonst ignoriert der Browser preventDefault
 
